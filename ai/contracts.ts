@@ -89,6 +89,16 @@ export interface AiContext {
     level: Level;
     priority: "high" | "watch" | "normal";
   }[];
+  /**
+   * Mode Disabilitas (optional, voluntary). Coarse need categories only — never names,
+   * phone numbers or diagnoses. When present, recommendations must fit these needs.
+   */
+  accessibility?: {
+    needs: ("deaf" | "blind" | "physical" | "intellectual")[];
+    mobilityAids: string[];
+    hasCompanion: boolean;
+    simpleLanguage: boolean;
+  } | null;
   saferOutdoorWindows: string[];
   /** Curated preparedness actions (BNPB-aligned) the model should ground recommendations on. */
   guidance: string[];

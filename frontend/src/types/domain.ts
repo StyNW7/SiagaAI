@@ -205,6 +205,10 @@ export interface SiagaAlert {
   updatedAt: string;
   origin: AlertOrigin;
   point?: GeoPoint;
+  /** Hazard family — drives the accessible (Mode Disabilitas) alert pictogram & steps. */
+  hazard?: 'flood' | 'fire' | 'smoke' | 'weather' | 'quake';
+  /** True when the alert concerns the user's own area (local BMKG warning, nearby quake, own score). */
+  local?: boolean;
 }
 
 /* ── Personal context ────────────────────────────────────────────────────── */

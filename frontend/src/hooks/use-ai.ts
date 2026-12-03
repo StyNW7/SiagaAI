@@ -6,6 +6,7 @@ import { assessFamily } from '@/features/risk/engine/family';
 import { buildAiContext } from '@/services/ai/context';
 import { requestAi, type AiResult } from '@/services/ai/client';
 import { useFamilyStore, useProfileStore } from '@/stores';
+import { useAccessStore } from '@/features/access/store';
 import { haversineKm } from '@/lib/geo';
 import { useRiskAssessment, type RiskView } from './use-siaga-data';
 
@@ -15,6 +16,10 @@ export function useAiContext(view?: RiskView, extra?: Partial<AiContext>): AiCon
   const v = view ?? own;
   const profile = useProfileStore((s) => s.profile);
   const members = useFamilyStore((s) => s.members);
+  const needs = useAccessStore((s) => s.needs);
+  const aids = useAccessStore((s) => s.aids);
+  const hasCompanion = useAccessStore((s) => !!s.companion);
+  const simple = useAccessStore((s) => s.prefs.simple);
 
   return useMemo(() => {
     if (!v.assessment) return null;
@@ -36,6 +41,8 @@ export function useAiContext(view?: RiskView, extra?: Partial<AiContext>): AiCon
         windows: v.windows ?? [],
         family: members.length ? family : undefined,
         hotspotSource: v.hotspots.data?.provenance.source,
+        // Mode Disabilitas: coarse categories only (no names, numbers or diagnoses).
+        accessibility: needs.length ? { needs, mobilityAids: aids, hasCompanion, simpleLanguage: simple } : null,
       }),
       ...extra,
     };
@@ -51,6 +58,10 @@ export function useAiContext(view?: RiskView, extra?: Partial<AiContext>): AiCon
     v.hotspots.data,
     profile,
     members,
+    needs,
+    aids,
+    hasCompanion,
+    simple,
     extra,
   ]);
 }
@@ -69,6 +80,7 @@ export function useAiQuery<T extends AiTask>(task: T, context: AiContext | null,
       context?.risk.location.score,
       context?.dataMode,
       context?.profile,
+      context?.accessibility,
     ],
     queryFn: ({ signal }) => {
       const skipCache = bypassCache.current;

@@ -97,6 +97,17 @@
   --animate-sheet-right: sheet-right 0.28s cubic-bezier(0.2, 0.7, 0.3, 1) both;
   --animate-marquee: marquee 38s linear infinite;
   --animate-spin-slow: spin 60s linear infinite;
+  /* Mode Disabilitas alarm: slow (≈0.6 Hz) red pulse — well under the WCAG 2.3.1 three-flash limit. */
+  --animate-alarm-flash: alarm-flash 1.6s ease-in-out infinite;
+  @keyframes alarm-flash {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    50% {
+      opacity: 0.32;
+    }
+  }
 
   @keyframes marquee {
     from {
@@ -527,4 +538,77 @@ html.theme-ready .panel {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-12deg);
+  }
+  75% {
+    transform: rotate(12deg);
+  }
+}
+
+/* "Listening" equaliser bars on the Dengarkan (read-aloud) button. */
+@keyframes eq {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 12px;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Mode Disabilitas — app-wide preferences (set on <html> by useAccessSync)
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* High contrast: darker secondary text, stronger borders, bolder focus ring (WCAG 1.4.3 / 1.4.11). */
+html.a11y-contrast {
+  --color-muted: #3d3d3b;
+  --color-subtle: #555552;
+  --color-line: #a8a6a0;
+  --color-line-strong: #7a7873;
+  --color-neutral-500: #4f4e4a;
+  --color-neutral-600: #3d3c39;
+  --color-neutral-700: #262624;
+  --color-canvas: #ffffff;
+  --risk-moderate-text: #6b4306;
+  --risk-high-text: #7f3311;
+}
+html.dark.a11y-contrast {
+  --color-muted: #d6d4cd;
+  --color-subtle: #bcbab3;
+  --color-line: #6a6862;
+  --color-line-strong: #8f8d86;
+  --color-neutral-500: #c4c2bb;
+  --color-neutral-600: #d6d4cd;
+  --color-neutral-700: #eceae4;
+  --color-canvas: #000000;
+  --color-surface: #111110;
+}
+html.a11y-contrast :focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 3px;
+}
+html.a11y-contrast a:not([class*='rounded']) {
+  text-decoration-thickness: 2px;
+}
+
+/* Reduce motion: user choice inside SiagaAI, independent of the OS setting. */
+html.a11y-reduce-motion {
+  scroll-behavior: auto;
+}
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

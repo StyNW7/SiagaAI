@@ -18,7 +18,14 @@ export type ActionTag =
   | 'office'
   | 'family'
   | 'child'
-  | 'elderly';
+  | 'elderly'
+  // Mode Disabilitas — only ever shown to users who chose the matching need.
+  | 'deaf'
+  | 'blind'
+  | 'mobility'
+  | 'cognitive';
+
+const ACCESS_TAGS: ActionTag[] = ['deaf', 'blind', 'mobility', 'cognitive'];
 
 export interface PrepAction {
   id: string;
@@ -339,6 +346,97 @@ const RAW: (Omit<PrepAction, 'text'> & { id_text: string; en: string })[] = [
     id_text: 'Jauhi kabel listrik putus & pohon tumbang; laporkan ke PLN 123',
     en: 'Stay away from downed power lines & fallen trees; report to PLN 123',
   },
+  // ── Mode Disabilitas (inclusive preparedness) ────────────────────────────
+  {
+    id: 'a1',
+    hazard: 'general',
+    phase: 'now',
+    minLevel: 'safe',
+    id_text: 'Aktifkan getar & notifikasi SiagaAI; minta pendamping mengabari lewat pesan teks, bukan telepon suara',
+    en: 'Turn on SiagaAI vibration & notifications; ask your companion to reach you by text, not voice calls',
+    tags: ['deaf'],
+  },
+  {
+    id: 'a2',
+    hazard: 'general',
+    phase: 'hours',
+    minLevel: 'moderate',
+    id_text: 'Siapkan senter & peluit untuk memberi isyarat; sepakati kode isyarat dengan keluarga',
+    en: 'Keep a flashlight & whistle to signal; agree on simple signs with your family',
+    tags: ['deaf'],
+  },
+  {
+    id: 'a3',
+    hazard: 'general',
+    phase: 'now',
+    minLevel: 'safe',
+    id_text: 'Hafalkan jalur keluar rumah bersama pendamping; simpan tongkat di dekat pintu',
+    en: 'Memorise the way out of your home with your companion; keep your cane by the door',
+    tags: ['blind'],
+  },
+  {
+    id: 'a4',
+    hazard: 'general',
+    phase: 'hours',
+    minLevel: 'moderate',
+    id_text: 'Isi penuh daya ponsel & aktifkan pembaca layar serta suara SiagaAI',
+    en: 'Fully charge your phone & turn on the screen reader and SiagaAI voice',
+    tags: ['blind'],
+  },
+  {
+    id: 'a5',
+    hazard: 'general',
+    phase: 'hours',
+    minLevel: 'moderate',
+    id_text: 'Bersiap lebih awal: hubungi pendamping untuk bantuan evakuasi sebelum kondisi memburuk',
+    en: 'Prepare early: contact your companion for evacuation help before things get worse',
+    tags: ['mobility'],
+  },
+  {
+    id: 'a6',
+    hazard: 'general',
+    phase: 'now',
+    minLevel: 'low',
+    id_text: 'Isi daya kursi roda elektrik & letakkan alat bantu di dekat pintu',
+    en: 'Charge your electric wheelchair & keep mobility aids by the door',
+    tags: ['mobility'],
+  },
+  {
+    id: 'a7',
+    hazard: 'flood',
+    phase: 'now',
+    minLevel: 'high',
+    id_text: 'Jangan tunggu air naik — pindah ke tempat tinggi bersama pendamping sekarang',
+    en: 'Do not wait for the water to rise — move to higher ground with your companion now',
+    tags: ['mobility'],
+  },
+  {
+    id: 'a8',
+    hazard: 'general',
+    phase: 'now',
+    minLevel: 'safe',
+    id_text: 'Tempel kartu bergambar berisi langkah aman & nomor pendamping di dekat pintu',
+    en: 'Stick a picture card with safety steps & your companion’s number by the door',
+    tags: ['cognitive'],
+  },
+  {
+    id: 'a9',
+    hazard: 'general',
+    phase: 'hours',
+    minLevel: 'moderate',
+    id_text: 'Latihan bersama pendamping: satu langkah, satu waktu',
+    en: 'Practise with your companion: one step at a time',
+    tags: ['cognitive'],
+  },
+  {
+    id: 'a10',
+    hazard: 'general',
+    phase: 'worsen',
+    minLevel: 'moderate',
+    id_text: 'Telepon pendamping & tunggu bantuan di tempat aman; bila tak tersambung, hubungi 112',
+    en: 'Call your companion & wait for help somewhere safe; if they do not answer, call 112',
+    tags: ['deaf', 'blind', 'mobility', 'cognitive'],
+  },
 ];
 
 /** Action library with `text` resolved in the active language on every access. */
@@ -360,6 +458,9 @@ export function selectActions(
   const overall = Math.max(...Object.values(hazardLevels).map((l) => LEVEL_RANK[l]));
   const relevant = ACTIONS.filter((a) => {
     if (phase && a.phase !== phase) return false;
+    // Accessibility actions are only for users who chose a matching need.
+    if (a.tags?.every((tag) => ACCESS_TAGS.includes(tag)) && !a.tags.some((tag) => tags.includes(tag)))
+      return false;
     const lvl = a.hazard === 'general' ? overall : LEVEL_RANK[hazardLevels[a.hazard]];
     return lvl >= LEVEL_RANK[a.minLevel];
   });

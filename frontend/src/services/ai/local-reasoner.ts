@@ -22,6 +22,7 @@ import type {
   RegionOutput,
 } from '@ai/contracts';
 import { ACTIONS, EMERGENCY_CONTACTS, selectActions, type ActionTag } from '@/data/preparedness';
+import { accessTags } from './context';
 import { WEIGHTS } from '@/features/risk/engine/hazards';
 import { getLang, setRuntimeLang, type Lang } from '@/lib/i18n';
 
@@ -150,6 +151,7 @@ function tagsFrom(c: AiContext): ActionTag[] {
   if (/pedagang|trader|vendor/i.test(p.occupation)) tags.push('merchant');
   if (/kantor|office/i.test(p.occupation)) tags.push('office');
   if ((c.family?.length ?? 0) > 1) tags.push('family');
+  tags.push(...accessTags(c.accessibility));
   return tags;
 }
 

@@ -7,6 +7,7 @@ import { registerSW } from 'virtual:pwa-register';
 import { TooltipProvider } from '@/components/ui/overlays';
 import { router } from '@/app/router';
 import { usePreferencesSync, useResolvedTheme } from '@/features/preferences/theme';
+import { useAccessSync } from '@/features/access/access-watcher';
 import { useSettings } from '@/stores';
 import './index.css';
 
@@ -30,6 +31,7 @@ registerSW({ immediate: true });
  */
 function App() {
   usePreferencesSync();
+  useAccessSync();
   const lang = useSettings((s) => s.lang);
   const theme = useResolvedTheme();
   return (

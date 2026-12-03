@@ -95,6 +95,7 @@ SiagaAI adalah **penerjemah risiko pribadi**. Empat tahap menjawab satu per satu
 | 🗺️ **Siaga Map** | Peta WebGL dengan 8 lapisan: kluster titik panas, heatmap, aktivitas per provinsi, peringatan BMKG, cuaca kota, PM2.5, gempa, laporan warga |
 | 🧭 **Ringkasan regional** | Klik provinsi: titik panas 24 jam/7 hari, tren, grafik harian, cuaca ibu kota, skor risiko, peringatan BMKG, dan **Jelaskan dengan AI** |
 | ✨ **Risiko Saya** | *"Apa artinya bagi saya?"*: ubah profil dan lihat skor berubah, rincian kontribusi setiap indikator, indeks jam aman, perbandingan 4 persona, dan analisis dampak personal AI |
+| ♿ **Mode Disabilitas** | Peringatan yang bisa dipahami semua orang. Profil sukarela (tanpa diagnosis) untuk **Tuli** (layar merah BAHAYA + getar berulang + langkah bergambar), **netra/penglihatan rendah** (peringatan & langkah dibacakan suara, tombol *Ulangi*), **disabilitas fisik** (peringatan *Bersiap* lebih awal, daftar alat bantu, tombol *Butuh Bantuan Evakuasi*), dan **disabilitas intelektual** (kalimat pendek, satu langkah per layar, ketuk foto pendamping untuk menelepon, *Saya Sudah Aman*). Kontak pendamping + pesan WhatsApp berisi lokasi dengan satu ketukan, latihan peringatan, kontras tinggi & kurangi animasi. Disimpan hanya di perangkat |
 | 🔔 **Pusat Peringatan** | Peringatan dini BMKG, gempa BMKG, dan sinyal indikatif SiagaAI dalam 4 level. Level gempa disesuaikan dengan **jarak dan usia kejadian** dari lokasi pengguna |
 | 📋 **Rencana Aksi AI** | Rencana tiga fase yang bisa dicentang, dibagikan, dicetak, tersimpan, dan tersedia offline, plus **Tas Siaga Bencana** dan nomor darurat (112, 117, 113, 115, 119, 110, 123) yang bisa langsung ditelepon |
 | 👨‍👩‍👧 **Keluarga Siaga** | Risiko per anggota keluarga (balita, anak, lansia, paparan tinggi), status prioritas, dan rencana aksi keluarga |
@@ -125,6 +126,7 @@ Maskot **Ara**, relawan siaga, memandu pengguna di setiap halaman dan menjadi pe
 5. Buka **Rencana Aksi** → **Buat Rencana Aksi Saya**, lalu centang beberapa langkah.
 6. Buka **Siaga Map**, klik provinsi, lalu **Jelaskan dengan AI**.
 7. Klik **Tanya Ara** dan coba *"Saya naik motor ke kampus jam 8 besok. Bagaimana?"*.
+8. Buka **Mode Disabilitas** (ikon tangan-hati di topbar atau menu *Kesiapsiagaan*), pilih misalnya *Tuli* + *Disabilitas Fisik*, isi kontak pendamping, lalu tekan **Mulai latihan peringatan** untuk melihat layar BAHAYA → langkah bergambar → hubungi pendamping.
 
 Label kecil di bawah setiap jawaban AI menunjukkan penyedianya (**Google Gemini**, **Groq**, atau *Local Reasoner* saat offline).
 
@@ -278,13 +280,13 @@ Jalankan `backend/supabase/seed.sql` sekali di SQL Editor untuk membuat akun dem
 
 ```bash
 cd frontend
-npm run test        # 31 tes Vitest
+npm run test        # 42 tes Vitest
 npm run lint        # ESLint
 npm run typecheck   # TypeScript strict
 npm run build       # typecheck + build produksi + service worker
 ```
 
-Cakupan tes otomatis: kurva & kategori skor, redistribusi bobot, skenario karhutla/banjir, batas pengubah paparan, kedekatan & arah angin titik panas, pencocokan provinsi, jendela waktu aman, parser RSS BMKG & CSV FIRMS, jendela Area API FIRMS, level gempa berbasis jarak, validasi request/skema AI, ekstraksi JSON, dan rate limit.
+Cakupan tes otomatis: kurva & kategori skor, redistribusi bobot, skenario karhutla/banjir, batas pengubah paparan, kedekatan & arah angin titik panas, pencocokan provinsi, jendela waktu aman, parser RSS BMKG & CSV FIRMS, jendela Area API FIRMS, level gempa berbasis jarak, validasi request/skema AI, ekstraksi JSON, rate limit, serta Mode Disabilitas (normalisasi nomor HP, tautan WhatsApp, konten langkah darurat, pesan latihan, dan penyaringan tindakan inklusif).
 
 Pengujian manual: semua halaman pada lebar 360–1440 px tanpa *overflow* horizontal, mode gelap/terang, ID/EN, semua state data (loading, sukses, error, snapshot, offline), dan aksesibilitas (*skip link*, fokus terlihat, ARIA, risiko = warna + ikon + teks). Keempat Edge Function diverifikasi lewat builder `@vercel/node`.
 
@@ -294,6 +296,7 @@ Pengujian manual: semua halaman pada lebar 360–1440 px tanpa *overflow* horizo
 - Riwayat skor dan laporan menyimpan koordinat yang dibulatkan (±1 km). Tidak ada data medis; profil keluarga hanya berisi kelompok usia dan paparan.
 - Foto laporan dikompres dan metadata EXIF/GPS dihapus di perangkat; teks laporan disanitasi.
 - Supabase memakai **Row Level Security** di semua tabel milik pengguna, unggahan dibatasi ke folder pemilik, konfirmasi laporan lewat fungsi `SECURITY DEFINER`.
+- Preferensi **Mode Disabilitas** & kontak pendamping bersifat sukarela, disimpan hanya di perangkat, dan bisa dihapus. Gateway AI hanya menerima kategori kebutuhan (tanpa nama, nomor, atau diagnosis). Lokasi dikirim ke pendamping hanya saat pengguna menekan tombol.
 - Kunci API hanya di server; header keamanan (`X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`) diatur di `vercel.json`.
 
 ## ⚠️ Keterbatasan
@@ -303,6 +306,7 @@ Pengujian manual: semua halaman pada lebar 360–1440 px tanpa *overflow* horizo
 - Peta memakai 34 batas provinsi (pra-pemekaran Papua 2022); provinsi baru dipetakan ke provinsi induknya.
 - Bobot dan ambang skor adalah **heuristik terdokumentasi** yang belum dikalibrasi dengan data kejadian historis.
 - Rate limit gateway bersifat per-instance; skala produksi memerlukan *store* bersama.
+- Suara, getar & notifikasi Mode Disabilitas bergantung pada perangkat, browser & izin (getar umumnya hanya Android); peringatan saat aplikasi tertutup masih dalam pengembangan.
 
 ## 🌏 Dampak & SDGs
 

@@ -23,6 +23,7 @@ import { isSupabaseEnabled } from '@/services/supabase/client';
 import { useSettings } from '@/stores';
 import { LanguageChooser, ThemeChooser } from '@/features/preferences/toggles';
 import { t } from '@/lib/i18n';
+import { AccessSummaryCard } from '@/features/access/quick-help';
 
 export default function SettingsPage() {
   useDocumentTitle(t('Pengaturan', 'Settings'));
@@ -70,6 +71,8 @@ export default function SettingsPage() {
         )}
       />
       <div className="grid gap-5 lg:grid-cols-2 [&>*]:min-w-0">
+        <AccessSummaryCard className="lg:col-span-2" />
+
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -123,7 +126,10 @@ export default function SettingsPage() {
               ))}
             </div>
             <p className="mt-4 text-[12.5px] text-muted">
-              {t('Untuk lansia & pengguna dengan gangguan penglihatan.', 'For older adults & users with visual impairments.')}
+              {t(
+                'Untuk lansia & pengguna dengan gangguan penglihatan. Kontras tinggi & suara ada di Mode Disabilitas.',
+                'For older adults & users with visual impairments. High contrast & voice live in Accessibility Mode.',
+              )}
             </p>
           </CardContent>
         </Card>

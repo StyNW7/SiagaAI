@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Check, Loader2, LocateFixed, MapPin } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Loader2, LocateFixed, Lock, MapPin } from 'lucide-react';
 import { Dialog as DialogPrimitive } from 'radix-ui';
 import { useEffect, useState } from 'react';
 import { Ara, type AraPose } from '@/components/common/ara';
@@ -13,34 +13,59 @@ import {
   TRANSPORTS,
 } from '@/features/profile/profile-quick-edit';
 import { useGeolocation } from '@/hooks/use-geolocation';
+import { NEED_BY } from '@/features/access/meta';
+import { CompanionForm, NeedPicker } from '@/features/access/setup-sections';
+import { useAccessStore } from '@/features/access/store';
 import { cn } from '@/lib/utils';
 import { t } from '@/lib/i18n';
 import { useLocationStore, useProfileStore, useSettings } from '@/stores';
 import type { PersonalProfile } from '@/types/domain';
 
 const KEY = 'siaga.onboarded';
-const steps = (): { title: string; text: string; pose: AraPose }[] => [
-  {
-    title: t('Di mana lokasimu?', 'Where are you?'),
-    text: t('Risiko dihitung untuk titik ini. GPS tidak disimpan.', 'Risk is calculated for this point. GPS is not stored.'),
-    pose: 'map',
-  },
-  {
-    title: t('Aktivitas harianmu', 'Your daily activity'),
-    text: t('Pekerjaan & transportasi mengubah paparan.', 'Occupation & transport change your exposure.'),
-    pose: 'tablet',
-  },
-  {
-    title: t('Seberapa sering di luar?', 'How often are you outdoors?'),
-    text: t('Dipakai untuk menyesuaikan skor personal.', 'Used to tailor your personal score.'),
-    pose: 'explain',
-  },
-  {
-    title: t('Kamu siap!', "You're all set!"),
-    text: t('Dashboard sudah disesuaikan untukmu.', 'Your dashboard has been tailored for you.'),
-    pose: 'success',
-  },
-];
+type StepId = 'location' | 'access' | 'companion' | 'activity' | 'exposure' | 'ready';
+
+const steps = (withCompanion: boolean): { id: StepId; title: string; text: string; pose: AraPose }[] =>
+  [
+    {
+      id: 'location' as const,
+      title: t('Di mana lokasimu?', 'Where are you?'),
+      text: t('Risiko dihitung untuk titik ini. GPS tidak disimpan.', 'Risk is calculated for this point. GPS is not stored.'),
+      pose: 'map' as const,
+    },
+    {
+      id: 'access' as const,
+      title: t('Butuh bantuan khusus?', 'Need any special support?'),
+      text: t(
+        'Opsional. Peringatan akan disampaikan dengan cara yang paling mudah kamu pahami.',
+        'Optional. Alerts will reach you in the way that is easiest for you.',
+      ),
+      pose: 'family' as const,
+    },
+    {
+      id: 'companion' as const,
+      title: t('Siapa pendampingmu?', 'Who is your companion?'),
+      text: t('Keluarga, teman, atau tetangga yang membantu evakuasi.', 'Family, a friend or a neighbour who helps you evacuate.'),
+      pose: 'radio' as const,
+    },
+    {
+      id: 'activity' as const,
+      title: t('Aktivitas harianmu', 'Your daily activity'),
+      text: t('Pekerjaan & transportasi mengubah paparan.', 'Occupation & transport change your exposure.'),
+      pose: 'tablet' as const,
+    },
+    {
+      id: 'exposure' as const,
+      title: t('Seberapa sering di luar?', 'How often are you outdoors?'),
+      text: t('Dipakai untuk menyesuaikan skor personal.', 'Used to tailor your personal score.'),
+      pose: 'explain' as const,
+    },
+    {
+      id: 'ready' as const,
+      title: t('Kamu siap!', "You're all set!"),
+      text: t('Dashboard sudah disesuaikan untukmu.', 'Your dashboard has been tailored for you.'),
+      pose: 'success' as const,
+    },
+  ].filter((s) => s.id !== 'companion' || withCompanion);
 
 const REQUEST = 'siaga.onboarding.request';
 export const markOnboarded = () => {
@@ -51,7 +76,8 @@ export const markOnboarded = () => {
 export const requestOnboarding = () => localStorage.setItem(REQUEST, '1');
 
 /**
- * Four-step, skippable onboarding (location → daily context → exposure → ready).
+ * Skippable onboarding (location → special-support needs → [companion] → daily context →
+ * exposure → ready). The companion step only appears when a Mode Disabilitas need is chosen.
  * Opens on first app visit when neither a location nor a profile has been set,
  * or right after sign-up (sign-up clears the flag).
  */
@@ -65,6 +91,8 @@ export function Onboarding() {
   const update = useProfileStore((s) => s.update);
   const setScenario = useSettings((s) => s.setScenario);
   const { locate, busy } = useGeolocation();
+  const needs = useAccessStore((s) => s.needs);
+  const companion = useAccessStore((s) => s.companion);
 
   useEffect(() => {
     const requested = !!localStorage.getItem(REQUEST);
@@ -100,8 +128,8 @@ export function Onboarding() {
     });
   };
 
-  const STEPS = steps();
-  const s = STEPS[step];
+  const STEPS = steps(needs.length > 0);
+  const s = STEPS[Math.min(step, STEPS.length - 1)];
   const last = step === STEPS.length - 1;
   const locationChosen = current && current.source !== 'default';
 
@@ -140,7 +168,7 @@ export function Onboarding() {
             </div>
 
             <div key={step} className="mt-6 min-h-[190px] animate-fade-up">
-              {step === 0 && (
+              {s.id === 'location' && (
                 <div className="space-y-4">
                   <Button
                     variant="secondary"
@@ -176,7 +204,20 @@ export function Onboarding() {
                   )}
                 </div>
               )}
-              {step === 1 && (
+              {s.id === 'access' && (
+                <div className="space-y-3">
+                  <NeedPicker compact />
+                  <p className="flex items-start gap-2 text-[12px] leading-snug text-muted">
+                    <Lock className="mt-0.5 size-3.5 shrink-0 text-risk-safe" aria-hidden />
+                    {t(
+                      'Boleh lebih dari satu, atau lewati. Tanpa diagnosis medis, disimpan hanya di perangkat ini.',
+                      'Pick several, or skip. No medical diagnosis, stored only on this device.',
+                    )}
+                  </p>
+                </div>
+              )}
+              {s.id === 'companion' && <CompanionForm compact onSaved={() => setStep((n) => n + 1)} />}
+              {s.id === 'activity' && (
                 <div className="space-y-5">
                   <ChoiceRow
                     label={t('Pekerjaan', 'Occupation')}
@@ -192,7 +233,7 @@ export function Onboarding() {
                   />
                 </div>
               )}
-              {step === 2 && (
+              {s.id === 'exposure' && (
                 <div className="space-y-5">
                   <ChoiceRow
                     label={t('Paparan luar ruang', 'Outdoor exposure')}
@@ -208,7 +249,7 @@ export function Onboarding() {
                   />
                 </div>
               )}
-              {step === 3 && (
+              {s.id === 'ready' && (
                 <ul className="space-y-2.5">
                   {[
                     current ? `${t('Lokasi', 'Location')}: ${current.name}` : t('Lokasi bawaan', 'Default location'),
@@ -217,6 +258,11 @@ export function Onboarding() {
                       `Paparan luar ruang ${EXPOSURES.find((o) => o.value === profile.exposure)?.label.toLowerCase()}`,
                       `${EXPOSURES.find((o) => o.value === profile.exposure)?.label} outdoor exposure`,
                     ),
+                    ...(needs.length
+                      ? [
+                          `${t('Mode Disabilitas', 'Accessibility Mode')}: ${needs.map((n) => NEED_BY[n].short).join(', ')}${companion ? ` · ${t('pendamping', 'companion')} ${companion.name}` : ''}`,
+                        ]
+                      : []),
                   ].map((item) => (
                     <li key={item} className="flex items-center gap-3 text-[14px] font-medium">
                       <span className="grid size-6 place-items-center rounded-full bg-risk-safe text-white">
@@ -234,7 +280,7 @@ export function Onboarding() {
           </div>
 
           <div className="flex items-center gap-2 border-t border-line bg-raised px-6 pt-4 pb-[calc(1rem+var(--safe-bottom))]">
-            {step === 0 ? (
+            {s.id === 'location' ? (
               <Button variant="ghost" onClick={close}>
                 {t('Lewati', 'Skip')}
               </Button>
@@ -250,7 +296,10 @@ export function Onboarding() {
               </Button>
             ) : (
               <Button onClick={() => setStep((n) => n + 1)}>
-                {t('Lanjut', 'Next')} <ArrowRight />
+                {(s.id === 'access' && !needs.length) || (s.id === 'companion' && !companion)
+                  ? t('Lewati', 'Skip')
+                  : t('Lanjut', 'Next')}{' '}
+                <ArrowRight />
               </Button>
             )}
           </div>

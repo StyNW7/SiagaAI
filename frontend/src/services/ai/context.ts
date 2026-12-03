@@ -29,8 +29,12 @@ const AGE_EN: Record<string, string> = {
   elderly: 'older adult',
 };
 
-export function profileTags(p: PersonalProfile, hasFamily = false): ActionTag[] {
-  const tags: ActionTag[] = [];
+export function profileTags(
+  p: PersonalProfile,
+  hasFamily = false,
+  access?: AiContext['accessibility'],
+): ActionTag[] {
+  const tags: ActionTag[] = [...accessTags(access)];
   if (p.transport === 'motorcycle') tags.push('motorcycle');
   if (p.transport === 'walking') tags.push('walking');
   if (p.transport === 'car') tags.push('car');
@@ -40,6 +44,19 @@ export function profileTags(p: PersonalProfile, hasFamily = false): ActionTag[] 
   if (p.occupation === 'merchant') tags.push('merchant');
   if (p.occupation === 'office') tags.push('office');
   if (hasFamily) tags.push('family');
+  return tags;
+}
+
+/** Mode Disabilitas need categories → preparedness-library tags. */
+export function accessTags(access?: AiContext['accessibility']): ActionTag[] {
+  const tags: ActionTag[] = [];
+  for (const n of access?.needs ?? []) {
+    if (n === 'deaf') tags.push('deaf');
+    if (n === 'blind') tags.push('blind');
+    if (n === 'physical') tags.push('mobility');
+    if (n === 'intellectual') tags.push('cognitive');
+  }
+  if (access?.simpleLanguage && !tags.includes('cognitive')) tags.push('cognitive');
   return tags;
 }
 
@@ -56,6 +73,7 @@ export interface ContextInput {
   family?: FamilyMemberRisk[];
   hotspotSource?: string;
   region?: AiContext['region'];
+  accessibility?: AiContext['accessibility'];
 }
 
 export function buildAiContext(i: ContextInput): AiContext {
@@ -86,7 +104,7 @@ export function buildAiContext(i: ContextInput): AiContext {
   ) as Record<HazardType, RiskAssessment['location']['level']>;
   const guidance = selectActions(
     levels,
-    profileTags(i.profile, (i.family?.length ?? 0) > 1),
+    profileTags(i.profile, (i.family?.length ?? 0) > 1, i.accessibility),
     undefined,
     12,
   ).map((x) => x.text);
@@ -166,6 +184,7 @@ export function buildAiContext(i: ContextInput): AiContext {
       level: f.level,
       priority: f.priority,
     })),
+    accessibility: i.accessibility ?? null,
     saferOutdoorWindows: i.windows.map(describeWindow),
     guidance,
     region: i.region ?? null,

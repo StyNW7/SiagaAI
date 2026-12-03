@@ -6,6 +6,7 @@ import {
   ChevronsRight,
   ClipboardCheck,
   Gauge,
+  HandHeart,
   Home,
   Map as MapIcon,
   MapPin,
@@ -37,6 +38,10 @@ import { cn } from '@/lib/utils';
 import { t } from '@/lib/i18n';
 import { PreferenceToggles } from '@/features/preferences/toggles';
 import { ReturnToStory } from '@/features/story/return-to-story';
+import { AccessAlertWatcher } from '@/features/access/access-watcher';
+import { EmergencyOverlay } from '@/features/access/emergency-overlay';
+import { AccessFab } from '@/features/access/quick-help';
+import { useAccessStore } from '@/features/access/store';
 import { useAssistantStore, useAuthStore, useSettings } from '@/stores';
 
 const navGroups = () => [
@@ -54,6 +59,7 @@ const navGroups = () => [
     items: [
       { to: '/app/action-plan', label: t('Rencana Aksi', 'Action Plan'), icon: ClipboardCheck },
       { to: '/app/family', label: t('Keluarga', 'Family'), icon: Users },
+      { to: '/app/access', label: t('Mode Disabilitas', 'Accessibility Mode'), icon: HandHeart },
     ],
   },
   {
@@ -84,6 +90,7 @@ const pageNames = (): Record<string, string> => ({
   '/app/family': t('Keluarga', 'Family'),
   '/app/community': t('Laporan Warga', 'Community Reports'),
   '/app/alerts': t('Peringatan', 'Alerts'),
+  '/app/access': t('Mode Disabilitas', 'Accessibility Mode'),
   '/app/profile': t('Profil', 'Profile'),
   '/app/settings': t('Pengaturan', 'Settings'),
   '/app/about': t('Data & Metodologi', 'Data & Methodology'),
@@ -302,6 +309,7 @@ function Topbar() {
         <div className="flex-1" />
         <LiveClock />
         <PreferenceToggles className="gap-1.5 sm:gap-2" />
+        <AccessShortcut />
         <Button
           asChild
           variant="ghost"
@@ -340,6 +348,26 @@ function Topbar() {
       </div>
       <LocationPicker open={picker} onOpenChange={setPicker} />
     </header>
+  );
+}
+
+/** Topbar shortcut to Mode Disabilitas — always one tap away, with a live dot when it is on. */
+function AccessShortcut() {
+  const active = useAccessStore((s) => s.needs.length > 0);
+  const label = active
+    ? t('Mode Disabilitas aktif — buka pengaturan', 'Accessibility Mode on — open settings')
+    : t('Mode Disabilitas', 'Accessibility Mode');
+  return (
+    <Tip content={label}>
+      <Button asChild variant="ghost" size="icon" className="relative -mr-1 rounded-full sm:mr-0" aria-label={label}>
+        <Link to="/app/access">
+          <HandHeart className={cn('!size-[19px]', active && 'text-brand')} />
+          {active && (
+            <span className="absolute right-2.5 top-2.5 size-2 rounded-full bg-risk-safe ring-2 ring-canvas" aria-hidden />
+          )}
+        </Link>
+      </Button>
+    </Tip>
   );
 }
 
@@ -438,6 +466,9 @@ export function AppLayout({ children }: { children?: ReactNode }) {
       <Onboarding />
       <InstallPrompt />
       <ReturnToStory />
+      <AccessFab />
+      <AccessAlertWatcher />
+      <EmergencyOverlay />
     </div>
   );
 }

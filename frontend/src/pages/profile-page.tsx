@@ -28,6 +28,7 @@ import { HAZARDS } from '@/lib/risk-levels';
 import { signOut } from '@/services/auth';
 import { useAuthStore, useHistoryStore, useLocationStore, useProfileStore, useSettings } from '@/stores';
 import { t } from '@/lib/i18n';
+import { AccessSummaryCard } from '@/features/access/quick-help';
 
 export default function ProfilePage() {
   useDocumentTitle(t('Profil', 'Profile'));
@@ -102,6 +103,8 @@ export default function ProfilePage() {
               )}
             </CardContent>
           </Card>
+
+          <AccessSummaryCard />
 
           <Card>
             <CardHeader>

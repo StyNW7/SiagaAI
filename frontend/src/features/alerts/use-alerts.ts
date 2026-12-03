@@ -121,6 +121,8 @@ export function useAlerts() {
         sourceUrl: w.link,
         updatedAt: warnings.data?.provenance.fetchedAt ?? w.publishedAt,
         origin: 'official',
+        hazard: w.hazard === 'rain' ? 'flood' : 'weather',
+        local: local.has(w.id),
       });
     }
 
@@ -129,9 +131,10 @@ export function useAlerts() {
     if (latest && !quakes.some((q) => q.id === latest.id)) quakes.unshift(latest);
     for (const q of quakes.slice(0, 15)) {
       const d = haversineKm(location, q);
+      const ql = quakeLevel(q, d);
       out.push({
         id: `eq-${q.id}`,
-        level: quakeLevel(q, d),
+        level: ql,
         category: t('Gempabumi', 'Earthquake'),
         title: t(
           `Gempa M${q.magnitude.toFixed(1)} — ${q.region}`,
@@ -148,6 +151,8 @@ export function useAlerts() {
         updatedAt: earthquakes.data?.provenance.fetchedAt ?? q.time,
         origin: 'official',
         point: { lat: q.lat, lon: q.lon },
+        hazard: 'quake',
+        local: ql === 'critical' || ql === 'warning',
       });
     }
 
@@ -175,6 +180,8 @@ export function useAlerts() {
               : t('SiagaAI · Indikatif', 'SiagaAI · Indicative'),
           updatedAt: assessment.computedAt,
           origin: 'siaga',
+          hazard: k,
+          local: true,
         });
       }
     }

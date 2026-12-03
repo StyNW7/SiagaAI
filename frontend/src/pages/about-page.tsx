@@ -1,4 +1,6 @@
-import { BookOpenText, Cpu, ExternalLink, Lock, Scale, ShieldAlert, Sparkles, Target } from 'lucide-react';
+import { BookOpenText, Cpu, ExternalLink, HandHeart, Lock, Scale, ShieldAlert, Sparkles, Target } from 'lucide-react';
+import { Link } from 'react-router';
+import { NEEDS } from '@/features/access/meta';
 import type { ReactNode } from 'react';
 import { Disclaimer, PageHeader } from '@/components/common/layout-bits';
 import { RiskScaleLegend } from '@/components/common/risk';
@@ -340,6 +342,77 @@ export default function AboutPage() {
           </CardContent>
         </Card>
       </div>
+
+      <Card className="mt-5">
+        <CardHeader>
+          <div>
+            <CardTitle className="flex items-center gap-2">
+              <HandHeart className="size-4 text-brand" /> {t('Mode Disabilitas & aksesibilitas', 'Accessibility Mode & inclusion')}
+            </CardTitle>
+            <p className="mt-1 text-[13px] text-muted">
+              {t(
+                'Mengacu pada WCAG 2.2 tingkat AA dan semangat Early Warnings for All — status kepatuhan ditentukan lewat audit & uji bersama pengguna.',
+                'Guided by WCAG 2.2 level AA and the Early Warnings for All goal — compliance is to be confirmed through audits & user testing.',
+              )}
+            </p>
+          </div>
+          <Link
+            to="/app/access"
+            className="shrink-0 text-[13px] font-semibold text-brand underline-offset-4 hover:underline"
+          >
+            {t('Buka', 'Open')} →
+          </Link>
+        </CardHeader>
+        <CardContent className="space-y-5">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {NEEDS.map((n) => (
+              <div key={n.value} className="rounded-xl border border-line bg-raised p-4">
+                <span className="grid size-9 place-items-center rounded-lg text-white" style={{ background: n.color }}>
+                  <n.icon className="size-[18px]" aria-hidden />
+                </span>
+                <p className="mt-3 text-[14px] font-bold leading-tight">{n.label}</p>
+                <ul className="mt-2 space-y-1.5">
+                  {n.gets.map((g) => (
+                    <li key={g} className="text-[12.5px] leading-snug text-neutral-700">
+                      · {g}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="grid gap-x-8 gap-y-2 text-[13.5px] leading-relaxed text-neutral-700 lg:grid-cols-2">
+            <p>
+              <b>{t('Kapan peringatan muncul.', 'When an alert appears.')}</b>{' '}
+              {t(
+                'Hanya untuk lokasi yang dipilih pengguna: peringatan resmi BMKG untuk provinsinya, gempa ≤30 menit yang dinilai Peringatan/Kritis, atau Siaga Score Tinggi/Kritis (≥61). Profil disabilitas fisik dapat memilih peringatan “Bersiap” sejak Sedang (≥41). Setiap peringatan muncul sekali lalu diam 12 jam.',
+                'Only for the location the user chose: official BMKG warnings for their province, quakes ≤30 minutes old rated Warning/Critical, or a High/Critical Siaga Score (≥61). The physical-disability profile can opt into “Get ready” alerts from Moderate (≥41). Each alert shows once, then stays quiet for 12 hours.',
+              )}
+            </p>
+            <p>
+              <b>{t('AI yang inklusif.', 'Inclusive AI.')}</b>{' '}
+              {t(
+                'Gateway AI hanya menerima kategori kebutuhan (mis. "physical") dan jenis alat bantu — tanpa nama, nomor, atau diagnosis — agar rencana aksi menyesuaikan, mis. bersiap lebih awal atau kalimat ≤ 8 kata. AI dilarang mengarang rute atau tempat evakuasi aksesibel.',
+                'The AI gateway only receives need categories (e.g. "physical") and aid types — never names, numbers or diagnoses — so action plans adapt, e.g. preparing earlier or sentences ≤ 8 words. The AI must not invent accessible routes or shelters.',
+              )}
+            </p>
+            <p>
+              <b>{t('Pendamping.', 'Companion.')}</b>{' '}
+              {t(
+                'Kontak pendamping disimpan hanya di perangkat, atas persetujuan pendamping. Telepon & WhatsApp dibuka oleh aplikasi bawaan ponsel — SiagaAI tidak mengirim pesan otomatis. Lokasi GPS hanya diambil saat pengguna menekan tombol.',
+                'The companion contact is stored only on the device, with the companion’s consent. Calls & WhatsApp open in the phone’s own apps — SiagaAI never sends messages automatically. GPS is only read when the user taps the button.',
+              )}
+            </p>
+            <p>
+              <b>{t('Batasan jujur.', 'Honest limits.')}</b>{' '}
+              {t(
+                'Suara, getar & notifikasi bergantung pada perangkat, browser & izin (getar umumnya hanya Android). Peringatan saat aplikasi tertutup masih dalam pengembangan. Getar & suara tidak pernah menjadi satu-satunya penanda — selalu ada teks & ikon.',
+                'Voice, vibration & notifications depend on the device, browser & permissions (vibration is mostly Android-only). Alerts while the app is closed are still in development. Vibration & voice are never the only cue — there is always text & an icon.',
+              )}
+            </p>
+          </div>
+        </CardContent>
+      </Card>
 
       <Card className="mt-5">
         <CardHeader>

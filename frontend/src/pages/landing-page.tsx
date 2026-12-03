@@ -34,11 +34,13 @@ import { timeAgo } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { locale, t } from '@/lib/i18n';
 import { PreferenceToggles } from '@/features/preferences/toggles';
+import { InclusiveSection } from '@/features/access/landing-inclusive';
 
 const nav = () =>
   [
     ['#cara-kerja', t('Cara kerja', 'How it works')],
     ['#fitur', t('Fitur', 'Features')],
+    ['#inklusif', t('Inklusif', 'Inclusive')],
     ['#teknologi', t('Teknologi', 'Technology')],
     ['#dampak', t('Dampak', 'Impact')],
   ] as const;
@@ -93,6 +95,15 @@ const personas = () => [
     role: t('Pekerja lapangan · 8 jam di luar', 'Field worker · 8 hours outdoors'),
     q: t('Kapan waktu kerja luar paling aman?', 'When is the safest time to work outdoors?'),
     a: t('Istirahat 13.00–15.00 — potensi petir & panas tertinggi.', 'Rest 13:00–15:00 — lightning & heat risk peak.'),
+  },
+  {
+    name: 'Dimas',
+    role: t('Tuli · tinggal bersama ibu', 'Deaf · lives with his mother'),
+    q: t('Bagaimana saya tahu ada bahaya tanpa mendengar sirene?', 'How do I know there is danger without hearing a siren?'),
+    a: t(
+      'Layar merah & getar, langkah bergambar, lalu satu ketukan mengabari Ibu lewat WhatsApp.',
+      'A red screen & vibration, picture steps, then one tap to message Mum on WhatsApp.',
+    ),
   },
 ];
 
@@ -541,6 +552,9 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      {/* ─── INCLUSIVE (Mode Disabilitas) ─────────────────────── */}
+      <InclusiveSection />
 
       {/* ─── TECH ─────────────────────────────────────────────── */}
       <section id="teknologi" className="relative overflow-hidden bg-night py-24 text-white sm:py-28">

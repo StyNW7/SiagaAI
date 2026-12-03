@@ -56,6 +56,8 @@ import { cn } from '@/lib/utils';
 import { describeWeather } from '@/lib/weather-codes';
 import { useHistoryStore, useLocationStore, useSettings } from '@/stores';
 import { t } from '@/lib/i18n';
+import { SpeakButton } from '@/features/access/components';
+import { AccessQuickPanel } from '@/features/access/quick-help';
 
 const analyzed = new Set<string>(JSON.parse(sessionStorage.getItem('siaga.analyzed') ?? '[]'));
 
@@ -169,6 +171,8 @@ export default function DashboardPage() {
         </AraSays>
       )}
 
+      <AccessQuickPanel />
+
       {sequenceVisible ? (
         <AnalysisSequence
           sources={sources}
@@ -190,12 +194,29 @@ export default function DashboardPage() {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <p className="data-label">Indicative Siaga Score</p>
-                      <Tabs value={mode} onValueChange={(v) => setMode(v as typeof mode)}>
-                        <TabsList>
-                          <TabsTrigger value="personal">Personal</TabsTrigger>
-                          <TabsTrigger value="location">{t('Lokasi', 'Location')}</TabsTrigger>
-                        </TabsList>
-                      </Tabs>
+                      <div className="flex items-center gap-2">
+                        <SpeakButton
+                          variant="icon"
+                          label={t('Dengarkan skor', 'Listen to the score')}
+                          lines={() => [
+                            t(
+                              `Siaga Score ${mode === 'personal' ? 'personal' : 'lokasi'} di ${location.name}: ${score.score} dari 100, kategori ${level.label}.`,
+                              `${mode === 'personal' ? 'Personal' : 'Location'} Siaga Score in ${location.name}: ${score.score} out of 100, ${level.label}.`,
+                            ),
+                            t(
+                              `Bahaya utama: ${HAZARDS[score.primaryHazard].label}.`,
+                              `Main hazard: ${HAZARDS[score.primaryHazard].label}.`,
+                            ),
+                            araLine(score.level),
+                          ]}
+                        />
+                        <Tabs value={mode} onValueChange={(v) => setMode(v as typeof mode)}>
+                          <TabsList>
+                            <TabsTrigger value="personal">Personal</TabsTrigger>
+                            <TabsTrigger value="location">{t('Lokasi', 'Location')}</TabsTrigger>
+                          </TabsList>
+                        </Tabs>
+                      </div>
                     </div>
 
                     <div className="mt-5 flex flex-wrap items-end gap-x-6 gap-y-3">
@@ -302,14 +323,25 @@ export default function DashboardPage() {
               generatedAt={brief.data?.generatedAt}
               actions={
                 brief.data && (
-                  <Button
-                    variant="ghost"
-                    size="icon-sm"
-                    onClick={() => refreshBrief()}
-                    aria-label={t('Perbarui brief', 'Refresh brief')}
-                  >
-                    <RefreshCw className={brief.isFetching ? 'animate-spin' : ''} />
-                  </Button>
+                  <div className="flex items-center gap-0.5">
+                    <SpeakButton
+                      variant="icon"
+                      label={t('Dengarkan brief', 'Listen to the brief')}
+                      lines={() => [
+                        brief.data!.output.headline,
+                        ...brief.data!.output.keyPoints.slice(0, 3),
+                        `${t('Langkah berikutnya', 'Next step')}: ${brief.data!.output.nextAction}`,
+                      ]}
+                    />
+                    <Button
+                      variant="ghost"
+                      size="icon-sm"
+                      onClick={() => refreshBrief()}
+                      aria-label={t('Perbarui brief', 'Refresh brief')}
+                    >
+                      <RefreshCw className={brief.isFetching ? 'animate-spin' : ''} />
+                    </Button>
+                  </div>
                 )
               }
             >

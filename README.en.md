@@ -97,6 +97,7 @@ SiagaAI is a **personal risk translator**. Four stages remove the barriers betwe
 | 🗺️ **Siaga Map** | WebGL map with 8 layers: hotspot clusters, heatmap, activity by province, BMKG warnings, city weather, PM2.5, earthquakes, community reports |
 | 🧭 **Regional summary** | Click a province: 24 h / 7 day hotspots, trend, daily chart, capital-city weather, risk score, BMKG warnings, and **Explain with AI** |
 | ✨ **My Risk** | *"What does it mean for me?"*: change your profile and watch the score change, per-indicator contributions, safe-hours index, a 4-persona comparison, and an AI personal impact analysis |
+| ♿ **Accessibility Mode** | Alerts everyone can understand. Voluntary profiles (no diagnosis) for **Deaf** users (red DANGER screen + repeating vibration + picture steps), **blind / low-vision** users (alerts & steps read aloud, *Repeat* button), **physical disability** (earlier *Get ready* alerts, mobility-aid list, *I need evacuation help* button) and **intellectual disability** (short sentences, one step per screen, tap the companion's photo to call, *I am safe*). A companion contact + one-tap WhatsApp message with your location, alert drills, high contrast & reduced motion. Stored on the device only |
 | 🔔 **Alert Center** | BMKG early warnings, BMKG earthquakes, and SiagaAI indicative signals in 4 levels. Earthquake levels account for **distance and age** relative to the user |
 | 📋 **AI Action Plan** | A three-phase plan you can tick off, share, print, keep, and open offline, plus an **emergency go-bag** checklist and tap-to-call emergency numbers (112, 117, 113, 115, 119, 110, 123) |
 | 👨‍👩‍👧 **Family Siaga** | Risk per family member (toddlers, children, older adults, high exposure), priority status, and a family action plan |
@@ -127,6 +128,7 @@ The mascot **Ara**, a preparedness volunteer, guides users on every page and is 
 5. Open **Action Plan** → **Create My Action Plan**, then tick a few steps.
 6. Open **Siaga Map**, click a province, then **Explain with AI**.
 7. Click **Ask Ara** and try *"I'm riding a motorcycle to campus at 8 tomorrow. How does it look?"*.
+8. Open **Accessibility Mode** (hand-heart icon in the top bar or the *Preparedness* menu), pick e.g. *Deaf* + *Physical disability*, add a companion, then press **Start alert drill** to see the DANGER screen → picture steps → contact your companion.
 
 A small label under every AI answer shows which provider produced it (**Google Gemini**, **Groq**, or the *Local Reasoner* when offline).
 
@@ -280,7 +282,7 @@ Run `backend/supabase/seed.sql` once in the SQL Editor to create the demo accoun
 
 ```bash
 cd frontend
-npm run test        # 31 Vitest tests
+npm run test        # 42 Vitest tests
 npm run lint        # ESLint
 npm run typecheck   # strict TypeScript
 npm run build       # typecheck + production build + service worker
