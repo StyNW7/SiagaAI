@@ -10,8 +10,10 @@
 
 [🇮🇩 Bahasa Indonesia](README.md) · **🇬🇧 English**
 
-IT RUSH 2026 · Web Development · Sub-theme **Disaster Mitigation and Climate Change**
+**Skill Our Future: AI4SDGs Lab Indonesia 2026** · Group 33
+Innovation topic **Climate Adaptation & Resilience** · **SDG 13** Climate Action
 
+![SDG 13](https://img.shields.io/badge/SDG-13_Climate_Action-3F7E44)
 ![React 19](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
@@ -20,13 +22,13 @@ IT RUSH 2026 · Web Development · Sub-theme **Disaster Mitigation and Climate C
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres_+_RLS-3FCF8E?logo=supabase&logoColor=white)
 ![Gemini](https://img.shields.io/badge/AI-Gemini_·_Groq-8E75B2?logo=googlegemini&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-offline--ready-5A0FC8?logo=pwa&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-31_passing-2EA44F)
+![Tests](https://img.shields.io/badge/tests-42_passing-2EA44F)
 
-**[🌐 Live demo](https://siaga-ai-rush.vercel.app)** · **[🎬 Demo walkthrough](#-demo-walkthrough)** · **[📐 Methodology](docs/METHODOLOGY.md)** · **[🏗️ Architecture](docs/ARCHITECTURE.md)**
+**[🌐 Live demo](https://siaga-ai-rush.vercel.app)** · **[🇺🇳 AI4SDGs Lab 2026](#-ai4sdgs-lab-2026)** · **[🎬 Demo walkthrough](#-demo-walkthrough)** · **[📐 Methodology](docs/METHODOLOGY.md)** · **[🏗️ Architecture](docs/ARCHITECTURE.md)**
 
 </div>
 
-> Figures in this README come from the competition proposal and are labelled in Indonesian. The app itself is fully bilingual (ID/EN).
+> Figures in this README come from the team's proposal and are labelled in Indonesian. The app itself is fully bilingual (ID/EN).
 
 ---
 
@@ -42,12 +44,35 @@ Core principle: **Algorithm calculates. AI communicates.** Risk scores come from
 
 ## Table of contents
 
-1. [Problem](#-problem) · 2. [Solution](#-solution) · 3. [What sets it apart](#-what-sets-it-apart) · 4. [Features](#-features) · 5. [Screens](#-screens) · 6. [Demo walkthrough](#-demo-walkthrough)
-7. [Architecture](#-architecture) · 8. [Siaga Risk Engine](#-siaga-risk-engine) · 9. [AI integration](#-ai-integration) · 10. [Tech stack](#-tech-stack) · 11. [Data sources](#-data-sources)
-12. [Run locally](#-run-locally) · 13. [Deployment](#-deployment) · 14. [Repository layout](#-repository-layout) · 15. [Quality & testing](#-quality--testing)
-16. [Privacy & security](#-privacy--security) · 17. [Limitations](#-limitations) · 18. [Impact & SDGs](#-impact--sdgs) · 19. [Credits](#-credits--ai-disclosure) · 20. [Team](#-team)
+1. [AI4SDGs Lab 2026](#-ai4sdgs-lab-2026) · 2. [Problem](#-problem) · 3. [Solution](#-solution) · 4. [What sets it apart](#-what-sets-it-apart) · 5. [Features](#-features) · 6. [Screens](#-screens) · 7. [Demo walkthrough](#-demo-walkthrough)
+8. [Architecture](#-architecture) · 9. [Siaga Risk Engine](#-siaga-risk-engine) · 10. [AI integration](#-ai-integration) · 11. [Tech stack](#-tech-stack) · 12. [Data sources](#-data-sources)
+13. [Run locally](#-run-locally) · 14. [Deployment](#-deployment) · 15. [Repository layout](#-repository-layout) · 16. [Quality & testing](#-quality--testing)
+17. [Privacy & security](#-privacy--security) · 18. [Limitations](#-limitations) · 19. [Pilot plan & sustainability](#-pilot-plan--sustainability) · 20. [Impact & SDGs](#-impact--sdgs)
+21. [Credits](#-credits--ai-disclosure) · 22. [Team](#-team)
 
 ---
+
+## 🇺🇳 AI4SDGs Lab 2026
+
+SiagaAI is the innovation proposal of **Group 33** in **Skill Our Future: AI4SDGs Lab Indonesia 2026**, an AI skills programme for young people in support of the SDGs, run by **UNDP** and **InfraDigital Foundation** in collaboration with **Tencent**.
+
+| | |
+|---|---|
+| **Innovation topic** | Climate Adaptation & Resilience |
+| **SDGs** | Primary **SDG 13.1** (resilience to climate hazards) & **13.3** (climate literacy, adaptation, early warning); supporting 11.5, 3.9, and 15 |
+| **Hazard focus** | Forest & land fires and smoke, with floods and extreme weather as complementary hazards |
+| **Initial test cities** | Palangka Raya, Pekanbaru, Palembang, Pontianak, Samarinda, North Jakarta |
+| **Prototype** | [siaga-ai-rush.vercel.app](https://siaga-ai-rush.vercel.app) · proposal figures: [s.id/SiagaAI](https://s.id/SiagaAI) |
+| **Mentor** | Fathan Nidar |
+
+**Relevant programme timeline**
+
+| Activity | Dates |
+|---|---|
+| AI4SDGs Lab & Innovation Challenge | 28 November – 3 December 2026 |
+| Innovation Development & Mentorship | 28 November – 3 December 2026 |
+| Training of Trainers (sharing AI literacy with communities) | 30 November – 5 December 2026 |
+| **Innovation Pitch Day** | **12 – 13 December 2026** |
 
 ## 🚨 Problem
 
@@ -288,7 +313,7 @@ npm run typecheck   # strict TypeScript
 npm run build       # typecheck + production build + service worker
 ```
 
-Automated tests cover score curves and categories, weight redistribution, wildfire/flood scenarios, exposure-modifier bounds, hotspot proximity and wind direction, province matching, safe time windows, the BMKG RSS and FIRMS CSV parsers, FIRMS Area API windows, distance-aware earthquake levels, AI request/schema validation, JSON extraction, and rate limiting.
+Automated tests cover score curves and categories, weight redistribution, wildfire/flood scenarios, exposure-modifier bounds, hotspot proximity and wind direction, province matching, safe time windows, the BMKG RSS and FIRMS CSV parsers, FIRMS Area API windows, distance-aware earthquake levels, AI request/schema validation, JSON extraction, rate limiting, and Accessibility Mode (phone-number normalisation, WhatsApp links, emergency step content, drill messages, and inclusive action filtering).
 
 Manual testing: every page at 360–1440 px with no horizontal overflow, dark/light mode, ID/EN, every data state (loading, success, error, snapshot, offline), and accessibility (skip link, visible focus, ARIA, risk = colour + icon + text). All four Edge Functions were verified with the `@vercel/node` builder.
 
@@ -298,6 +323,7 @@ Manual testing: every page at 360–1440 px with no horizontal overflow, dark/li
 - Score history and reports keep rounded coordinates (±1 km). No medical data; family profiles hold only age group and exposure.
 - Report photos are compressed and stripped of EXIF/GPS on the device; report text is sanitised.
 - Supabase uses **Row Level Security** on every user-owned table, uploads are limited to the owner's folder, and report confirmation goes through a `SECURITY DEFINER` function.
+- **Accessibility Mode** preferences and companion contacts are voluntary, stored on the device only, and can be deleted. The AI gateway receives only need categories (no names, numbers, or diagnoses). Location is sent to a companion only when the user presses the button.
 - API keys stay on the server; security headers (`X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`) are set in `vercel.json`.
 
 ## ⚠️ Limitations
@@ -307,17 +333,46 @@ Manual testing: every page at 360–1440 px with no horizontal overflow, dark/li
 - The map uses 34 province boundaries (before the 2022 Papua split); new provinces map to their parent province.
 - Weights and thresholds are **documented heuristics** not yet calibrated against historical events.
 - Gateway rate limiting is per instance; production scale needs a shared store.
+- Accessibility Mode sound, vibration & notifications depend on the device, browser & permissions (vibration is mostly Android-only); alerts while the app is closed are still in development.
+
+## 🧪 Pilot plan & sustainability
+
+| Stage | Activities |
+|---|---|
+| **1** · Month 1 | Stabilise the prototype, check data sources & status, test API-failure paths, tidy the core flow and docs |
+| **2** · Month 2 | User testing in the six cities, including people with disabilities and older adults; refine Accessibility Mode |
+| **3** · Months 3–4 | Calibrate scores against historical events with prospective BPBD/academic partners; evaluate false and missed alerts |
+| **4** · Months 5–6 | Test notifications, institutional support, and funding model; regional languages & WhatsApp/SMS only after the core passes testing |
+
+**Initial test target:** 60 participants (~10 per city), including at least 12 people with disabilities or older adults. Success indicators:
+
+- ≥ 80% can explain the main hazard, the data limitations, and one suitable action;
+- ≥ 80% complete the core flow unaided within 3 minutes;
+- ≥ 70% report one preparedness action within 7 days.
+
+Pre-field-test requirement: **zero invented numbers and zero harmful advice** across the prepared AI test cases. These figures are targets, not results already achieved.
+
+**Business model (hypothesis, no transactions yet):** core safety information **stays free**.
+
+| Service | Price | Value |
+|---|---|---|
+| Siaga Publik (B2C) | Free | Every core feature for residents |
+| Siaga Plus (B2C) | Rp15,000/month | Multiple locations, non-emergency personal reminders, history |
+| Siaga Institusi (B2B) | From Rp500,000/month | Multi-location dashboard for schools, campuses, companies |
+| Siaga Daerah (B2G) | Annual contract | Regional dashboard & data integration for BPBD |
+| Partnerships & API | By agreement | CSR/NGO support and aggregate data; **personal data is never sold** |
 
 ## 🌏 Impact & SDGs
 
-| SDG | Contribution |
+| SDG | Intended contribution |
 |---|---|
-| **13.1** Climate Action | Resilience and adaptive capacity against wildfires, floods, and extreme weather |
-| **11.5** Sustainable Cities | Reducing disaster impact through personal early action |
-| **3.9 & 3.d** Good Health | Less exposure to smoke/pollution and stronger early warning for health risks |
-| **15** Life on Land | Hotspot monitoring and early wildfire reporting |
+| **13.1** Climate Action | Household resilience and adaptive capacity against wildfires, smoke, floods, and extreme weather |
+| **13.3** Climate Action | Climate-risk literacy and early warnings that lead to early action |
+| **11.5** Sustainable Cities | Community preparedness to reduce disaster impact |
+| **3.9** Good Health | Understanding exposure to smoke and air pollution |
+| **15** Life on Land | Wildfire hotspot monitoring |
 
-Aligned with the **Sendai Framework** (Priorities 1 & 4) and the UN **Early Warnings for All** initiative.
+These are **innovation goals to be evaluated through the pilot**, not proven impact. Aligned with the **Sendai Framework** (Priorities 1 & 4) and the UN **Early Warnings for All** initiative.
 
 ## 📜 Credits & AI disclosure
 
@@ -325,15 +380,16 @@ Aligned with the **Sendai Framework** (Priorities 1 & 4) and the UN **Early Warn
 
 **Data:** BMKG, NASA FIRMS, Open-Meteo (CC BY 4.0) with Copernicus CAMS & GloFAS, © OpenStreetMap contributors, OpenFreeMap/CARTO, ans-4175/peta-indonesia-geojson (MIT), Nominatim, BigDataCloud. 2025 disaster statistics: BNPB.
 
-**AI disclosure:** as required by IT RUSH 2026, development of this repository was assisted by the AI coding assistant **Claude Code (Anthropic)** for code, documentation, and testing. All product decisions, reviews, and testing are the team's responsibility. Inside the product, AI (Gemini/Groq) only explains the algorithm's results.
+**AI disclosure:** development of this repository was assisted by the AI coding assistant **Claude Code (Anthropic)** for code, documentation, and testing, as also disclosed in the proposal. All product decisions, reviews, and testing are the team's responsibility. Inside the product, AI (Gemini/Groq) only explains the algorithm's results.
 
 ## 👤 Team
 
-**Mapres SUNIB vs Everyone**
+**Group 33 · AI4SDGs Lab Indonesia 2026** · Mentor: Fathan Nidar
 
 | Role | Name | Institution |
 |---|---|---|
-| Lead (solo team) | Stanley Nathanael Wijaya | BINUS University |
+| Team Lead | Stanley Nathanael Wijaya | BINUS University |
+| Member | Jovan Diego Benedictus Situngkir | Politeknik Siber dan Sandi Negara (Poltek SSN) |
 
 ---
 

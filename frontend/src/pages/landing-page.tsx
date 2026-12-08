@@ -681,8 +681,8 @@ export default function LandingPage() {
             <Logo />
             <p className="mt-4 max-w-sm text-[13.5px] leading-relaxed text-muted">
               {t(
-                'AI-Powered Personal Disaster Intelligence untuk Indonesia. Karya IT RUSH 2026 — Mitigasi Bencana & Perubahan Iklim.',
-                'AI-Powered Personal Disaster Intelligence for Indonesia. An IT RUSH 2026 entry — Disaster Mitigation & Climate Change.',
+                'AI-Powered Personal Disaster Intelligence untuk Indonesia. Inovasi AI4SDGs Lab Indonesia 2026 — Adaptasi Iklim (SDG 13).',
+                'AI-Powered Personal Disaster Intelligence for Indonesia. An AI4SDGs Lab Indonesia 2026 innovation — Climate Adaptation (SDG 13).',
               )}
             </p>
           </div>

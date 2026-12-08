@@ -113,8 +113,9 @@ Data snapshot dan offline maksimal berstatus *Menua* dan selalu diberi label. Mo
 
 ## Rencana validasi
 
-Bobot dan ambang di atas adalah heuristik produk. Tahap berikutnya:
+Bobot dan ambang di atas adalah heuristik produk yang **belum dikalibrasi**. Rencana validasi mengikuti proposal AI4SDGs Lab 2026 (Kelompok 33):
 
-- kalibrasi terhadap data kejadian historis (DIBI BNPB, arsip FIRMS & ISPU);
-- uji pakar bersama BPBD dan akademisi kebencanaan;
-- uji usabilitas dengan persona target.
+- **Kalibrasi** terhadap data kejadian historis (DIBI BNPB, arsip FIRMS & ISPU) bersama calon mitra BPBD/akademisi, dengan **pembagian data terpisah** antara penyusunan bobot dan evaluasi.
+- **Evaluasi kesalahan**: peringatan keliru dan kejadian terlewat, dibandingkan antarbahaya, antarwilayah, dan antarkelompok paparan.
+- **Uji AI**: konsistensi angka dengan engine, atribusi sumber, bahasa mudah dipahami, dan tidak ada saran di luar data. Syarat sebelum uji lapangan: nol angka rekaan dan nol saran berbahaya pada kasus uji.
+- **Uji pengguna** di enam kota (Palangka Raya, Pekanbaru, Palembang, Pontianak, Samarinda, Jakarta Utara) dengan target 60 peserta, termasuk sedikitnya 12 penyandang disabilitas atau lansia. Indikator: ≥ 80% memahami bahaya utama, keterbatasan data, dan satu tindakan; ≥ 80% menyelesaikan alur inti tanpa bantuan dalam 3 menit; ≥ 70% melakukan satu tindakan kesiapsiagaan dalam 7 hari. Hasil dilaporkan per kelompok agar hambatan akses tidak tersembunyi dalam rata-rata.

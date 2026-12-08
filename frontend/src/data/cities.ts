@@ -478,8 +478,8 @@ export const EXPLORE_PRESETS = [
   preset('palangka-raya', 'Lahan gambut — fokus karhutla & asap', 'Peatland — wildfire & smoke focus'),
   preset('pekanbaru', 'Riau — riwayat kabut asap lintas batas', 'Riau — history of transboundary haze'),
   preset('palembang', 'Sumatera Selatan — gambut & musim kemarau', 'South Sumatra — peat & dry season'),
+  preset('pontianak', 'Kalimantan Barat — asap kiriman lintas wilayah', 'West Kalimantan — haze drifting in from nearby regencies'),
   preset('jakarta-utara', 'Pesisir — banjir rob & hujan ekstrem', 'Coastal — tidal flooding & extreme rain'),
-  preset('bengkulu', 'Tuan rumah IT RUSH — gempa & cuaca pesisir', 'IT RUSH host — earthquakes & coastal weather'),
   preset('samarinda', 'Kalimantan Timur — titik panas aktif', 'East Kalimantan — active hotspots'),
 ];
 

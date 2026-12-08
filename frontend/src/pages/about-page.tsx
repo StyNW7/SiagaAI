@@ -513,8 +513,8 @@ export default function AboutPage() {
             </AccordionItem>
             <AccordionItem value="oss" title={t('Open source & pengungkapan AI', 'Open source & AI disclosure')}>
               {t(
-                'Dibangun dengan React, Vite, TypeScript, Tailwind CSS, Radix UI (pola shadcn/ui), Lucide, MapLibre GL JS, Recharts, TanStack Query, Zustand, React Hook Form, Zod, vite-plugin-pwa & Supabase. Pengembangan dibantu AI coding assistant (Claude Code) sebagaimana diungkapkan di README & proposal sesuai ketentuan IT RUSH 2026.',
-                'Built with React, Vite, TypeScript, Tailwind CSS, Radix UI (shadcn/ui patterns), Lucide, MapLibre GL JS, Recharts, TanStack Query, Zustand, React Hook Form, Zod, vite-plugin-pwa & Supabase. Development was assisted by an AI coding assistant (Claude Code), as disclosed in the README & proposal per IT RUSH 2026 rules.',
+                'Dibangun dengan React, Vite, TypeScript, Tailwind CSS, Radix UI (pola shadcn/ui), Lucide, MapLibre GL JS, Recharts, TanStack Query, Zustand, React Hook Form, Zod, vite-plugin-pwa & Supabase. Pengembangan dibantu AI coding assistant (Claude Code) sebagaimana diungkapkan di README & proposal.',
+                'Built with React, Vite, TypeScript, Tailwind CSS, Radix UI (shadcn/ui patterns), Lucide, MapLibre GL JS, Recharts, TanStack Query, Zustand, React Hook Form, Zod, vite-plugin-pwa & Supabase. Development was assisted by an AI coding assistant (Claude Code), as disclosed in the README & proposal.',
               )}
             </AccordionItem>
           </Accordion>

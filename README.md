@@ -10,8 +10,10 @@
 
 **🇮🇩 Bahasa Indonesia** · [🇬🇧 English](README.en.md)
 
-IT RUSH 2026 · Web Development · Subtema **Mitigasi Bencana dan Perubahan Iklim**
+**Skill Our Future: AI4SDGs Lab Indonesia 2026** · Kelompok 33
+Topik inovasi **Climate Adaptation & Resilience** · **SDG 13** Penanganan Perubahan Iklim
 
+![SDG 13](https://img.shields.io/badge/SDG-13_Climate_Action-3F7E44)
 ![React 19](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
@@ -20,9 +22,9 @@ IT RUSH 2026 · Web Development · Subtema **Mitigasi Bencana dan Perubahan Ikli
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres_+_RLS-3FCF8E?logo=supabase&logoColor=white)
 ![Gemini](https://img.shields.io/badge/AI-Gemini_·_Groq-8E75B2?logo=googlegemini&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-offline--ready-5A0FC8?logo=pwa&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-31_passing-2EA44F)
+![Tests](https://img.shields.io/badge/tests-42_passing-2EA44F)
 
-**[🌐 Demo live](https://siaga-ai-rush.vercel.app)** · **[🎬 Panduan demo](#-panduan-demo)** · **[📐 Metodologi](docs/METHODOLOGY.md)** · **[🏗️ Arsitektur](docs/ARCHITECTURE.md)**
+**[🌐 Demo live](https://siaga-ai-rush.vercel.app)** · **[🇺🇳 AI4SDGs Lab 2026](#-ai4sdgs-lab-2026)** · **[🎬 Panduan demo](#-panduan-demo)** · **[📐 Metodologi](docs/METHODOLOGY.md)** · **[🏗️ Arsitektur](docs/ARCHITECTURE.md)**
 
 </div>
 
@@ -40,12 +42,35 @@ Prinsip inti: **Algorithm calculates. AI communicates.** Skor risiko dihitung ol
 
 ## Daftar isi
 
-1. [Masalah](#-masalah) · 2. [Solusi](#-solusi) · 3. [Keunggulan](#-keunggulan) · 4. [Fitur](#-fitur) · 5. [Tampilan](#-tampilan) · 6. [Panduan demo](#-panduan-demo)
-7. [Arsitektur](#-arsitektur) · 8. [Siaga Risk Engine](#-siaga-risk-engine) · 9. [Integrasi AI](#-integrasi-ai) · 10. [Teknologi](#-teknologi) · 11. [Sumber data](#-sumber-data)
-12. [Menjalankan lokal](#-menjalankan-lokal) · 13. [Deployment](#-deployment) · 14. [Struktur repository](#-struktur-repository) · 15. [Kualitas & pengujian](#-kualitas--pengujian)
-16. [Privasi & keamanan](#-privasi--keamanan) · 17. [Keterbatasan](#-keterbatasan) · 18. [Dampak & SDGs](#-dampak--sdgs) · 19. [Atribusi](#-atribusi--pengungkapan-ai) · 20. [Tim](#-tim)
+1. [AI4SDGs Lab 2026](#-ai4sdgs-lab-2026) · 2. [Masalah](#-masalah) · 3. [Solusi](#-solusi) · 4. [Keunggulan](#-keunggulan) · 5. [Fitur](#-fitur) · 6. [Tampilan](#-tampilan) · 7. [Panduan demo](#-panduan-demo)
+8. [Arsitektur](#-arsitektur) · 9. [Siaga Risk Engine](#-siaga-risk-engine) · 10. [Integrasi AI](#-integrasi-ai) · 11. [Teknologi](#-teknologi) · 12. [Sumber data](#-sumber-data)
+13. [Menjalankan lokal](#-menjalankan-lokal) · 14. [Deployment](#-deployment) · 15. [Struktur repository](#-struktur-repository) · 16. [Kualitas & pengujian](#-kualitas--pengujian)
+17. [Privasi & keamanan](#-privasi--keamanan) · 18. [Keterbatasan](#-keterbatasan) · 19. [Rencana pilot & keberlanjutan](#-rencana-pilot--keberlanjutan) · 20. [Dampak & SDGs](#-dampak--sdgs)
+21. [Atribusi](#-atribusi--pengungkapan-ai) · 22. [Tim](#-tim)
 
 ---
+
+## 🇺🇳 AI4SDGs Lab 2026
+
+SiagaAI adalah proposal inovasi **Kelompok 33** pada **Skill Our Future: AI4SDGs Lab Indonesia 2026**, program pengembangan keterampilan AI bagi anak muda untuk mendukung pencapaian SDGs yang diselenggarakan oleh **UNDP** dan **InfraDigital Foundation**, berkolaborasi dengan **Tencent**.
+
+| | |
+|---|---|
+| **Topik inovasi** | Climate Adaptation & Resilience (Adaptasi Iklim) |
+| **SDGs** | Utama **SDG 13.1** (ketahanan terhadap bahaya iklim) & **13.3** (literasi, adaptasi, peringatan dini); pendukung 11.5, 3.9, dan 15 |
+| **Fokus bahaya** | Karhutla & asap, dengan banjir dan cuaca ekstrem sebagai bahaya pelengkap |
+| **Kota uji awal** | Palangka Raya, Pekanbaru, Palembang, Pontianak, Samarinda, Jakarta Utara |
+| **Prototype** | [siaga-ai-rush.vercel.app](https://siaga-ai-rush.vercel.app) · galeri gambar proposal: [s.id/SiagaAI](https://s.id/SiagaAI) |
+| **Mentor** | Fathan Nidar |
+
+**Linimasa program yang relevan**
+
+| Kegiatan | Jadwal |
+|---|---|
+| AI4SDGs Lab & Innovation Challenge | 28 November – 3 Desember 2026 |
+| Innovation Development & Mentorship | 28 November – 3 Desember 2026 |
+| Training of Trainers (berbagi literasi AI ke komunitas) | 30 November – 5 Desember 2026 |
+| **Innovation Pitch Day** | **12 – 13 Desember 2026** |
 
 ## 🚨 Masalah
 
@@ -308,16 +333,44 @@ Pengujian manual: semua halaman pada lebar 360–1440 px tanpa *overflow* horizo
 - Rate limit gateway bersifat per-instance; skala produksi memerlukan *store* bersama.
 - Suara, getar & notifikasi Mode Disabilitas bergantung pada perangkat, browser & izin (getar umumnya hanya Android); peringatan saat aplikasi tertutup masih dalam pengembangan.
 
+## 🧪 Rencana pilot & keberlanjutan
+
+| Tahap | Kegiatan |
+|---|---|
+| **1** · Bulan 1 | Menstabilkan prototype, memeriksa sumber & status data, menguji kondisi API gagal, merapikan alur inti dan dokumentasi |
+| **2** · Bulan 2 | Uji pengguna di enam kota, termasuk penyandang disabilitas dan lansia; menyempurnakan Mode Disabilitas |
+| **3** · Bulan 3–4 | Kalibrasi skor dengan data historis bersama calon mitra BPBD/akademisi; evaluasi peringatan keliru & terlewat |
+| **4** · Bulan 5–6 | Uji notifikasi, dukungan institusi, dan model pembiayaan; bahasa daerah & kanal WhatsApp/SMS setelah fungsi inti lolos uji |
+
+**Target uji awal:** 60 peserta (±10 per kota), termasuk sedikitnya 12 penyandang disabilitas atau lansia. Indikator keberhasilan:
+
+- ≥ 80% peserta dapat menjelaskan bahaya utama, keterbatasan data, dan satu tindakan yang sesuai;
+- ≥ 80% peserta menyelesaikan alur inti tanpa bantuan dalam 3 menit;
+- ≥ 70% peserta melaporkan satu tindakan kesiapsiagaan dalam 7 hari.
+
+Syarat sebelum uji lapangan: **nol angka rekaan dan nol saran berbahaya** pada kumpulan kasus uji AI. Angka di atas adalah target, bukan hasil yang sudah dicapai.
+
+**Model bisnis (hipotesis, belum ada transaksi):** informasi keselamatan inti **selalu gratis**.
+
+| Layanan | Biaya | Nilai |
+|---|---|---|
+| Siaga Publik (B2C) | Gratis | Seluruh fitur inti untuk warga |
+| Siaga Plus (B2C) | Rp15.000/bulan | Banyak lokasi, pengingat personal non-darurat, riwayat |
+| Siaga Institusi (B2B) | Mulai Rp500.000/bulan | Dashboard banyak lokasi untuk sekolah, kampus, perusahaan |
+| Siaga Daerah (B2G) | Kontrak tahunan | Dashboard regional & integrasi data untuk BPBD |
+| Kemitraan & API | Sesuai kerja sama | Dukungan CSR/NGO dan data agregat; **data pribadi tidak dijual** |
+
 ## 🌏 Dampak & SDGs
 
-| SDG | Kontribusi |
+| SDG | Kontribusi yang dituju |
 |---|---|
-| **13.1** Penanganan Perubahan Iklim | Ketahanan & kapasitas adaptasi terhadap karhutla, banjir, dan cuaca ekstrem |
-| **11.5** Kota Berkelanjutan | Mengurangi dampak bencana lewat tindakan dini yang personal |
-| **3.9 & 3.d** Kehidupan Sehat | Mengurangi paparan asap/polusi dan memperkuat peringatan dini risiko kesehatan |
-| **15** Ekosistem Daratan | Pemantauan titik panas & pelaporan dini karhutla |
+| **13.1** Penanganan Perubahan Iklim | Ketahanan & kapasitas adaptasi rumah tangga terhadap karhutla, asap, banjir, dan cuaca ekstrem |
+| **13.3** Penanganan Perubahan Iklim | Literasi risiko iklim dan peringatan dini yang berujung pada tindakan dini |
+| **11.5** Kota Berkelanjutan | Kesiapsiagaan warga untuk mengurangi dampak bencana |
+| **3.9** Kehidupan Sehat | Pemahaman paparan asap dan polusi udara |
+| **15** Ekosistem Daratan | Pemantauan titik panas karhutla |
 
-Selaras dengan **Kerangka Sendai** (Prioritas 1 & 4) dan inisiatif PBB **Early Warnings for All**.
+Kontribusi ini adalah **tujuan inovasi yang akan dievaluasi lewat pilot**, bukan dampak yang telah terbukti. Selaras dengan **Kerangka Sendai** (Prioritas 1 & 4) dan inisiatif PBB **Early Warnings for All**.
 
 ## 📜 Atribusi & pengungkapan AI
 
@@ -325,15 +378,16 @@ Selaras dengan **Kerangka Sendai** (Prioritas 1 & 4) dan inisiatif PBB **Early W
 
 **Data:** BMKG, NASA FIRMS, Open-Meteo (CC BY 4.0) dengan Copernicus CAMS & GloFAS, © OpenStreetMap contributors, OpenFreeMap/CARTO, ans-4175/peta-indonesia-geojson (MIT), Nominatim, BigDataCloud. Statistik bencana 2025: BNPB.
 
-**Pengungkapan AI:** sesuai ketentuan IT RUSH 2026, pengembangan repository ini dibantu AI coding assistant **Claude Code (Anthropic)** untuk penulisan kode, dokumentasi, dan pengujian. Seluruh keputusan produk, review, dan pengujian menjadi tanggung jawab tim. Di dalam produk, AI (Gemini/Groq) hanya menjelaskan hasil algoritma.
+**Pengungkapan AI:** pengembangan repository ini dibantu AI coding assistant **Claude Code (Anthropic)** untuk penulisan kode, dokumentasi, dan pengujian, sebagaimana juga diungkapkan dalam proposal. Seluruh keputusan produk, review, dan pengujian menjadi tanggung jawab tim. Di dalam produk, AI (Gemini/Groq) hanya menjelaskan hasil algoritma.
 
 ## 👤 Tim
 
-**Mapres SUNIB vs Everyone**
+**Kelompok 33 · AI4SDGs Lab Indonesia 2026** · Mentor: Fathan Nidar
 
 | Peran | Nama | Institusi |
 |---|---|---|
-| Ketua (tim individu) | Stanley Nathanael Wijaya | BINUS University |
+| Ketua Tim | Stanley Nathanael Wijaya | BINUS University |
+| Anggota | Jovan Diego Benedictus Situngkir | Politeknik Siber dan Sandi Negara (Poltek SSN) |
 
 ---
 
