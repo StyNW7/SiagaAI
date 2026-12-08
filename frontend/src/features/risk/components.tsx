@@ -200,7 +200,7 @@ export function AnalysisSequence({
 }) {
   const [tick, setTick] = useState(0);
   useEffect(() => {
-    const id = setInterval(() => setTick((n) => n + 1), 380);
+    const id = setInterval(() => setTick((n) => n + 1), 300);
     return () => clearInterval(id);
   }, []);
   const stateOf = (key: string, i: number): SourceState | 'pending' => {

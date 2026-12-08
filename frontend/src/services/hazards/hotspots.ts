@@ -95,15 +95,16 @@ export interface ProvinceHotspotStats {
   trend: 'increasing' | 'stable' | 'decreasing';
 }
 
+/** Calendar day (YYYY-MM-DD) in WIB (UTC+7), so overnight satellite passes land on the local date. */
+const wibDay = (ms: number) => new Date(ms + 7 * 3_600_000).toISOString().slice(0, 10);
+
 /** Per-province aggregates + daily series (last 7 days) for choropleth and trend sparkline. */
 export function aggregateByProvince(
   hotspots: Hotspot[],
   now = Date.now(),
 ): Map<string, ProvinceHotspotStats> {
   const map = new Map<string, ProvinceHotspotStats>();
-  const days = Array.from({ length: 7 }, (_, i) =>
-    new Date(now - (6 - i) * 86_400_000).toISOString().slice(0, 10),
-  );
+  const days = Array.from({ length: 7 }, (_, i) => wibDay(now - (6 - i) * 86_400_000));
   for (const h of hotspots) {
     if (!h.provinceCode) continue;
     let s = map.get(h.provinceCode);
@@ -122,7 +123,7 @@ export function aggregateByProvince(
     s.total7d++;
     if (age <= 24) s.last24h++;
     else if (age <= 48) s.prev24h++;
-    const day = s.daily.find((d) => d.date === h.time.slice(0, 10));
+    const day = s.daily.find((d) => d.date === wibDay(new Date(h.time).getTime()));
     if (day) day.count++;
   }
   for (const s of map.values()) s.trend = trendOf(s.last24h, s.prev24h);

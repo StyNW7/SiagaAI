@@ -34,6 +34,12 @@ interface ProviderResult {
   model: string;
 }
 
+interface Answer {
+  output: unknown;
+  provider: string;
+  model: string;
+}
+
 /** Carries the upstream HTTP status so the gateway can decide what to try next. */
 class ProviderError extends Error {
   readonly status: number;
@@ -50,6 +56,7 @@ type Provider = (
   task: AiTask,
   model: string,
   timeoutMs: number,
+  signal: AbortSignal,
 ) => Promise<ProviderResult>;
 
 /**
@@ -57,16 +64,20 @@ type Provider = (
  * attempt shares one deadline. Providers retire models without notice; each
  * one therefore has a chain of candidates (the env override first), and a
  * retired / overloaded model falls through to the next candidate.
+ *
+ * Latency: free-tier LLMs vary from 1 s to 15 s+ for the same request. Rather
+ * than wait for a slow primary to time out, the next provider is started in
+ * parallel after HEDGE_AFTER_MS ("hedged request"); the first valid answer wins
+ * and the others are cancelled. Gemini stays first choice whenever it is fast.
  */
 const DEADLINE_MS = 22_000;
 const ATTEMPT_TIMEOUT_MS = 13_000;
 const MIN_ATTEMPT_MS = 2_500;
-/** Time kept back for each fallback provider, so a slow primary cannot starve it. */
-const RESERVE_PER_FALLBACK_MS = 7_000;
+const HEDGE_AFTER_MS = 6_000;
 
 const temperatureFor = (task: AiTask) => (task === "assistant" ? 0.5 : 0.35);
 
-const gemini: Provider = async (system, messages, env, task, model, timeoutMs) => {
+const gemini: Provider = async (system, messages, env, task, model, timeoutMs, signal) => {
   const call = (withThinkingOff: boolean) => {
     const generationConfig: Record<string, unknown> = {
       temperature: temperatureFor(task),
@@ -80,6 +91,7 @@ const gemini: Provider = async (system, messages, env, task, model, timeoutMs) =
       `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
       {
         method: "POST",
+        signal,
         headers: {
           "content-type": "application/json",
           "x-goog-api-key": env.GEMINI_API_KEY!,
@@ -121,11 +133,12 @@ const gemini: Provider = async (system, messages, env, task, model, timeoutMs) =
 
 const openAiCompatible =
   (name: string, url: string, keyVar: string): Provider =>
-  async (system, messages, env, task, model, timeoutMs) => {
+  async (system, messages, env, task, model, timeoutMs, signal) => {
     const res = await fetchWithTimeout(
       url,
       {
         method: "POST",
+        signal,
         headers: {
           "content-type": "application/json",
           authorization: `Bearer ${env[keyVar]}`,
@@ -267,11 +280,13 @@ export async function handleAi(req: Request, env: Env): Promise<Response> {
   const prompt = buildPrompt(task, context, messages);
   const errors: string[] = [];
   const started = Date.now();
-  providers: for (const [index, p] of available.entries()) {
-    const reserve = (available.length - 1 - index) * RESERVE_PER_FALLBACK_MS;
+  const stop = new AbortController();
+
+  /** Tries one provider's model chain; resolves null when it gives up. Never rejects. */
+  const runProvider = async (p: ProviderSpec): Promise<Answer | null> => {
     for (const model of modelCandidates(p, env)) {
-      const remaining = DEADLINE_MS - reserve - (Date.now() - started);
-      if (remaining < MIN_ATTEMPT_MS) continue providers;
+      const remaining = DEADLINE_MS - (Date.now() - started);
+      if (stop.signal.aborted || remaining < MIN_ATTEMPT_MS) return null;
       try {
         const result = await p.run(
           prompt.system,
@@ -280,21 +295,13 @@ export async function handleAi(req: Request, env: Env): Promise<Response> {
           task,
           model,
           Math.min(ATTEMPT_TIMEOUT_MS, remaining),
+          stop.signal,
         );
         const output = validateOutput(task, extractJson(result.text));
-        if (!output) {
-          errors.push(`${result.provider} ${model}: schema_mismatch`);
-          continue;
-        }
-        return json({
-          task,
-          output: sanitize(output),
-          provider: result.provider,
-          model: result.model,
-          generatedAt: new Date().toISOString(),
-          promptVersion: PROMPT_VERSION,
-        });
+        if (output) return { output, provider: result.provider, model: result.model };
+        errors.push(`${result.provider} ${model}: schema_mismatch`);
       } catch (e) {
+        if (stop.signal.aborted) return null;
         errors.push(
           (e as Error).name === "AbortError"
             ? `${p.modelVar} ${model}: timeout`
@@ -302,9 +309,55 @@ export async function handleAi(req: Request, env: Env): Promise<Response> {
         );
         // A rejected key will fail for every model of this provider.
         if (e instanceof ProviderError && (e.status === 401 || e.status === 403))
-          continue providers;
+          return null;
       }
     }
-  }
+    return null;
+  };
+
+  // Hedged race: start the primary; start the next provider when the current
+  // one gives up or after HEDGE_AFTER_MS without an answer. First valid wins.
+  const answer = await new Promise<Answer | null>((resolve) => {
+    let next = 0;
+    let running = 0;
+    let settled = false;
+    let hedge: ReturnType<typeof setTimeout> | undefined;
+    const finish = (value: Answer | null) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(hedge);
+      resolve(value);
+    };
+    const launch = () => {
+      if (settled) return;
+      if (next >= available.length) {
+        if (running === 0) finish(null);
+        return;
+      }
+      const p = available[next++];
+      running++;
+      clearTimeout(hedge);
+      hedge = setTimeout(launch, HEDGE_AFTER_MS);
+      runProvider(p)
+        .catch(() => null)
+        .then((value) => {
+          running--;
+          if (value) finish(value);
+          else launch();
+        });
+    };
+    launch();
+  });
+  stop.abort();
+
+  if (answer)
+    return json({
+      task,
+      output: sanitize(answer.output),
+      provider: answer.provider,
+      model: answer.model,
+      generatedAt: new Date().toISOString(),
+      promptVersion: PROMPT_VERSION,
+    });
   return json({ error: "ai_unavailable", detail: errors }, 502);
 }

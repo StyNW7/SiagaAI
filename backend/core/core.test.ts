@@ -1,7 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { validateOutput, validateRequest } from "../../ai/contracts.ts";
 import { buildPrompt, SYSTEM_PROMPT } from "../../ai/prompts.ts";
-import { extractJson } from "./ai-gateway.ts";
+import { extractJson, handleAi } from "./ai-gateway.ts";
 import { parseIndoDate, parseNowcastRss } from "./alerts.ts";
 import { areaUrls, parseFirmsCsv } from "./hotspots.ts";
 import { rateLimit } from "./http.ts";
@@ -121,5 +121,68 @@ describe("AI gateway guards", () => {
     const key = `test-${Math.random()}`;
     for (let i = 0; i < 3; i++) expect(rateLimit(key, 3, 60_000).ok).toBe(true);
     expect(rateLimit(key, 3, 60_000).ok).toBe(false);
+  });
+});
+
+describe("AI gateway hedged providers", () => {
+  const plan = {
+    title: "Rencana",
+    summary: "Ringkas",
+    rightNow: ["a", "b"],
+    nextHours: ["c", "d"],
+    ifWorsens: ["e", "f"],
+    officialNote: "Ikuti BMKG",
+  };
+  const env = { GEMINI_API_KEY: "g", GROQ_API_KEY: "q" };
+  const request = () =>
+    new Request("http://local/api/ai", {
+      method: "POST",
+      headers: { "x-forwarded-for": `10.0.0.${Math.floor(Math.random() * 250)}` },
+      body: JSON.stringify({
+        task: "action-plan",
+        context: { location: { name: "Palangka Raya", lat: -2.2, lon: 113.9 }, risk: {} },
+      }),
+    });
+  const geminiReply = () =>
+    new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(plan) }] } }] }));
+  const groqReply = () =>
+    new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(plan) } }] }));
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it("starts the fallback after the hedge delay and cancels the slow primary", async () => {
+    vi.useFakeTimers();
+    let geminiAborted = false;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string, init: RequestInit) => {
+        if (url.includes("googleapis"))
+          return new Promise((_, reject) =>
+            init.signal?.addEventListener("abort", () => {
+              geminiAborted = true;
+              reject(Object.assign(new Error("aborted"), { name: "AbortError" }));
+            }),
+          );
+        return Promise.resolve(groqReply());
+      }),
+    );
+    const pending = handleAi(request(), env);
+    await vi.advanceTimersByTimeAsync(6_100);
+    const body = (await (await pending).json()) as { provider: string };
+    expect(body.provider).toBe("Groq");
+    expect(geminiAborted).toBe(true);
+  });
+
+  it("keeps the primary when it answers quickly", async () => {
+    const fetchMock = vi.fn((url: string) =>
+      Promise.resolve(url.includes("googleapis") ? geminiReply() : groqReply()),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const body = (await (await handleAi(request(), env)).json()) as { provider: string };
+    expect(body.provider).toBe("Google Gemini");
+    expect(fetchMock.mock.calls.some(([u]) => String(u).includes("groq"))).toBe(false);
   });
 });

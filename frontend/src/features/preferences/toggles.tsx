@@ -4,18 +4,18 @@ import { LANGS, t, type Lang } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { useSettings, type ThemePref } from '@/stores';
 import { useResolvedTheme } from './theme';
+import { switchTheme } from './theme-transition';
 
 /** One-tap light/dark switch with an animated sun ↔ moon. */
 export function ThemeToggle({ className, tone = 'default' }: { className?: string; tone?: 'default' | 'onDark' }) {
   const theme = useResolvedTheme();
-  const setTheme = useSettings((s) => s.setTheme);
   const dark = theme === 'dark';
   const label = dark ? t('Ganti ke mode terang', 'Switch to light mode') : t('Ganti ke mode gelap', 'Switch to dark mode');
   return (
     <Tip content={label}>
       <button
         type="button"
-        onClick={() => setTheme(dark ? 'light' : 'dark')}
+        onClick={(e) => switchTheme(dark ? 'light' : 'dark', e)}
         aria-label={label}
         aria-pressed={dark}
         className={cn(
@@ -97,11 +97,43 @@ export function LanguageToggle({ className, tone = 'default' }: { className?: st
   );
 }
 
-/** Both switches side by side. */
-export function PreferenceToggles({ className, tone }: { className?: string; tone?: 'default' | 'onDark' }) {
+/** One round ID ⇄ EN button — the same footprint as the theme switch, for tight mobile bars. */
+export function LanguageButton({ className }: { className?: string }) {
+  const lang = useSettings((s) => s.lang);
+  const setLang = useSettings((s) => s.setLang);
+  const next: Lang = lang === 'id' ? 'en' : 'id';
+  const label = lang === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia';
   return (
-    <div className={cn('flex items-center gap-2', className)}>
-      <LanguageToggle tone={tone} />
+    <Tip content={label}>
+      <button
+        type="button"
+        onClick={() => setLang(next)}
+        aria-label={label}
+        className={cn(
+          'grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface font-mono text-[11px] font-semibold tracking-[0.06em] text-ink transition-colors hover:border-line-strong hover:bg-raised',
+          className,
+        )}
+      >
+        {lang.toUpperCase()}
+      </button>
+    </Tip>
+  );
+}
+
+/** Both switches side by side. `compactOnMobile` swaps the ID | EN pill for one round button below `sm`. */
+export function PreferenceToggles({
+  className,
+  tone,
+  compactOnMobile,
+}: {
+  className?: string;
+  tone?: 'default' | 'onDark';
+  compactOnMobile?: boolean;
+}) {
+  return (
+    <div className={cn('flex shrink-0 items-center gap-2', className)}>
+      {compactOnMobile && <LanguageButton className="sm:hidden" />}
+      <LanguageToggle tone={tone} className={compactOnMobile ? 'hidden sm:inline-grid' : undefined} />
       <ThemeToggle tone={tone} />
     </div>
   );
@@ -110,7 +142,6 @@ export function PreferenceToggles({ className, tone }: { className?: string; ton
 /** Full theme chooser (Light / Dark / System) for the settings page. */
 export function ThemeChooser() {
   const pref = useSettings((s) => s.theme);
-  const setTheme = useSettings((s) => s.setTheme);
   const options: { value: ThemePref; label: string; hint: string; icon: typeof Sun }[] = [
     { value: 'light', label: t('Terang', 'Light'), hint: t('Hangat & bersih', 'Warm & clean'), icon: Sun },
     { value: 'dark', label: t('Gelap', 'Dark'), hint: t('Nyaman di malam hari', 'Easy on the eyes at night'), icon: Moon },
@@ -126,7 +157,7 @@ export function ThemeChooser() {
             type="button"
             role="radio"
             aria-checked={active}
-            onClick={() => setTheme(o.value)}
+            onClick={(e) => switchTheme(o.value, e)}
             className={cn(
               'group flex min-w-0 flex-col overflow-hidden rounded-xl border text-left transition-all',
               active ? 'border-brand ring-2 ring-brand/20' : 'border-line hover:border-line-strong',

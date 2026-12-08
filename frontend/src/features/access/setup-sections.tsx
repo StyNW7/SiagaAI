@@ -713,7 +713,7 @@ export function DrillLauncher({ locationName }: { locationName: string }) {
               aria-checked={on}
               onClick={() => setHazard(h.value)}
               className={cn(
-                'flex flex-col items-center gap-1.5 rounded-xl border px-1 py-2.5 text-[11.5px] font-semibold transition-all',
+                'flex min-w-0 flex-col items-center gap-1.5 rounded-xl border px-0.5 py-2.5 text-[10.5px] font-semibold tracking-[-0.01em] transition-all',
                 on ? 'border-brand bg-brand-pale text-brand-dark ring-2 ring-brand/15' : 'border-line text-muted hover:border-line-strong hover:text-ink',
               )}
             >

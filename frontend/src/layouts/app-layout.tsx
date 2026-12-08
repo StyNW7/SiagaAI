@@ -267,8 +267,8 @@ function Topbar() {
   const page = pageNames()[pathname.replace(/\/$/, '')] ?? 'SiagaAI';
   return (
     <header className="sticky top-[var(--safe-top)] z-30 border-b border-line/80 bg-canvas/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-[1600px] items-center gap-3 px-4 sm:px-6 lg:px-10">
-        <Link to="/" className="md:hidden" aria-label={t('SiagaAI beranda', 'SiagaAI home')}>
+      <div className="mx-auto flex h-16 max-w-[1600px] items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:px-10">
+        <Link to="/" className="hidden shrink-0 sm:block md:hidden" aria-label={t('SiagaAI beranda', 'SiagaAI home')}>
           <LogoMark className="size-8" />
         </Link>
         <p className="hidden shrink-0 items-center gap-2.5 text-[13px] lg:flex">
@@ -302,19 +302,19 @@ function Topbar() {
             </span>
           </span>
           <ChevronDown
-            className="size-4 shrink-0 text-subtle transition-transform group-hover:translate-y-0.5"
+            className="hidden size-4 shrink-0 text-subtle transition-transform group-hover:translate-y-0.5 sm:block"
             aria-hidden
           />
         </button>
         <div className="flex-1" />
         <LiveClock />
-        <PreferenceToggles className="gap-1.5 sm:gap-2" />
+        <PreferenceToggles compactOnMobile className="gap-1.5 sm:gap-2" />
         <AccessShortcut />
         <Button
           asChild
           variant="ghost"
           size="icon"
-          className="relative rounded-full"
+          className="relative shrink-0 rounded-full"
           aria-label={t(
             `Pusat peringatan, ${urgent} peringatan penting belum dibaca`,
             `Alert center, ${urgent} unread important alerts`,
@@ -359,7 +359,7 @@ function AccessShortcut() {
     : t('Mode Disabilitas', 'Accessibility Mode');
   return (
     <Tip content={label}>
-      <Button asChild variant="ghost" size="icon" className="relative -mr-1 rounded-full sm:mr-0" aria-label={label}>
+      <Button asChild variant="ghost" size="icon" className="relative shrink-0 rounded-full" aria-label={label}>
         <Link to="/app/access">
           <HandHeart className={cn('!size-[19px]', active && 'text-brand')} />
           {active && (

@@ -557,10 +557,10 @@ export default function DashboardPage() {
                       <li key={a.id}>
                         <Link
                           to="/app/alerts"
-                          className="group flex items-start gap-3.5 py-3.5 transition-colors hover:bg-raised"
+                          className="group -mx-2 flex items-stretch gap-3 rounded-lg px-2 py-3.5 transition-colors hover:bg-raised"
                         >
                           <span
-                            className="mt-1.5 size-2 shrink-0 rounded-full"
+                            className="w-[3px] shrink-0 self-stretch rounded-full"
                             style={{ background: ALERT_LEVELS[a.level].color }}
                             aria-hidden
                           />
@@ -633,14 +633,7 @@ export default function DashboardPage() {
                         </div>
                       )}
                       <p className="ml-auto max-w-[44%] text-right text-[12.5px] leading-snug text-muted">
-                        {airQuality.data.pm25 <= 15
-                          ? t('Baik untuk aktivitas luar.', 'Good for outdoor activities.')
-                          : airQuality.data.pm25 <= 35
-                            ? t(
-                                'Sedang — kelompok sensitif hati-hati.',
-                                'Moderate — sensitive groups take care.',
-                              )
-                            : t('Tidak sehat — pakai masker.', 'Unhealthy — wear a mask.')}
+                        {airAdvice(Math.round(airQuality.data.pm25), airQuality.data.usAqi)}
                       </p>
                     </div>
                   ) : airQuality.state === 'loading' ? (
@@ -755,6 +748,19 @@ export default function DashboardPage() {
       <LocationPicker open={picker} onOpenChange={setPicker} onPicked={() => setShowSequence(true)} />
     </div>
   );
+}
+
+/** Advice from the worse of PM2.5 (µg/m³, WHO/ISPU-style bands) and US AQI, so the text never contradicts either number. */
+function airAdvice(pm25: number, usAqi?: number | null) {
+  const aqi = usAqi ?? 0;
+  if (pm25 <= 15 && aqi <= 50) return t('Baik untuk aktivitas luar.', 'Good for outdoor activities.');
+  if (pm25 <= 35 && aqi <= 100) return t('Sedang — kelompok sensitif hati-hati.', 'Moderate — sensitive groups take care.');
+  if (pm25 <= 55 && aqi <= 150)
+    return t(
+      'Tidak sehat bagi kelompok sensitif — kurangi aktivitas luar.',
+      'Unhealthy for sensitive groups — limit time outdoors.',
+    );
+  return t('Tidak sehat — pakai masker.', 'Unhealthy — wear a mask.');
 }
 
 function ScoreNumber({ value }: { value: number }) {

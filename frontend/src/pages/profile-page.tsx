@@ -25,6 +25,7 @@ import { useDocumentTitle } from '@/hooks/use-misc';
 import { useActiveLocation } from '@/hooks/use-siaga-data';
 import { formatDateTime } from '@/lib/format';
 import { HAZARDS } from '@/lib/risk-levels';
+import { cn } from '@/lib/utils';
 import { signOut } from '@/services/auth';
 import { useAuthStore, useHistoryStore, useLocationStore, useProfileStore, useSettings } from '@/stores';
 import { t } from '@/lib/i18n';
@@ -71,7 +72,7 @@ export default function ProfilePage() {
                 <p className="truncate text-[17px] font-bold tracking-[-0.01em]">
                   {user?.name ?? t('Mode tamu', 'Guest mode')}
                 </p>
-                <p className="truncate text-[13px] text-muted">
+                <p className={cn('text-[13px] text-muted', user && 'truncate')}>
                   {user ? user.email : t('Fitur inti tetap bisa dipakai', 'Core features still work')}
                 </p>
                 {user && (

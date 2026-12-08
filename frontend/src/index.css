@@ -476,6 +476,25 @@ html.theme-ready .panel {
     color 0.25s ease;
 }
 
+/* Circular theme reveal (View Transitions API, see features/preferences/theme-transition.ts):
+   the new theme grows out of the toggle over a frozen snapshot of the old one. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+/* The reveal already animates the change, so skip the colour fade underneath it. */
+html.theme-switching body,
+html.theme-switching .panel {
+  transition: none !important;
+}
+
 /* MapLibre polish */
 .maplibregl-popup-content {
   border-radius: 14px !important;

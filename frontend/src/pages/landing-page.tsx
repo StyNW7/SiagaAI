@@ -612,7 +612,7 @@ export default function LandingPage() {
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
           <Reveal className="grid gap-6 lg:grid-cols-12">
             <h2 className="text-balance text-[32px] font-bold leading-[1.1] tracking-[-0.035em] sm:text-[44px] lg:col-span-7">
-              {t('Mitigasi bencana & iklim,', 'Disaster & climate mitigation,')}{' '}
+              {t('Adaptasi iklim & bencana,', 'Climate & disaster adaptation,')}{' '}
               <span className="text-neutral-400 dark:text-neutral-500">{t('dari warga untuk warga.', 'by citizens, for citizens.')}</span>
             </h2>
             <p className="self-end text-[15px] leading-relaxed text-muted lg:col-span-4 lg:col-start-9">
@@ -622,10 +622,10 @@ export default function LandingPage() {
           </Reveal>
           <div className="mt-12 grid gap-px overflow-hidden rounded-[20px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ['13', t('Aksi Iklim', 'Climate Action'), t('Ketahanan & adaptasi bencana iklim', 'Resilience & adaptation to climate disasters'), '#4E9A53'],
-              ['11', t('Kota Berkelanjutan', 'Sustainable Cities'), t('Kurangi dampak bencana bagi warga', 'Reduce disaster impacts on residents'), '#E8890C'],
-              ['3', t('Hidup Sehat', 'Good Health'), t('Paparan polusi & peringatan kesehatan', 'Pollution exposure & health warnings'), '#58AE42'],
-              ['15', t('Ekosistem Darat', 'Life on Land'), t('Pemantauan dini karhutla', 'Early wildfire monitoring'), '#45B12F'],
+              ['13', t('Aksi Iklim', 'Climate Action'), t('Ketahanan, literasi risiko & peringatan dini (13.1 · 13.3)', 'Resilience, risk literacy & early warning (13.1 · 13.3)'), '#4E9A53'],
+              ['11', t('Kota Berkelanjutan', 'Sustainable Cities'), t('Kesiapsiagaan warga kurangi dampak bencana (11.5)', 'Prepared residents, smaller disaster impacts (11.5)'), '#E8890C'],
+              ['3', t('Hidup Sehat', 'Good Health'), t('Pahami paparan asap & polusi udara (3.9)', 'Understand smoke & air-pollution exposure (3.9)'), '#58AE42'],
+              ['15', t('Ekosistem Darat', 'Life on Land'), t('Pemantauan titik panas karhutla', 'Wildfire hotspot monitoring'), '#45B12F'],
             ].map(([n, title, d, c], i) => (
               <Reveal key={n} delay={i * 70} className="bg-surface p-6 sm:p-7">
                 <span className="flex items-baseline gap-2">
@@ -723,8 +723,20 @@ export default function LandingPage() {
 function LandingNav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
+    const ids = nav().map(([href]) => href.slice(1));
+    const on = () => {
+      setScrolled(window.scrollY > 24);
+      // Scroll-spy: the last section whose top has passed the header line.
+      const line = window.innerHeight * 0.35;
+      let current: string | null = null;
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      setActive(current);
+    };
     on();
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
@@ -755,7 +767,11 @@ function LandingNav() {
             <a
               key={href}
               href={href}
-              className="rounded-full px-4 py-1.5 text-[13.5px] font-medium text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-ink"
+              aria-current={active === href.slice(1) ? 'location' : undefined}
+              className={cn(
+                'rounded-full px-4 py-1.5 text-[13.5px] font-medium transition-colors hover:bg-neutral-100 hover:text-ink',
+                active === href.slice(1) ? 'bg-neutral-100 text-ink' : 'text-neutral-600',
+              )}
             >
               {label}
             </a>

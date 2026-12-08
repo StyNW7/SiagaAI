@@ -28,7 +28,12 @@ export function SyncManager() {
         if (d.family.length) useFamilyStore.getState().setMembers(d.family);
         if (d.locations.length) useLocationStore.getState().setSaved(d.locations);
         if (d.plans.length) usePlanStore.getState().setPlans(d.plans);
-        toast.success(t('Data akun tersinkron dari cloud', 'Account data synced from the cloud'));
+        // Confirm the sync once per session (i.e. right after sign-in), not on every page load.
+        const key = `siaga.synced.${user.id}`;
+        if (!sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, '1');
+          toast.success(t('Data akun tersinkron dari cloud', 'Account data synced from the cloud'));
+        }
       })
       .catch(() => toast.error(t('Sinkronisasi cloud gagal — data tetap tersimpan di perangkat', 'Cloud sync failed — your data is still saved on this device')));
   }, [user]);

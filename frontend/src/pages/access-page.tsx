@@ -218,14 +218,10 @@ export default function AccessPage() {
 
         <aside className="space-y-5 lg:col-span-5 xl:col-span-4">
           <div className="space-y-5 lg:sticky lg:top-24">
+            {/* Drill CTA first: the sticky column is taller than most laptop screens, so the
+                button must sit near its top to stay reachable while the left column scrolls. */}
             <Card id="latihan" className="overflow-hidden">
-              <div className="relative border-b border-line bg-[linear-gradient(180deg,var(--color-raised),var(--color-surface))] px-5 pb-6 pt-6">
-                <p className="data-label text-center">{t('Pratinjau peringatan', 'Alert preview')}</p>
-                <div className="mt-5">
-                  <PhonePreview />
-                </div>
-              </div>
-              <CardContent className="pt-5">
+              <CardContent className="border-b border-line pt-5">
                 <p className="text-[16px] font-bold">{t('Latihan peringatan', 'Alert drill')}</p>
                 <p className="mb-4 mt-0.5 text-[13px] leading-relaxed text-muted">
                   {t(
@@ -235,6 +231,12 @@ export default function AccessPage() {
                 </p>
                 <DrillLauncher locationName={location.name} />
               </CardContent>
+              <div className="relative bg-[linear-gradient(180deg,var(--color-raised),var(--color-surface))] px-5 pb-6 pt-6">
+                <p className="data-label text-center">{t('Pratinjau peringatan', 'Alert preview')}</p>
+                <div className="mt-5">
+                  <PhonePreview />
+                </div>
+              </div>
             </Card>
 
             <Card>

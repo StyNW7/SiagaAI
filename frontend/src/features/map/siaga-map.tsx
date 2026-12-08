@@ -243,8 +243,12 @@ function SiagaMapInner({
         'bottom-right',
       );
 
-      map.on('load', () => {
-        if (!map) return;
+      // Add overlays as soon as the style is parsed ('style.load'), not after every basemap
+      // tile & glyph has arrived ('load'), so hotspots & provinces appear seconds earlier.
+      let setupDone = false;
+      const setup = () => {
+        if (!map || setupDone) return;
+        setupDone = true;
         map.addSource('provinces', {
           type: 'geojson',
           data: { type: 'FeatureCollection', features: [] },
@@ -478,7 +482,12 @@ function SiagaMapInner({
           ?.querySelector('.maplibregl-ctrl-attrib')
           ?.classList.remove('maplibregl-compact-show');
         setReady(true);
-      });
+      };
+      if (map.isStyleLoaded()) setup();
+      else {
+        map.once('style.load', setup);
+        map.once('load', setup); // safety net if 'style.load' was missed
+      }
     });
 
     const ro = new ResizeObserver(() => mapRef.current?.resize());

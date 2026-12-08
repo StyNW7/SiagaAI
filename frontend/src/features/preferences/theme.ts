@@ -25,6 +25,17 @@ export function useResolvedTheme(): ResolvedTheme {
 
 const THEME_COLOR: Record<ResolvedTheme, string> = { light: '#D71920', dark: '#0E0E0D' };
 
+/** Writes the resolved theme onto <html> (class, color-scheme, theme-color). Idempotent. */
+export function applyTheme(theme: ResolvedTheme) {
+  const root = document.documentElement;
+  root.classList.toggle('dark', theme === 'dark');
+  root.style.colorScheme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
+}
+
+/** Current OS preference, for resolving 'system' outside React. */
+export const systemTheme = (): ResolvedTheme => systemSnapshot();
+
 /** Applies theme + language to <html> (class, color-scheme, lang, theme-color). */
 export function usePreferencesSync() {
   const theme = useResolvedTheme();
@@ -32,9 +43,7 @@ export function usePreferencesSync() {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.toggle('dark', theme === 'dark');
-    root.style.colorScheme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
+    applyTheme(theme);
     // Enable colour transitions only after the first paint to avoid a flash on load.
     const id = requestAnimationFrame(() => root.classList.add('theme-ready'));
     return () => cancelAnimationFrame(id);

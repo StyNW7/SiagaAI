@@ -299,7 +299,7 @@ export function AccessSummaryCard({ className }: { className?: string }) {
   return (
     <section
       className={cn(
-        'relative overflow-hidden rounded-card border border-line bg-surface p-5 shadow-soft sm:p-6',
+        '@container relative overflow-hidden rounded-card border border-line bg-surface p-5 shadow-soft sm:p-6',
         className,
       )}
     >
@@ -307,7 +307,7 @@ export function AccessSummaryCard({ className }: { className?: string }) {
         aria-hidden
         className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--color-brand)_14%,transparent),transparent_70%)]"
       />
-      <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center">
+      <div className="relative flex flex-col gap-4 @lg:flex-row @lg:items-center">
         <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand text-white shadow-[0_6px_18px_rgb(163_19_25/0.3)]">
           <HandHeart className="size-6" aria-hidden />
         </span>
@@ -348,7 +348,7 @@ export function AccessSummaryCard({ className }: { className?: string }) {
         <Link
           to="/app/access"
           className={cn(
-            'inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-[10px] px-4 text-[13.5px] font-semibold transition-colors',
+            'inline-flex h-10 shrink-0 items-center justify-center gap-1.5 self-start rounded-[10px] px-4 text-[13.5px] font-semibold transition-colors @lg:self-auto',
             active ? 'border border-line-strong/80 bg-surface text-ink hover:bg-raised' : 'bg-brand text-white hover:bg-brand-dark',
           )}
         >
