@@ -50,6 +50,10 @@ Aturan khusus karhutla:
 - **Kekeringan** diredam oleh hujan, yaitu `× 1 / (1 + hujan24j / 5)`.
 - **Tanpa deteksi termal dalam 100 km**, skor karhutla dibatasi maksimal **35**, karena cuaca kering saja bukan kebakaran.
 
+Aturan khusus asap:
+
+- **Batas bawah PM2.5 terukur**: mulai PM2.5 ≥ 35 µg/m³ (tidak sehat bagi kelompok sensitif), skor asap tidak pernah lebih rendah dari skor kurva PM2.5. Titik panas searah angin dan jarak pandang dapat *menaikkan* skor, tetapi tidak boleh *mengencerkan* udara tidak sehat yang benar-benar terukur. Tanpa aturan ini, PM2.5 setinggi apa pun tanpa titik panas hanya mencapai skor ±50.
+
 Arah angin: titik panas dianggap *searah angin* bila bearing dari pengguna ke titik panas berada dalam ±45° dari arah datangnya angin (konvensi meteorologi). Artinya, asap dari titik tersebut dapat terbawa angin ke arah pengguna.
 
 ## Komposit lokasi

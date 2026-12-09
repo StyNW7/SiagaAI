@@ -121,10 +121,14 @@ export default defineConfig(({ mode }) => {
       chunkSizeWarningLimit: 1200,
       rollupOptions: {
         output: {
-          manualChunks: {
-            maplibre: ['maplibre-gl'],
-            charts: ['recharts'],
-            react: ['react', 'react-dom', 'react-router'],
+          // Function form on purpose: the object form also drags shared helpers (used by the entry)
+          // into the named chunk, which made the 475 kB recharts chunk load on every page, landing included.
+          // Recharts is left to Rollup so it ships as an async chunk with the lazy pages that use it.
+          manualChunks(id) {
+            if (!id.includes('/node_modules/')) return undefined;
+            if (id.includes('/node_modules/maplibre-gl/')) return 'maplibre';
+            if (/\/node_modules\/(react|react-dom|react-router|scheduler)\//.test(id)) return 'react';
+            return undefined;
           },
         },
       },

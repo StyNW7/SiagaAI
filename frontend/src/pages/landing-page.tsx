@@ -711,7 +711,8 @@ export default function LandingPage() {
             contributors.
           </div>
         </div>
-        <div className="border-t border-line px-5 py-6 sm:px-8">
+        {/* Extra bottom room so the floating back-to-top button never covers the disclaimer. */}
+        <div className="border-t border-line px-5 pb-24 pt-6 sm:px-8 sm:pb-8 sm:pr-24">
           <Disclaimer className="mx-auto max-w-[1360px]" />
         </div>
       </footer>

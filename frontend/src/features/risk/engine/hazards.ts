@@ -156,6 +156,8 @@ export function combineFactors(
   inputs: FactorInput[],
   headline: string,
   cap?: number,
+  /** Lower bound backed by a direct measurement (e.g. PM2.5 for smoke); supporting indicators may raise but never dilute it. */
+  floor?: { value: number | null; note: string },
 ): HazardScore {
   const nominal = inputs.reduce((s, f) => s + f.weight, 0);
   const availableWeight = inputs.filter((f) => f.normalized != null).reduce((s, f) => s + f.weight, 0);
@@ -177,6 +179,10 @@ export function combineFactors(
   const available = coverage >= MIN_COVERAGE;
   let score = available ? factors.reduce((s, f) => s + f.contribution, 0) : 0;
   let note: string | undefined;
+  if (available && floor?.value != null && score < floor.value) {
+    score = floor.value;
+    note = floor.note;
+  }
   if (cap != null && score > cap) {
     score = cap;
     note = t(
@@ -357,6 +363,17 @@ export function scoreSmoke(s: HazardSignals): HazardScore {
       },
     ],
     headline,
+    undefined,
+    {
+      // PM2.5 is what people actually breathe: clear skies or no upwind hotspots must not
+      // water down a measured unhealthy reading (otherwise AQI 200+ could never exceed ~50).
+      // Applies from 35 µg/m³ (curve score 30, "unhealthy for sensitive groups") upwards.
+      value: pm != null && pm >= 30 ? pm : null,
+      note: t(
+        'Skor tidak lebih rendah dari skor PM2.5 terukur — udara yang dihirup adalah paparan langsung.',
+        'Score is never below the measured PM2.5 score — the air you breathe is direct exposure.',
+      ),
+    },
   );
 }
 

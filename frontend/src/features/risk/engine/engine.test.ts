@@ -191,6 +191,15 @@ describe('hazard scoring', () => {
     expect(scoreFlood(storm).score).toBeGreaterThan(80);
   });
 
+  it('never lets clear skies dilute measured unhealthy PM2.5 in the smoke score', () => {
+    // Urban pollution: no hotspots upwind, good visibility, but PM2.5 70 µg/m³ (US AQI ~155).
+    const polluted = scoreSmoke({ ...calm, airQuality: { pm25: 70, usAqi: 155 } });
+    expect(polluted.score).toBeGreaterThanOrEqual(Math.round(piecewise(70, [[55, 55], [150, 90]])));
+    expect(polluted.note).toBeDefined();
+    // Clean air keeps the weighted score untouched (no floor note).
+    expect(scoreSmoke(calm).note).toBeUndefined();
+  });
+
   it('never fabricates: missing sources lower confidence instead of assuming zero', () => {
     const noAq = scoreSmoke({ ...karhutla, airQuality: null });
     expect(noAq.factors.find((f) => f.key === 'pm25')?.available).toBe(false);

@@ -254,6 +254,10 @@ export default function AboutPage() {
               {t(
                 `Tanpa deteksi termal dalam 100 km, skor karhutla dari cuaca kering saja dibatasi maksimal ${FIRE_WEATHER_ONLY_CAP}.`,
                 `Without thermal detections within 100 km, a wildfire score from dry weather alone is capped at ${FIRE_WEATHER_ONLY_CAP}.`,
+              )}{' '}
+              {t(
+                'Sebaliknya, skor asap tidak pernah di bawah skor PM2.5 terukur (≥ 35 µg/m³) — langit cerah tidak boleh mengencerkan udara tidak sehat.',
+                'Conversely, the smoke score never drops below the measured PM2.5 score (≥ 35 µg/m³) — clear skies must not dilute unhealthy air.',
               )}
             </Step>
             <Step n={4} title={t('Skor lokasi', 'Location score')}>

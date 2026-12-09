@@ -181,7 +181,7 @@ Kode: [`frontend/src/features/risk/engine/`](frontend/src/features/risk/engine) 
    | Bahaya | Indikator (bobot) |
    |---|---|
    | 🔥 Karhutla | Kedekatan & kepadatan titik panas 30% · Kebaruan 20% · Kekeringan 15% · Angin 15% · PM2.5 20% |
-   | 💨 Asap | PM2.5 50% · Titik panas searah angin 30% · Jarak pandang 20% |
+   | 💨 Asap | PM2.5 50% · Titik panas searah angin 30% · Jarak pandang 20% (tidak pernah di bawah skor PM2.5 terukur ≥ 35 µg/m³) |
    | 🌊 Banjir | Hujan 24 jam 35% · Intensitas puncak 25% · Anomali debit GloFAS 20% · Peringatan BMKG 20% |
    | ⛈️ Cuaca ekstrem | Badai petir 35% · Hembusan angin 25% · Peluang hujan 20% · Panas 20% |
 

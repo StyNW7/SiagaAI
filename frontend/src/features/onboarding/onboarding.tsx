@@ -137,9 +137,11 @@ export function Onboarding() {
     <DialogPrimitive.Root open={open} onOpenChange={(o) => (o ? setOpen(true) : close())}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-[60] bg-[#141413]/35 dark:bg-black/65 backdrop-blur-[3px] data-[state=open]:animate-fade-in" />
-        <DialogPrimitive.Content className="fixed inset-x-0 bottom-0 z-[61] max-h-[calc(92dvh-var(--safe-top))] overflow-y-auto rounded-t-[22px] border border-line bg-surface shadow-float focus:outline-none data-[state=open]:animate-sheet-up sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-[10vh] sm:w-[560px] sm:-translate-x-1/2 sm:rounded-[20px]">
+        {/* Flex column: stepper + footer stay pinned, only the body scrolls. On sm+ the height is capped
+            so the dialog (offset 6vh from the top) always fits short laptop viewports (~650px). */}
+        <DialogPrimitive.Content className="fixed inset-x-0 bottom-0 z-[61] flex max-h-[calc(92dvh-var(--safe-top))] flex-col overflow-hidden rounded-t-[22px] border border-line bg-surface shadow-float focus:outline-none data-[state=open]:animate-sheet-up sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-[6dvh] sm:max-h-[88dvh] sm:w-[560px] sm:-translate-x-1/2 sm:rounded-[20px]">
           {/* Stepper */}
-          <div className="flex items-center gap-2 border-b border-line px-6 py-4">
+          <div className="flex shrink-0 items-center gap-2 border-b border-line px-6 py-4">
             {STEPS.map((_, i) => (
               <span
                 key={i}
@@ -154,7 +156,7 @@ export function Onboarding() {
             </span>
           </div>
 
-          <div className="px-6 pb-6 pt-5 sm:px-8">
+          <div className="min-h-0 flex-1 overflow-y-auto scrollbar-thin px-6 pb-6 pt-5 sm:px-8">
             <div className="flex items-end gap-4">
               <Ara pose={s.pose} size={110} key={s.pose} className="animate-fade-up" />
               <div className="pb-2">
@@ -279,7 +281,7 @@ export function Onboarding() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 border-t border-line bg-raised px-6 pt-4 pb-[calc(1rem+var(--safe-bottom))]">
+          <div className="flex shrink-0 items-center gap-2 border-t border-line bg-raised px-6 pt-4 pb-[calc(1rem+var(--safe-bottom))]">
             {s.id === 'location' ? (
               <Button variant="ghost" onClick={close}>
                 {t('Lewati', 'Skip')}

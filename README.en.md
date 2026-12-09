@@ -183,7 +183,7 @@ Code: [`frontend/src/features/risk/engine/`](frontend/src/features/risk/engine) 
    | Hazard | Indicators (weight) |
    |---|---|
    | 🔥 Wildfire | Hotspot proximity & density 30% · Recency 20% · Dryness 15% · Wind 15% · PM2.5 20% |
-   | 💨 Smoke | PM2.5 50% · Upwind hotspots 30% · Visibility 20% |
+   | 💨 Smoke | PM2.5 50% · Upwind hotspots 30% · Visibility 20% (never below the measured PM2.5 score at ≥ 35 µg/m³) |
    | 🌊 Flood | 24 h rainfall 35% · Peak intensity 25% · GloFAS discharge anomaly 20% · BMKG warning 20% |
    | ⛈️ Extreme weather | Thunderstorms 35% · Wind gusts 25% · Rain probability 20% · Heat 20% |
 
