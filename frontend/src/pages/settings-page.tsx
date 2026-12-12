@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query';
 import {
   BellRing,
   Database,
-  Download,
   Languages,
   Palette,
   Server,
@@ -17,7 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Badge, Card, CardContent, CardHeader, CardTitle } from '@/components/ui/primitives';
 import { Switch } from '@/components/ui/overlays';
 import { Chip } from '@/features/location/location-picker';
-import { useInstallPrompt } from '@/features/pwa/install-prompt';
+import { InstallButton, useInstallPrompt } from '@/features/pwa/install-prompt';
 import { useDocumentTitle } from '@/hooks/use-misc';
 import { isSupabaseEnabled } from '@/services/supabase/client';
 import { useSettings } from '@/stores';
@@ -29,8 +28,7 @@ export default function SettingsPage() {
   useDocumentTitle(t('Pengaturan', 'Settings'));
   const s = useSettings();
   const pwa = useInstallPrompt();
-  const standalone =
-    typeof window !== 'undefined' && window.matchMedia?.('(display-mode: standalone)').matches;
+  const standalone = pwa.standalone;
   const health = useQuery({
     queryKey: ['health'],
     queryFn: async () => {
@@ -172,18 +170,7 @@ export default function SettingsPage() {
                     'Add to your home screen — action plans & go-bag stay available offline.',
                   )}
             </p>
-            {!standalone && (
-              <Button
-                size="sm"
-                variant="secondary"
-                disabled={!pwa.available}
-                onClick={async () => {
-                  if (await pwa.install()) toast.success(t('SiagaAI terpasang', 'SiagaAI installed'));
-                }}
-              >
-                <Download /> {pwa.available ? t('Instal aplikasi', 'Install app') : t('Gunakan menu browser', 'Use the browser menu')}
-              </Button>
-            )}
+            {!standalone && <InstallButton size="sm" />}
           </CardContent>
         </Card>
 

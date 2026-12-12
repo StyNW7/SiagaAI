@@ -1,6 +1,9 @@
 import {
   ArrowUpRight,
+  BellRing,
   HandHeart,
+  LocateFixed,
+  TriangleAlert,
   LifeBuoy,
   Loader2,
   MessageCircle,
@@ -14,13 +17,15 @@ import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { toast } from 'sonner';
 import { SheetContent } from '@/components/ui/overlays';
+import { useGeolocation } from '@/hooks/use-geolocation';
 import { useHideOnScroll } from '@/hooks/use-misc';
 import { useActiveLocation } from '@/hooks/use-siaga-data';
 import { timeAgo } from '@/lib/format';
 import { t } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
+import { useSettings } from '@/stores';
 import { CompanionAvatar, NeedBadge } from './components';
-import { formatPhone, freshFix, mapsLink, openExternal, telHref, waHref } from './device';
+import { canNotify, formatPhone, freshFix, mapsLink, openExternal, telHref, waHref } from './device';
 import { EMERGENCY, helpMessage, safeMessage } from './emergency-content';
 import { useEmergencyStore } from './emergency-store';
 import { useAccessStore } from './store';
@@ -73,6 +78,8 @@ export function AccessQuickPanel() {
   const show = useEmergencyStore((s) => s.show);
   const location = useActiveLocation();
   if (!needs.length) return null;
+
+  const autoOff = location.source === 'default';
 
   const drill = () =>
     show({
@@ -147,7 +154,84 @@ export function AccessQuickPanel() {
           </QuickBtn>
         </div>
       </div>
+      <ProtectionStatus autoOff={autoOff} />
     </section>
+  );
+}
+
+/**
+ * Tells the user, in plain words, whether automatic alerts can actually reach them —
+ * and fixes each gap with one tap (location, notifications).
+ */
+function ProtectionStatus({ autoOff }: { autoOff: boolean }) {
+  const { locate, busy } = useGeolocation();
+  const setNotifications = useSettings((s) => s.setNotifications);
+  const notificationsOn = useSettings((s) => s.notifications);
+  const [perm, setPerm] = useState(() => (canNotify() ? Notification.permission : 'denied'));
+  const notifOk = !canNotify() || (perm === 'granted' && notificationsOn);
+  const items = [
+    {
+      ok: !autoOff,
+      good: t('Peringatan otomatis aktif untuk lokasimu', 'Automatic alerts are on for your location'),
+      bad: t('Peringatan otomatis belum aktif — lokasimu belum dipilih', 'Automatic alerts are off — your location is not set'),
+      fix: (
+        <QuickBtn onClick={() => void locate()} icon={busy ? <Loader2 className="animate-spin" /> : <LocateFixed />} tone="brand">
+          {t('Pakai lokasi saya', 'Use my location')}
+        </QuickBtn>
+      ),
+    },
+    {
+      ok: notifOk,
+      good: t('Notifikasi aktif saat aplikasi ditutup', 'Notifications on while the app is closed'),
+      bad:
+        perm === 'denied'
+          ? t('Notifikasi diblokir di browser — buka pengaturan situs untuk mengizinkan', 'Notifications are blocked in the browser — allow them in site settings')
+          : t('Izinkan notifikasi agar peringatan muncul saat aplikasi ditutup', 'Allow notifications so alerts show while the app is closed'),
+      fix:
+        perm === 'denied' ? null : (
+          <QuickBtn
+            onClick={async () => {
+              const p = await Notification.requestPermission();
+              setPerm(p);
+              if (p === 'granted') {
+                setNotifications(true);
+                toast.success(t('Notifikasi peringatan aktif', 'Alert notifications on'));
+              }
+            }}
+            icon={<BellRing />}
+          >
+            {t('Izinkan notifikasi', 'Allow notifications')}
+          </QuickBtn>
+        ),
+    },
+  ];
+  const gaps = items.filter((i) => !i.ok);
+  return (
+    <div
+      className={cn(
+        'border-t px-4 py-3 sm:px-5',
+        gaps.length ? 'border-risk-moderate/30 bg-[var(--risk-moderate-soft)]' : 'border-line bg-raised',
+      )}
+      role={gaps.length ? 'status' : undefined}
+    >
+      {gaps.length === 0 ? (
+        <p className="flex items-center gap-2 text-[13px] font-semibold text-[var(--risk-safe-text)]">
+          <ShieldCheck className="size-4 shrink-0" aria-hidden />
+          {t('Perlindungan lengkap: peringatan otomatis & notifikasi aktif.', 'Fully protected: automatic alerts & notifications are on.')}
+        </p>
+      ) : (
+        <ul className="space-y-2.5">
+          {gaps.map((g) => (
+            <li key={g.bad} className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="flex min-w-0 flex-1 basis-60 items-start gap-2 text-[13px] font-semibold text-[var(--risk-moderate-text)]">
+                <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden /> {g.bad}
+              </span>
+              {g.fix}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 

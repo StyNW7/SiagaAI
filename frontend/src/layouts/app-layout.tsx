@@ -27,6 +27,7 @@ import { Tip } from '@/components/ui/overlays';
 import { AssistantLauncher } from '@/features/ai/assistant';
 import { useAlerts } from '@/features/alerts/use-alerts';
 import { SyncManager } from '@/features/auth/sync-manager';
+import { FamilyCircleManager, FamilySosBanner } from '@/features/family-circle/manager';
 import { LocationPicker } from '@/features/location/location-picker';
 import { Onboarding } from '@/features/onboarding/onboarding';
 import { InstallPrompt } from '@/features/pwa/install-prompt';
@@ -77,7 +78,7 @@ const secondaryNav = () => [
 const mobileNav = () => [
   { to: '/app', label: t('Beranda', 'Home'), icon: Home, end: true },
   { to: '/app/map', label: t('Peta', 'Map'), icon: MapIcon },
-  { to: '/app/risk', label: t('Risiko', 'Risk'), icon: Gauge },
+  { to: '/app/family', label: t('Keluarga', 'Family'), icon: Users },
   { to: '/app/action-plan', label: t('Aksi', 'Action'), icon: ClipboardCheck },
   { to: '/app/profile', label: t('Profil', 'Profile'), icon: UserRound },
 ];
@@ -442,6 +443,7 @@ export function AppLayout({ children }: { children?: ReactNode }) {
         <ScenarioBanner />
         <OfflineBanner />
         <Topbar />
+        <FamilySosBanner />
         <main
           id="main"
           className={cn(
@@ -463,6 +465,7 @@ export function AppLayout({ children }: { children?: ReactNode }) {
       <AssistantLauncher hideTrigger={sidebarAraVisible && !sidebarCollapsed} />
       <RiskRecorder />
       <SyncManager />
+      <FamilyCircleManager />
       <Onboarding />
       <InstallPrompt />
       <ReturnToStory />

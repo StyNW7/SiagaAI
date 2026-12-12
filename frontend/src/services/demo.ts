@@ -1,6 +1,6 @@
 /**
- * Demo workspace for the competition account (mirrors backend/supabase/seed.sql).
- * Applied once on demo sign-in so judges immediately see a realistic profile:
+ * Demo workspace for the public demo account (mirrors backend/supabase/seed.sql).
+ * Applied once on demo sign-in so visitors immediately see a realistic profile:
  * Palangka Raya, student on a motorcycle, three family members.
  * Never overwrites data the user already entered on this device.
  */

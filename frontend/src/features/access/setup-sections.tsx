@@ -30,6 +30,7 @@ import { Input, Label } from '@/components/ui/primitives';
 import { Switch } from '@/components/ui/overlays';
 import { Chip } from '@/features/location/location-picker';
 import { useGeolocation } from '@/hooks/use-geolocation';
+import { useActiveLocation } from '@/hooks/use-siaga-data';
 import { timeAgo } from '@/lib/format';
 import { t } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
@@ -52,14 +53,69 @@ import {
 } from './device';
 import { EMERGENCY, type EmergencyHazard } from './emergency-content';
 import { useEmergencyStore } from './emergency-store';
-import { AIDS, NEEDS, RELATIONS } from './meta';
-import { useAccessFlags, useAccessStore, type AccessPrefs, type Companion } from './store';
+import { AIDS, NEED_BY, NEEDS, RELATIONS } from './meta';
+import { PREF_LABELS, useAccessFlags, useAccessStore, type AccessNeed, type AccessPrefs, type Companion } from './store';
 
 /* ── 1 · Needs ──────────────────────────────────────────────────────────── */
 
 export function NeedPicker({ compact }: { compact?: boolean }) {
   const needs = useAccessStore((s) => s.needs);
-  const toggle = useAccessStore((s) => s.toggleNeed);
+  const toggleNeed = useAccessStore((s) => s.toggleNeed);
+  const textScale = useSettings((st) => st.textScale);
+  const setTextScale = useSettings((st) => st.setTextScale);
+  const showAlert = useEmergencyStore((st) => st.show);
+  const location = useActiveLocation();
+  /** Toggle + tell the user (in text, and aloud when voice is on) exactly what changed. */
+  const toggle = (n: AccessNeed) => {
+    const before = useAccessStore.getState().prefs;
+    const turningOn = !needs.includes(n);
+    toggleNeed(n);
+    const meta = NEED_BY[n];
+    if (!turningOn) {
+      toast(t(`Mode ${meta.short} dimatikan`, `${meta.short} mode turned off`), {
+        description: t('Pengaturan suara, getar & tampilan tetap bisa diubah di bawah.', 'Voice, vibration & display settings can still be changed below.'),
+      });
+      return;
+    }
+    const after = useAccessStore.getState().prefs;
+    const labels = PREF_LABELS();
+    const on = (Object.keys(labels) as (keyof typeof labels)[]).filter((k) => after[k] && !before[k]).map((k) => labels[k]);
+    // Low vision: larger text by default (can be changed below).
+    if (n === 'blind' && textScale < 1.125) {
+      setTextScale(1.125);
+      on.push(t('Teks lebih besar', 'Larger text'));
+    }
+    toast.success(t(`Mode ${meta.short} aktif`, `${meta.short} mode on`), {
+      description: on.length
+        ? `${t('Dinyalakan', 'Turned on')}: ${on.join(', ')}.`
+        : t('Peringatan akan disesuaikan dengan kebutuhanmu.', 'Alerts will be adapted to your needs.'),
+      duration: 7000,
+      action: {
+        label: t('Coba latihan', 'Try a drill'),
+        onClick: () =>
+          showAlert({
+            key: `drill-flood-${Date.now()}`,
+            hazard: 'flood',
+            severity: 'danger',
+            title: t(`Ada peringatan ${EMERGENCY.flood.noun} di sekitar Anda`, `${EMERGENCY.flood.noun} warning near you`),
+            location: location.name,
+            source: t('Bukan keadaan darurat', 'Not an emergency'),
+            official: false,
+            drill: true,
+          }),
+      },
+    });
+    // This tap counts as user activation, so the confirmation can be spoken right away.
+    if (after.voice && canSpeak())
+      void speak(
+        t(
+          `Mode ${meta.short} aktif. Bila ada bahaya, SiagaAI akan membacakan peringatan dan langkah keselamatan.`,
+          `${meta.short} mode is on. If there is danger, SiagaAI will read out the alert and the safety steps.`,
+        ),
+        { rate: after.voiceRate },
+      );
+    if (after.vibration) vibrate(200);
+  };
   return (
     <div
       role="group"

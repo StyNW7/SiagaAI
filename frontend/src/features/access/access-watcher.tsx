@@ -3,6 +3,7 @@ import { useAlerts } from '@/features/alerts/use-alerts';
 import { HAZARDS, RISK_LEVELS } from '@/lib/risk-levels';
 import { t } from '@/lib/i18n';
 import type { SiagaAlert } from '@/types/domain';
+import { ALARM_PATTERN } from './device';
 import { EMERGENCY } from './emergency-content';
 import { useEmergencyStore, type EmergencyAlert } from './emergency-store';
 import { isAcknowledged, useAccessStore } from './store';
@@ -47,11 +48,34 @@ export function AccessAlertWatcher() {
     const id = setTimeout(() => {
       for (const p of pending) shown.current.add(p.key);
       show(e);
+      // The full-screen alert waits inside the app; if the user is not looking at it,
+      // also raise a system notification (with vibration) so it is noticed right away.
+      if (document.visibilityState === 'hidden') notifyInBackground(e);
     }, 900);
     return () => clearTimeout(id);
   }, [active, open, alerts, early, acks, view.location.source, view.location.name, view.scenario, show]);
 
   return null;
+}
+
+function notifyInBackground(e: EmergencyAlert) {
+  if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+  const title = `${e.severity === 'prepare' ? t('BERSIAP', 'GET READY') : t('BAHAYA', 'DANGER')} · ${e.title}`;
+  const opts: NotificationOptions & { vibrate?: number[] } = {
+    body: `${e.location} — ${t('Buka SiagaAI untuk langkah keselamatan.', 'Open SiagaAI for safety steps.')}`,
+    icon: '/icons/icon-192.png',
+    badge: '/icons/icon-192.png',
+    tag: `access-${e.key}`,
+    requireInteraction: true,
+    vibrate: ALARM_PATTERN,
+  };
+  navigator.serviceWorker
+    ?.getRegistration()
+    .then((reg) => {
+      if (reg) return reg.showNotification(title, opts);
+      new Notification(title, opts);
+    })
+    .catch(() => undefined);
 }
 
 function toEmergency(a: SiagaAlert, early: boolean, place: string): EmergencyAlert | null {

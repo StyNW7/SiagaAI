@@ -3,12 +3,12 @@ import {
   ArrowUpRight,
   Check,
   CloudOff,
+  Download,
   Cpu,
   Flame,
   KeyRound,
   Loader2,
   LocateFixed,
-  Map as MapIcon,
   Megaphone,
   Menu,
   Radar,
@@ -35,6 +35,7 @@ import { cn } from '@/lib/utils';
 import { locale, t } from '@/lib/i18n';
 import { PreferenceToggles } from '@/features/preferences/toggles';
 import { InclusiveSection } from '@/features/access/landing-inclusive';
+import { InstallButton } from '@/features/pwa/install-prompt';
 
 const nav = () =>
   [
@@ -188,11 +189,7 @@ export default function LandingPage() {
               <Button size="lg" onClick={checkLocation} disabled={busy} className="h-[52px] px-7 text-[15px]">
                 {busy ? <Loader2 className="animate-spin" /> : <LocateFixed />} {t('Cek Lokasi Saya', 'Check My Location')}
               </Button>
-              <Button asChild size="lg" variant="secondary" className="h-[52px] px-7 text-[15px]">
-                <Link to="/app/map">
-                  <MapIcon /> {t('Jelajahi Siaga Map', 'Explore Siaga Map')}
-                </Link>
-              </Button>
+              <InstallButton size="lg" variant="secondary" className="h-[52px] px-7 text-[15px]" />
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
               {[t('Tanpa login', 'No login'), t('GPS tidak disimpan', 'GPS not stored'), t('Gratis', 'Free')].map((item) => (
@@ -504,7 +501,7 @@ export default function LandingPage() {
             </Bento>
             <Bento
               className="md:col-span-3"
-              to="/app/action-plan"
+              to="/unduh"
               label="PWA · Offline"
               title={t('Rencana & tas siaga tetap ada tanpa sinyal.', 'Plans & go-bag stay available without signal.')}
               icon={<CloudOff />}
@@ -702,6 +699,7 @@ export default function LandingPage() {
               ['/app/family', t('Keluarga', 'Family')],
               ['/app/community', t('Laporan Warga', 'Community Reports')],
               ['/app/about', t('Data & Metodologi', 'Data & Methodology')],
+              ['/unduh', t('Unduh Aplikasi', 'Download App')],
               ['/auth', t('Masuk', 'Sign in')],
             ]}
           />
@@ -823,6 +821,13 @@ function LandingNav() {
           ))}
           <Link to="/auth" className="rounded-xl px-4 py-3 text-[15px] font-semibold text-ink hover:bg-surface">
             {t('Masuk', 'Sign in')}
+          </Link>
+          <Link
+            to="/unduh"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-2 rounded-xl px-4 py-3 text-[15px] font-semibold text-brand hover:bg-surface"
+          >
+            <Download className="size-4" /> {t('Unduh Aplikasi', 'Download App')}
           </Link>
           <div className="mt-1 flex items-center justify-between border-t border-line px-4 pb-1 pt-3 sm:hidden">
             <span className="text-[13px] font-semibold text-muted">{t('Bahasa & tema', 'Language & theme')}</span>

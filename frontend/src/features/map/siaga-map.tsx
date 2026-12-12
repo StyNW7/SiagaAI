@@ -78,7 +78,7 @@ const BASEMAPS: Record<ResolvedTheme, string[]> = {
 };
 const FONT = ['Noto Sans Regular'];
 
-async function loadStyle(theme: ResolvedTheme): Promise<string | StyleSpecification> {
+export async function loadStyle(theme: ResolvedTheme): Promise<string | StyleSpecification> {
   for (const url of BASEMAPS[theme]) {
     try {
       const ctrl = new AbortController();

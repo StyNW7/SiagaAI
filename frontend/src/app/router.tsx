@@ -18,6 +18,7 @@ const SettingsPage = lazy(() => import('@/pages/settings-page'));
 const AboutPage = lazy(() => import('@/pages/about-page'));
 const AuthPage = lazy(() => import('@/pages/auth-page'));
 const StoryPage = lazy(() => import('@/pages/story-page'));
+const InstallPage = lazy(() => import('@/pages/install-page'));
 const NotFoundPage = lazy(() => import('@/pages/not-found-page'));
 
 const Standalone = () => (
@@ -37,6 +38,8 @@ export const router = createBrowserRouter([
           { path: '/auth', element: <AuthPage /> },
           { path: '/about', element: <StoryPage /> },
           { path: '/tentang', element: <StoryPage /> },
+          { path: '/unduh', element: <InstallPage /> },
+          { path: '/install', element: <InstallPage /> },
         ],
       },
       {

@@ -43,7 +43,8 @@ export function Logo({
           </span>
           <span
             className={cn(
-              'mt-1 block font-mono text-[9px] font-medium uppercase tracking-[0.16em]',
+              // The tagline gives way on very narrow phones so header actions never get clipped.
+              'mt-1 block font-mono text-[9px] font-medium uppercase tracking-[0.16em] max-[380px]:hidden',
               inverted ? 'text-white/60' : 'text-subtle',
             )}
           >

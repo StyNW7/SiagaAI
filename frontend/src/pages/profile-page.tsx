@@ -2,6 +2,7 @@ import {
   BookOpenText,
   Bookmark,
   ChevronRight,
+  Gauge,
   HeartHandshake,
   LogIn,
   LogOut,
@@ -131,6 +132,7 @@ export default function ProfilePage() {
           <Card className="md:hidden">
             <CardContent className="divide-y divide-line p-2">
               {[
+                { to: '/app/risk', label: t('Risiko Saya', 'My Risk'), icon: Gauge },
                 { to: '/app/family', label: t('Keluarga', 'Family'), icon: HeartHandshake },
                 { to: '/app/community', label: t('Laporan komunitas', 'Community reports'), icon: Megaphone },
                 { to: '/app/settings', label: t('Pengaturan', 'Settings'), icon: Settings },

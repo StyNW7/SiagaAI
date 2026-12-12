@@ -60,6 +60,8 @@ export default defineConfig(({ mode }) => {
         registerType: 'autoUpdate',
         includeAssets: ['favicon.png', 'brand/*', 'icons/apple-touch-icon.png', 'robots.txt'],
         manifest: {
+          // Must equal the previous implicit id (= start_url) so existing installs keep updating.
+          id: '/app',
           name: 'SiagaAI — Personal Disaster Intelligence',
           short_name: 'SiagaAI',
           description:
@@ -68,6 +70,8 @@ export default defineConfig(({ mode }) => {
           start_url: '/app',
           scope: '/',
           display: 'standalone',
+          display_override: ['standalone', 'minimal-ui'],
+          prefer_related_applications: false,
           orientation: 'portrait',
           theme_color: '#D71920',
           background_color: '#F6F6F3',
@@ -83,10 +87,18 @@ export default defineConfig(({ mode }) => {
             { name: 'Dashboard', url: '/app', icons: [{ src: '/icons/icon-192.png?v=2', sizes: '192x192' }] },
             { name: 'Siaga Map', url: '/app/map', icons: [{ src: '/icons/icon-192.png?v=2', sizes: '192x192' }] },
             { name: 'Rencana Aksi', url: '/app/action-plan', icons: [{ src: '/icons/icon-192.png?v=2', sizes: '192x192' }] },
+            { name: 'Lacak Keluarga', url: '/app/family', icons: [{ src: '/icons/icon-192.png?v=2', sizes: '192x192' }] },
+          ],
+          // Screenshots unlock the richer install sheet on Android & desktop Chromium.
+          screenshots: [
+            { src: '/screenshots/mobile-dashboard.png', sizes: '1080x1920', type: 'image/png', form_factor: 'narrow', label: 'Dashboard risiko personal' },
+            { src: '/screenshots/mobile-family.png', sizes: '1080x1920', type: 'image/png', form_factor: 'narrow', label: 'Lacak keluarga secara live' },
+            { src: '/screenshots/desktop-dashboard.png', sizes: '1920x1080', type: 'image/png', form_factor: 'wide', label: 'SiagaAI di desktop' },
           ],
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,geojson}'],
+          globIgnores: ['screenshots/**'],
           maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [/^\/api\//],

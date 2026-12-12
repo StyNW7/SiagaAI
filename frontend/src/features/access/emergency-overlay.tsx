@@ -9,6 +9,8 @@ import {
   Repeat,
   ShieldCheck,
   UserPlus,
+  Vibrate,
+  Volume2,
   X,
   type LucideIcon,
 } from 'lucide-react';
@@ -25,6 +27,8 @@ import { CompanionAvatar } from './components';
 import {
   ALARM_PATTERN,
   formatPhone,
+  hasUserActivation,
+  playAlarmTone,
   freshFix,
   mapsLink,
   openExternal,
@@ -122,9 +126,25 @@ function EmergencyFlow({ alert, onClose }: { alert: EmergencyAlert; onClose: () 
       );
   }, [flags.simple, say, stepIdx, steps]);
 
+  // Speech & vibration need a prior tap on the page; until then, ask for one (see `unlock`).
+  const [locked, setLocked] = useState(() => (flags.voice || flags.vibrate) && !hasUserActivation());
+  const soundAlarm = useCallback(() => {
+    if (!flags.voice) return;
+    playAlarmTone();
+    window.setTimeout(() => say(alarmLines()), 1300);
+  }, [flags.voice, say, alarmLines]);
+  const unlock = () => {
+    if (!locked) return;
+    setLocked(false);
+    if (phase !== 'alarm') return;
+    if (flags.vibrate) vibrate(ALARM_PATTERN);
+    soundAlarm();
+  };
+
   useEffect(() => {
-    if (phase === 'alarm') say(alarmLines());
-    else if (phase === 'steps') readSteps();
+    if (phase === 'alarm') {
+      if (!locked) soundAlarm();
+    } else if (phase === 'steps') readSteps();
     else if (phase === 'contact')
       say([
         companion
@@ -226,6 +246,8 @@ function EmergencyFlow({ alert, onClose }: { alert: EmergencyAlert; onClose: () 
               document.querySelector<HTMLElement>('[data-emergency-primary]')?.focus(),
             );
           }}
+          onPointerDownCapture={unlock}
+          onKeyDownCapture={unlock}
           className={cn(
             'fixed inset-0 z-[90] flex flex-col overflow-hidden focus:outline-none',
             phase === 'alarm' ? cn(theme, 'text-white') : 'bg-canvas text-ink',
@@ -278,6 +300,21 @@ function EmergencyFlow({ alert, onClose }: { alert: EmergencyAlert; onClose: () 
                 </div>
               </div>
             </div>
+          )}
+
+          {phase === 'alarm' && locked && (
+            <button
+              type="button"
+              onClick={unlock}
+              className="relative z-10 mx-4 mt-1 flex animate-pulse items-center justify-center gap-2.5 rounded-2xl bg-white px-4 py-3.5 text-[15px] font-extrabold text-brand-dark shadow-lg sm:mx-auto sm:w-full sm:max-w-md"
+            >
+              {flags.voice ? <Volume2 className="size-5 shrink-0" aria-hidden /> : <Vibrate className="size-5 shrink-0" aria-hidden />}
+              {flags.voice && flags.vibrate
+                ? t('Ketuk layar untuk menyalakan suara & getar', 'Tap the screen to turn on sound & vibration')
+                : flags.voice
+                  ? t('Ketuk layar untuk mendengar peringatan', 'Tap the screen to hear the alert')
+                  : t('Ketuk layar untuk menyalakan getar', 'Tap the screen to start vibration')}
+            </button>
           )}
 
           <div className="relative z-10 flex-1 overflow-y-auto">

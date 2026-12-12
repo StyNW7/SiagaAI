@@ -10,6 +10,7 @@
  */
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import { t } from '@/lib/i18n';
 
 export type AccessNeed = 'deaf' | 'blind' | 'physical' | 'intellectual';
 export type MobilityAid = 'wheelchair' | 'crutches' | 'walker' | 'cane' | 'prosthetic' | 'oxygen';
@@ -81,10 +82,21 @@ export const DEFAULT_PREFS: AccessPrefs = {
   reduceMotion: false,
 };
 
+/** Human labels for preferences (used to tell the user exactly what was switched on). */
+export const PREF_LABELS = (): Record<Exclude<keyof AccessPrefs, 'voiceRate'>, string> => ({
+  vibration: t('Getar berulang', 'Repeating vibration'),
+  voice: t('Peringatan dibacakan suara', 'Alerts read aloud'),
+  flash: t('Layar merah berkedip', 'Red screen pulse'),
+  simple: t('Bahasa sederhana', 'Simple language'),
+  earlyWarning: t('Peringatan lebih awal', 'Earlier alerts'),
+  highContrast: t('Kontras tinggi', 'High contrast'),
+  reduceMotion: t('Kurangi animasi', 'Reduce motion'),
+});
+
 /** Sensible defaults switched on when a need is first selected (all can be changed after). */
 export const PRESETS: Record<AccessNeed, Partial<AccessPrefs>> = {
   deaf: { vibration: true, flash: true },
-  blind: { voice: true },
+  blind: { voice: true, highContrast: true },
   physical: { earlyWarning: true },
   intellectual: { simple: true, voice: true },
 };

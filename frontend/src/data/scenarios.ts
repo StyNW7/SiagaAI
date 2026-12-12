@@ -1,5 +1,5 @@
 /**
- * Demo scenarios — SIMULATED data so judges can evaluate high-risk behaviour
+ * Demo scenarios — SIMULATED data so reviewers can see high-risk behaviour
  * from any location/season. Every screen shows a persistent "Mode Skenario"
  * banner while a scenario is active; scenario data is never presented as live.
  *

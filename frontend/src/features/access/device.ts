@@ -13,6 +13,48 @@ export const canVibrate = () => typeof navigator !== 'undefined' && typeof navig
 export const canNotify = () => typeof Notification !== 'undefined';
 export const canLocate = () => typeof navigator !== 'undefined' && 'geolocation' in navigator;
 
+/**
+ * Browsers only allow speech, sound and vibration after the user has interacted with the page
+ * (tap/click/key). An alert that opens on its own must ask for one tap before it can be heard/felt.
+ * Browsers without the User Activation API are assumed to allow it.
+ */
+export function hasUserActivation() {
+  if (typeof navigator === 'undefined') return true;
+  const ua = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation;
+  return ua ? ua.hasBeenActive : true;
+}
+
+/* ── Attention tone ─────────────────────────────────────────────────────── */
+
+let audioCtx: AudioContext | null = null;
+
+/** A short, loud two-tone chime that grabs attention before speech starts. Never the only cue. */
+export function playAlarmTone(cycles = 3) {
+  try {
+    const Ctx = window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctx) return;
+    audioCtx ??= new Ctx();
+    const ctx = audioCtx;
+    void ctx.resume();
+    const t0 = ctx.currentTime + 0.02;
+    for (let i = 0; i < cycles * 2; i++) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'square';
+      osc.frequency.value = i % 2 ? 660 : 880;
+      const start = t0 + i * 0.2;
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.18, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.18);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.2);
+    }
+  } catch {
+    /* audio unavailable */
+  }
+}
+
 /* ── Speech ─────────────────────────────────────────────────────────────── */
 
 function pickVoice(lang: string): SpeechSynthesisVoice | undefined {

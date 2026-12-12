@@ -6,6 +6,8 @@ import { Toaster } from 'sonner';
 import { registerSW } from 'virtual:pwa-register';
 import { TooltipProvider } from '@/components/ui/overlays';
 import { router } from '@/app/router';
+// Registers the `beforeinstallprompt` listener at startup so the one-tap install is never missed.
+import '@/features/pwa/install-state';
 import { usePreferencesSync, useResolvedTheme } from '@/features/preferences/theme';
 import { useAccessSync } from '@/features/access/access-watcher';
 import { useSettings } from '@/stores';

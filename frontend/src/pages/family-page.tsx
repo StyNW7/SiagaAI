@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { HeartHandshake, Lock, Pencil, Plus, Sparkles, Trash2, Users } from 'lucide-react';
+import { HeartHandshake, Lock, Pencil, Plus, Radio, Sparkles, Trash2, Users } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -29,31 +29,11 @@ import { useRiskAssessment } from '@/hooks/use-siaga-data';
 import { HAZARDS } from '@/lib/risk-levels';
 import { cn, sanitizeText } from '@/lib/utils';
 import { useFamilyStore, useProfileStore } from '@/stores';
-import type { AgeGroup, FamilyMember } from '@/types/domain';
+import type { FamilyMember } from '@/types/domain';
 import { t } from '@/lib/i18n';
-
-const ages = (): { value: AgeGroup; label: string; emoji: string }[] => [
-  { value: 'infant', label: t('Balita (0–4)', 'Toddler (0–4)'), emoji: '👶' },
-  { value: 'child', label: t('Anak (5–12)', 'Child (5–12)'), emoji: '🧒' },
-  { value: 'teen', label: t('Remaja (13–17)', 'Teen (13–17)'), emoji: '🧑' },
-  { value: 'adult', label: t('Dewasa', 'Adult'), emoji: '🧑‍💼' },
-  { value: 'elderly', label: t('Lansia (60+)', 'Older adult (60+)'), emoji: '👵' },
-];
-const ageLabel = (v: string) => ages().find((a) => a.value === v)?.label.split(' (')[0] ?? '';
-
-/** Relation values are stored in Indonesian (stable keys); labels follow the active language. */
-const RELATIONS = ['Ayah', 'Ibu', 'Anak', 'Kakek', 'Nenek', 'Pasangan', 'Saudara', 'Lainnya'];
-const RELATION_EN: Record<string, string> = {
-  Ayah: 'Father',
-  Ibu: 'Mother',
-  Anak: 'Child',
-  Kakek: 'Grandfather',
-  Nenek: 'Grandmother',
-  Pasangan: 'Partner',
-  Saudara: 'Sibling',
-  Lainnya: 'Other',
-};
-const relationLabel = (r: string) => t(r, RELATION_EN[r] ?? r);
+import { FamilyCircleSection } from '@/features/family-circle/circle-panel';
+import { useCircleStore } from '@/features/family-circle/model';
+import { ages, ageLabel, relationLabel, RELATIONS } from '@/features/family-circle/labels';
 
 const schema = z.object({
   name: z
@@ -89,6 +69,21 @@ export default function FamilyPage() {
     [assessment, profile, members],
   );
 
+  // Live-circle members who are not on the vulnerability board yet (matched by name).
+  const circleMembers = useCircleStore((st) => st.members);
+  const importable = useMemo(() => {
+    const onBoard = new Set(members.map((m) => m.name.trim().toLowerCase()));
+    return Object.values(circleMembers).filter((m) => !onBoard.has(m.name.trim().toLowerCase()));
+  }, [circleMembers, members]);
+  const importCircle = () => {
+    for (const m of importable)
+      add({ name: sanitizeText(m.name, 40), relation: m.relation, ageGroup: m.ageGroup, activity: 'mixed', exposure: 'moderate' });
+    toast.success(
+      t(`${importable.length} anggota lingkar ditambahkan ke papan`, `${importable.length} circle member(s) added to the board`),
+      { description: t('Ubah aktivitas & paparan lewat ikon pensil.', 'Adjust activity & exposure with the pencil icon.') },
+    );
+  };
+
   const attention = rows.filter((r) => r.priority !== 'normal').length;
   const highest = rows.length ? rows.reduce((a, b) => (b.score > a.score ? b : a)) : null;
 
@@ -110,20 +105,34 @@ export default function FamilyPage() {
         }
         title={t('Keselamatan keluarga', 'Family safety')}
         description={t(
-          `Prioritas tiap anggota keluarga di ${location.name}.`,
-          `Priority for each family member in ${location.name}.`,
+          `Lacak lokasi & status aman keluarga secara live, lalu prioritaskan yang paling rentan di ${location.name}.`,
+          `Track your family's location & safety live, then prioritise the most vulnerable in ${location.name}.`,
         )}
-        actions={
-          <>
-            <Button variant="secondary" onClick={() => setEditing('new')}>
-              <Plus /> {t('Tambah anggota', 'Add member')}
-            </Button>
-            <Button onClick={generate} disabled={!context || members.length === 0 || plan.isPending}>
-              <Sparkles /> {t('Rencana Keluarga', 'Family Plan')}
-            </Button>
-          </>
-        }
       />
+
+      <FamilyCircleSection />
+
+      <div className="mb-4 mt-10 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="telemetry !text-brand">{t('Kerentanan keluarga', 'Family vulnerability')}</p>
+          <h2 className="mt-1.5 text-[22px] font-bold tracking-[-0.025em]">
+            {t('Siapa yang perlu diprioritaskan?', 'Who needs priority?')}
+          </h2>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {importable.length > 0 && (
+            <Button variant="soft" onClick={importCircle}>
+              <Radio /> {t(`Impor dari Lingkar (${importable.length})`, `Import from Circle (${importable.length})`)}
+            </Button>
+          )}
+          <Button variant="secondary" onClick={() => setEditing('new')}>
+            <Plus /> {t('Tambah anggota', 'Add member')}
+          </Button>
+          <Button onClick={generate} disabled={!context || members.length === 0 || plan.isPending}>
+            <Sparkles /> {t('Rencana Keluarga', 'Family Plan')}
+          </Button>
+        </div>
+      </div>
 
       {/* Status strip */}
       <section className="relative mb-6 overflow-hidden rounded-[18px] border border-line bg-surface shadow-soft">
@@ -166,7 +175,7 @@ export default function FamilyPage() {
                 <p className="mt-1 text-[12.5px] text-muted">{t('Bahaya lokasi × usia & paparan', 'Location hazard × age & exposure')}</p>
               </div>
               <Badge variant="outline">
-                <Users /> {members.length + 1} {t('orang', 'people')}
+                <Users /> {members.length + 1} {t('orang', members.length === 0 ? 'person' : 'people')}
               </Badge>
             </CardHeader>
             <CardContent>

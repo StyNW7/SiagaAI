@@ -2,8 +2,8 @@
  * Authentication.
  * - Supabase Auth (email/password) when configured.
  * - Otherwise a local-device account store (passwords hashed with SHA-256 via
- *   WebCrypto) so judges can exercise every authenticated flow offline.
- * The competition demo account always works (see README / proposal).
+ *   WebCrypto) so every authenticated flow can be tried offline.
+ * The public demo account always works (see README).
  */
 import type { SessionUser } from '@/stores';
 import { supabase } from './supabase/client';
@@ -47,7 +47,7 @@ export async function signIn(email: string, password: string): Promise<SessionUs
         name: (data.user.user_metadata?.name as string) ?? email.split('@')[0],
         backend: 'supabase',
       };
-    // The demo account must always work for judging, even if not provisioned remotely.
+    // The demo account must always work, even if not provisioned remotely.
     if (isDemo(email, password)) return demoUser();
     throw new AuthError(
       error?.message === 'Invalid login credentials'

@@ -466,7 +466,7 @@ export const PROVINCE_CAPITAL: Record<string, City> = Object.fromEntries(
   CITIES.filter((c) => c.capital).map((c) => [c.provinceCode, c]),
 );
 
-/** Regions highlighted in "Explore Regions" so judges can evaluate data-rich areas from anywhere. */
+/** Regions highlighted in "Explore Regions" so visitors can explore data-rich areas from anywhere. */
 const preset = (slug: string, id: string, en: string) => ({
   slug,
   get reason() {

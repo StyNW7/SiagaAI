@@ -148,7 +148,7 @@ export function ThemeChooser() {
     { value: 'system', label: t('Sistem', 'System'), hint: t('Ikuti perangkat', 'Follow your device'), icon: Laptop },
   ];
   return (
-    <div role="radiogroup" aria-label={t('Tema tampilan', 'Display theme')} className="grid grid-cols-3 gap-2.5">
+    <div role="radiogroup" aria-label={t('Tema tampilan', 'Display theme')} className="grid grid-cols-3 gap-2 sm:gap-2.5">
       {options.map((o) => {
         const active = pref === o.value;
         return (
@@ -180,17 +180,17 @@ export function ThemeChooser() {
 
 function ThemePreview({ kind }: { kind: ThemePref }) {
   const pane = (dark: boolean) => (
-    <span className={cn('flex h-full flex-1 flex-col gap-1.5 p-2.5', dark ? 'bg-[#0E0E0D]' : 'bg-[#F6F6F3]')}>
-      <span className={cn('h-1.5 w-8 rounded-full', dark ? 'bg-[#3B3A36]' : 'bg-[#D4D2CC]')} />
+    <span className={cn('flex h-full min-w-0 flex-1 flex-col gap-1.5 overflow-hidden p-2.5', dark ? 'bg-[#0E0E0D]' : 'bg-[#F6F6F3]')}>
+      <span className={cn('h-1.5 w-8 max-w-full rounded-full', dark ? 'bg-[#3B3A36]' : 'bg-[#D4D2CC]')} />
       <span
         className={cn(
-          'flex flex-1 flex-col gap-1 rounded-md border p-1.5',
+          'flex min-w-0 flex-1 flex-col gap-1 rounded-md border p-1.5',
           dark ? 'border-[#2B2A27] bg-[#171716]' : 'border-[#E6E5E1] bg-white',
         )}
       >
-        <span className="h-1.5 w-6 rounded-full bg-[#D71920]" />
-        <span className={cn('h-1 w-10 rounded-full', dark ? 'bg-[#5C5A55]' : 'bg-[#D4D2CC]')} />
-        <span className={cn('h-1 w-7 rounded-full', dark ? 'bg-[#5C5A55]' : 'bg-[#D4D2CC]')} />
+        <span className="h-1.5 w-6 max-w-full rounded-full bg-[#D71920]" />
+        <span className={cn('h-1 w-10 max-w-full rounded-full', dark ? 'bg-[#5C5A55]' : 'bg-[#D4D2CC]')} />
+        <span className={cn('h-1 w-7 max-w-full rounded-full', dark ? 'bg-[#5C5A55]' : 'bg-[#D4D2CC]')} />
       </span>
     </span>
   );

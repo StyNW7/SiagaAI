@@ -58,6 +58,7 @@ import { useHistoryStore, useLocationStore, useSettings } from '@/stores';
 import { t } from '@/lib/i18n';
 import { SpeakButton } from '@/features/access/components';
 import { AccessQuickPanel } from '@/features/access/quick-help';
+import { FamilyCircleWidget } from '@/features/family-circle/circle-panel';
 
 const analyzed = new Set<string>(JSON.parse(sessionStorage.getItem('siaga.analyzed') ?? '[]'));
 
@@ -646,6 +647,8 @@ export default function DashboardPage() {
                 </CardContent>
               </Card>
 
+              <FamilyCircleWidget />
+
               <Card className="overflow-hidden">
                 <CardHeader className="pb-1">
                   <CardTitle>{t('Lanjutkan persiapan', 'Continue preparing')}</CardTitle>
@@ -661,7 +664,7 @@ export default function DashboardPage() {
                     to="/app/family"
                     icon={<Users />}
                     title={t('Keluarga Siaga', 'Family Siaga')}
-                    text={t('Prioritas anak & lansia', 'Prioritise children & older adults')}
+                    text={t('Lacak lokasi & prioritas anggota', 'Track members & priorities')}
                   />
                   <NextStep
                     to="/app/community"
