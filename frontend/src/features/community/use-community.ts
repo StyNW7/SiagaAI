@@ -99,6 +99,17 @@ export function useCommunityFeed() {
           ]);
         },
       )
+      .on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'community_reports' },
+        (payload) => {
+          // Verification status / vote counts changed — update in place & refresh points.
+          const next = rowToReport(payload.new);
+          qc.setQueryData<CommunityReport[]>(['community'], (old = []) => old.map((r) => (r.id === next.id ? next : r)));
+          void qc.invalidateQueries({ queryKey: ['leaderboard'] });
+          void qc.invalidateQueries({ queryKey: ['my-contribution'] });
+        },
+      )
       .subscribe();
     return () => {
       void supabase?.removeChannel(channel);
@@ -107,7 +118,9 @@ export function useCommunityFeed() {
 
   const reports = useMemo(() => {
     const ids = new Set<string>();
-    return [...local, ...(remote.data ?? []), ...exampleReports()]
+    // Built-in examples only while the shared feed is empty (or unavailable).
+    const examples = remote.data?.length ? [] : exampleReports();
+    return [...local, ...(remote.data ?? []), ...examples]
       .filter((r) => (ids.has(r.id) ? false : (ids.add(r.id), true)))
       .map((r) =>
         confirmedIds.includes(r.id) && r.isExample ? { ...r, confirmations: r.confirmations + 1 } : r,

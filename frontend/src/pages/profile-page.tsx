@@ -10,6 +10,7 @@ import {
   Megaphone,
   Settings,
   Trash2,
+  Trophy,
   UserRound,
 } from 'lucide-react';
 import { Link } from 'react-router';
@@ -135,6 +136,7 @@ export default function ProfilePage() {
                 { to: '/app/risk', label: t('Risiko Saya', 'My Risk'), icon: Gauge },
                 { to: '/app/family', label: t('Keluarga', 'Family'), icon: HeartHandshake },
                 { to: '/app/community', label: t('Laporan komunitas', 'Community reports'), icon: Megaphone },
+                { to: '/app/leaderboard', label: t('Peringkat Relawan', 'Leaderboard'), icon: Trophy },
                 { to: '/app/settings', label: t('Pengaturan', 'Settings'), icon: Settings },
                 { to: '/app/about', label: t('Data & Metodologi', 'Data & Methodology'), icon: BookOpenText },
               ].map((l) => (

@@ -258,6 +258,12 @@ export interface CommunityReport extends GeoPoint {
   createdAt: string;
   author: string;
   confirmations: number;
+  /** Server verification (community consensus or moderator). Local/example reports stay 'unverified'. */
+  status?: 'unverified' | 'confirmed' | 'rejected';
+  disputes?: number;
+  resolvedBy?: 'community' | 'moderator';
+  /** Author's user id (public in the reports table) — only used to block voting on your own report. */
+  ownerId?: string;
   isExample?: boolean;
   mine?: boolean;
 }

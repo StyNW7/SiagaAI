@@ -165,6 +165,14 @@ export function rowToReport(r: Record<string, unknown>): CommunityReport {
     createdAt: String(r.created_at),
     author: String(r.author_name ?? 'Warga'),
     confirmations: Number(r.confirmations ?? 0),
+    status: (['unverified', 'confirmed', 'rejected'].includes(String(r.verification_status))
+      ? r.verification_status
+      : 'unverified') as CommunityReport['status'],
+    disputes: Number(r.disputes ?? 0),
+    resolvedBy: (r.resolved_by as CommunityReport['resolvedBy']) ?? undefined,
+    ownerId: r.user_id ? String(r.user_id) : undefined,
+    // Seeded sample reports are labelled "contoh" like the built-in examples.
+    isExample: r.is_sample ? true : undefined,
   };
 }
 

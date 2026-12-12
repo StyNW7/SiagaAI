@@ -1,5 +1,5 @@
 -- ═══════════════════════════════════════════════════════════════════════════
--- SiagaAI — competition demo account (idempotent).
+-- SiagaAI — public demo account (idempotent).
 --   Email    : demo@siagaai.id
 --   Password : SiagaAI2026!
 -- Runs automatically on `supabase db reset` (local). For a hosted project, run

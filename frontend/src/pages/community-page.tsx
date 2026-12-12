@@ -6,10 +6,15 @@ import {
   Loader2,
   LocateFixed,
   Megaphone,
+  ShieldCheck,
   ShieldQuestion,
+  ShieldX,
+  ThumbsDown,
   Trash2,
+  Trophy,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router';
 import { toast } from 'sonner';
@@ -37,8 +42,10 @@ import { haversineKm } from '@/lib/geo';
 import { cn, sanitizeText } from '@/lib/utils';
 import { insertCommunityReport, uploadReportImage } from '@/services/supabase/repository';
 import { supabase } from '@/services/supabase/client';
+import { fetchMyVotes, GamificationNotSetUp, voteReport } from '@/services/supabase/gamification';
+import { POINTS, VERIFY_THRESHOLD } from '@/features/gamification/rules';
 import { useAuthStore, useCommunityStore } from '@/stores';
-import type { CommunityHazard } from '@/types/domain';
+import type { CommunityHazard, CommunityReport } from '@/types/domain';
 import { t } from '@/lib/i18n';
 
 const hazardOptions = (): { value: CommunityHazard; label: string; color: string }[] => [
@@ -78,6 +85,74 @@ export default function CommunityPage() {
   const [image, setImage] = useState<{ blob: Blob; preview: string } | null>(null);
   const [usePrecise, setUsePrecise] = useState<{ lat: number; lon: number } | null>(null);
   const [locating, setLocating] = useState(false);
+  const qc = useQueryClient();
+  const cloud = user?.backend === 'supabase';
+  const [myVotes, setMyVotes] = useState<Record<string, 'confirm' | 'dispute'>>({});
+  const [voting, setVoting] = useState<string | null>(null);
+  const remoteIds = reports.filter((r) => !r.isExample && !r.mine).map((r) => r.id).join(',');
+  useEffect(() => {
+    if (!cloud || !remoteIds) return;
+    void fetchMyVotes(remoteIds.split(',')).then(setMyVotes);
+  }, [cloud, remoteIds]);
+
+  const isOwn = (r: CommunityReport) => !!r.mine || (!!user && r.ownerId === user.id);
+
+  /** One vote per person, enforced by the server; guests & examples are counted on this device only. */
+  const vote = async (r: CommunityReport, v: 'confirm' | 'dispute') => {
+    if (r.isExample || !cloud || !supabase) {
+      if (v === 'confirm') confirm(r.id);
+      toast(t('Tercatat di perangkat ini', 'Recorded on this device'), {
+        description: r.isExample
+          ? t('Ini laporan contoh — suara tidak dikirim ke server.', 'This is an example report — the vote is not sent to the server.')
+          : t('Masuk dengan akun agar suaramu ikut memverifikasi & memberi poin.', 'Sign in so your vote helps verify reports & earns points.'),
+      });
+      return;
+    }
+    setVoting(r.id);
+    try {
+      const res = await voteReport(r.id, v);
+      setMyVotes((m) => ({ ...m, [r.id]: v }));
+      qc.setQueryData<CommunityReport[]>(['community'], (old = []) =>
+        old.map((x) => (x.id === r.id ? { ...x, status: res.status, confirmations: res.confirmations, disputes: res.disputes } : x)),
+      );
+      void qc.invalidateQueries({ queryKey: ['leaderboard'] });
+      void qc.invalidateQueries({ queryKey: ['my-contribution'] });
+      if (res.status === 'confirmed')
+        toast.success(t('Laporan kini TERVERIFIKASI ✓', 'Report is now VERIFIED ✓'), {
+          description: t(`Pelapor +${POINTS.verified} poin, kamu +${POINTS.vote} poin validasi.`, `Reporter +${POINTS.verified} pts, you +${POINTS.vote} validation pts.`),
+        });
+      else if (res.status === 'rejected')
+        toast(t('Laporan ditandai tidak akurat', 'Report marked as inaccurate'), {
+          description: t(`Terima kasih menjaga data tetap benar (+${POINTS.vote} poin validasi).`, `Thanks for keeping data accurate (+${POINTS.vote} validation pts).`),
+        });
+      else
+        toast.success(t('Suaramu tercatat', 'Your vote is recorded'), {
+          description: t(
+            `${res.confirmations}/${VERIFY_THRESHOLD} konfirmasi. +${POINTS.vote} poin bila hasil akhirnya sesuai suaramu.`,
+            `${res.confirmations}/${VERIFY_THRESHOLD} confirmations. +${POINTS.vote} pts if the final outcome matches your vote.`,
+          ),
+        });
+    } catch (e) {
+      if (e instanceof GamificationNotSetUp) {
+        if (v === 'confirm') {
+          confirm(r.id);
+          void supabase.rpc('confirm_report', { report_id: r.id });
+        }
+        toast(t('Verifikasi server belum aktif', 'Server verification is not active yet'));
+      } else {
+        const msg = (e as Error).message;
+        toast.error(
+          /own_report/.test(msg)
+            ? t('Kamu tidak bisa memverifikasi laporanmu sendiri.', 'You cannot verify your own report.')
+            : /auth_required/.test(msg)
+              ? t('Masuk dulu untuk ikut memverifikasi.', 'Sign in to help verify.')
+              : t('Suara gagal dikirim. Coba lagi.', 'The vote failed to send. Please try again.'),
+        );
+      }
+    } finally {
+      setVoting(null);
+    }
+  };
 
   const form = useForm<FormValues>({ resolver: zodResolver(schema), defaultValues: { description: '' } });
   const hazard = form.watch('hazard');
@@ -151,16 +226,23 @@ export default function CommunityPage() {
         add({ ...payload, imageUrl: image?.preview });
       }
       toast.success(t('Laporan terkirim', 'Report sent'), {
-        description: t(
-          'Ditandai "Belum terverifikasi" — terima kasih telah membantu sesama.',
-          'Marked "Unverified" — thank you for helping others.',
-        ),
+        description:
+          user.backend === 'supabase'
+            ? t(
+                `Menunggu ${VERIFY_THRESHOLD} konfirmasi warga — +${POINTS.verified} poin${image ? ` (+${POINTS.photo} bonus foto)` : ''} saat terverifikasi.`,
+                `Waiting for ${VERIFY_THRESHOLD} confirmations — +${POINTS.verified} pts${image ? ` (+${POINTS.photo} photo bonus)` : ''} once verified.`,
+              )
+            : t('Tersimpan di perangkat ini — terima kasih telah membantu sesama.', 'Saved on this device — thank you for helping others.'),
       });
       form.reset({ description: '' });
       setImage(null);
       setUsePrecise(null);
-    } catch {
-      toast.error(t('Laporan gagal dikirim. Coba lagi.', 'The report failed to send. Please try again.'));
+    } catch (e) {
+      toast.error(
+        /rate_limited/.test(String((e as Error)?.message))
+          ? t('Batas 10 laporan per hari tercapai. Coba lagi besok.', 'Limit of 10 reports per day reached. Try again tomorrow.')
+          : t('Laporan gagal dikirim. Coba lagi.', 'The report failed to send. Please try again.'),
+      );
     }
   });
 
@@ -176,8 +258,8 @@ export default function CommunityPage() {
         }
         title={t('Laporan warga', 'Community reports')}
         description={t(
-          'Kondisi lapangan dari sesama warga — selalu ditandai belum terverifikasi.',
-          'On-the-ground conditions from fellow residents — always marked as unverified.',
+          `Kondisi lapangan dari sesama warga. Laporan terverifikasi setelah dikonfirmasi ${VERIFY_THRESHOLD} warga lain atau petugas — pelapornya dapat poin.`,
+          `On-the-ground conditions from fellow residents. A report is verified after ${VERIFY_THRESHOLD} other residents or an officer confirm it — the reporter earns points.`,
         )}
         mascot="radio"
       />
@@ -305,6 +387,19 @@ export default function CommunityPage() {
                       'Photo metadata (EXIF/GPS) is removed on-device · do not photograph faces without consent',
                     )}
                   </p>
+                  <Link
+                    to="/app/leaderboard"
+                    className="flex items-center gap-2.5 rounded-xl bg-[var(--risk-moderate-soft)] px-3.5 py-2.5 text-[12.5px] font-semibold text-[var(--risk-moderate-text)] transition-[filter] hover:brightness-95"
+                  >
+                    <Trophy className="size-4 shrink-0" aria-hidden />
+                    <span className="flex-1">
+                      {t(
+                        `+${POINTS.verified} poin bila terverifikasi · +${POINTS.photo} dengan foto · +${POINTS.first} pelapor pertama`,
+                        `+${POINTS.verified} pts when verified · +${POINTS.photo} with a photo · +${POINTS.first} first reporter`,
+                      )}
+                    </span>
+                    <span aria-hidden>→</span>
+                  </Link>
                   <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
                     {form.formState.isSubmitting ? <Loader2 className="animate-spin" /> : <Camera />}{' '}
                     {t('Kirim laporan', 'Send report')}
@@ -323,9 +418,16 @@ export default function CommunityPage() {
                 <TabsTrigger value="near">≤100 km</TabsTrigger>
               </TabsList>
             </Tabs>
-            <Badge variant={isRemote ? 'success' : 'neutral'}>
-              {isRemote ? 'Realtime · Supabase' : t('Perangkat ini', 'This device')}
-            </Badge>
+            <div className="flex items-center gap-2">
+              <Button asChild size="sm" variant="soft">
+                <Link to="/app/leaderboard">
+                  <Trophy /> {t('Peringkat', 'Leaderboard')}
+                </Link>
+              </Button>
+              <Badge variant={isRemote ? 'success' : 'neutral'}>
+                {isRemote ? 'Realtime' : t('Perangkat ini', 'This device')}
+              </Badge>
+            </div>
           </div>
           {shown.length === 0 ? (
             <EmptyState
@@ -341,20 +443,13 @@ export default function CommunityPage() {
               {shown.map((r) => (
                 <li key={r.id}>
                   <Card className="overflow-hidden">
-                    <div className="flex items-center gap-2 whitespace-nowrap border-b border-line bg-raised px-4 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[var(--risk-moderate-text)] sm:px-5">
-                      <ShieldQuestion className="size-3.5 shrink-0" />
-                      <span className="truncate">
-                        <span className="hidden sm:inline">
-                          {t('Laporan warga · ', 'Community report · ')}
-                        </span>
-                        {t('Belum terverifikasi', 'Unverified')}
-                      </span>
+                    <StatusRibbon r={r}>
                       {r.isExample && (
                         <span className="ml-auto shrink-0 rounded-full bg-neutral-100 px-2 py-0.5 text-subtle">
                           {t('contoh demo', 'demo example')}
                         </span>
                       )}
-                    </div>
+                    </StatusRibbon>
                     <div className="flex gap-4 p-5">
                       <span
                         className="grid size-10 shrink-0 place-items-center rounded-full"
@@ -399,23 +494,48 @@ export default function CommunityPage() {
                             <Button variant="ghost" size="sm" onClick={() => remove(r.id)}>
                               <Trash2 /> {t('Hapus', 'Delete')}
                             </Button>
+                          ) : isOwn(r) ? (
+                            <span className="font-semibold text-brand">{t('Laporanmu', 'Your report')}</span>
+                          ) : (r.status ?? 'unverified') !== 'unverified' ? (
+                            <span className="font-mono text-[11.5px]">
+                              ✓ {r.confirmations} · ✗ {r.disputes ?? 0}
+                            </span>
                           ) : (
-                            <Button
-                              variant={confirmed.includes(r.id) ? 'soft' : 'secondary'}
-                              size="sm"
-                              onClick={() => {
-                                confirm(r.id);
-                                if (user?.backend === 'supabase' && !r.isExample)
-                                  void supabase?.rpc('confirm_report', { report_id: r.id });
-                              }}
-                              disabled={confirmed.includes(r.id)}
-                            >
-                              <CheckCircle2 />{' '}
-                              {confirmed.includes(r.id)
-                                ? t('Dikonfirmasi', 'Confirmed')
-                                : t('Saya juga melihat', 'I see it too')}{' '}
-                              · {r.confirmations}
-                            </Button>
+                            <div className="flex gap-1.5">
+                              {(() => {
+                                const mineVote = myVotes[r.id] ?? (confirmed.includes(r.id) ? 'confirm' : undefined);
+                                return (
+                                  <>
+                                    <Button
+                                      variant={mineVote === 'confirm' ? 'soft' : 'secondary'}
+                                      size="sm"
+                                      disabled={voting === r.id || mineVote === 'confirm'}
+                                      onClick={() => void vote(r, 'confirm')}
+                                      aria-label={t('Saya juga melihat', 'I see it too')}
+                                    >
+                                      {voting === r.id ? <Loader2 className="animate-spin" /> : <CheckCircle2 />}
+                                      <span className="sm:hidden">{t('Benar', 'True')}</span>
+                                      <span className="hidden sm:inline">
+                                        {mineVote === 'confirm' ? t('Dikonfirmasi', 'Confirmed') : t('Saya juga melihat', 'I see it too')}
+                                      </span>
+                                      <span className="font-mono">{r.confirmations}</span>
+                                    </Button>
+                                    <Button
+                                      variant={mineVote === 'dispute' ? 'soft' : 'ghost'}
+                                      size="sm"
+                                      disabled={voting === r.id || mineVote === 'dispute' || r.isExample || !cloud}
+                                      onClick={() => void vote(r, 'dispute')}
+                                      aria-label={t('Tidak akurat', 'Not accurate')}
+                                      title={!cloud ? t('Masuk untuk menyanggah laporan', 'Sign in to dispute reports') : undefined}
+                                    >
+                                      <ThumbsDown />
+                                      <span className="sm:hidden">{t('Keliru', 'False')}</span>
+                                      <span className="hidden sm:inline">{t('Tidak akurat', 'Not accurate')}</span>
+                                    </Button>
+                                  </>
+                                );
+                              })()}
+                            </div>
                           )}
                         </div>
                       </div>
@@ -427,6 +547,37 @@ export default function CommunityPage() {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Verification state, always with icon + text (never colour alone). */
+function StatusRibbon({ r, children }: { r: CommunityReport; children?: React.ReactNode }) {
+  const status = r.status ?? 'unverified';
+  const meta =
+    status === 'confirmed'
+      ? {
+          Icon: ShieldCheck,
+          tone: 'bg-[var(--risk-safe-soft)] text-[var(--risk-safe-text)]',
+          text: r.resolvedBy === 'moderator' ? t('Terverifikasi petugas', 'Verified by an officer') : t('Terverifikasi warga', 'Community verified'),
+        }
+      : status === 'rejected'
+        ? { Icon: ShieldX, tone: 'bg-[var(--risk-critical-soft)] text-[var(--risk-critical-text)]', text: t('Ditolak — tidak akurat', 'Rejected — inaccurate') }
+        : {
+            Icon: ShieldQuestion,
+            tone: 'bg-raised text-[var(--risk-moderate-text)]',
+            text: r.isExample || r.mine
+              ? t('Belum terverifikasi', 'Unverified')
+              : `${t('Belum terverifikasi', 'Unverified')} · ${Math.min(r.confirmations, VERIFY_THRESHOLD)}/${VERIFY_THRESHOLD}`,
+          };
+  return (
+    <div className={cn('flex items-center gap-2 whitespace-nowrap border-b border-line px-4 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.08em] sm:px-5', meta.tone)}>
+      <meta.Icon className="size-3.5 shrink-0" aria-hidden />
+      <span className="truncate">
+        <span className="hidden sm:inline">{t('Laporan warga · ', 'Community report · ')}</span>
+        {meta.text}
+      </span>
+      {children}
     </div>
   );
 }

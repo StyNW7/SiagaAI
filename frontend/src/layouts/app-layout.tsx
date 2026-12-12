@@ -13,6 +13,7 @@ import {
   Megaphone,
   Settings,
   Sparkles,
+  Trophy,
   UserRound,
   Users,
 } from 'lucide-react';
@@ -65,7 +66,10 @@ const navGroups = () => [
   },
   {
     label: t('Komunitas', 'Community'),
-    items: [{ to: '/app/community', label: t('Laporan Warga', 'Community Reports'), icon: Megaphone }],
+    items: [
+      { to: '/app/community', label: t('Laporan Warga', 'Community Reports'), icon: Megaphone },
+      { to: '/app/leaderboard', label: t('Peringkat Relawan', 'Leaderboard'), icon: Trophy },
+    ],
   },
 ];
 
@@ -90,6 +94,7 @@ const pageNames = (): Record<string, string> => ({
   '/app/action-plan': t('Rencana Aksi', 'Action Plan'),
   '/app/family': t('Keluarga', 'Family'),
   '/app/community': t('Laporan Warga', 'Community Reports'),
+  '/app/leaderboard': t('Peringkat Relawan', 'Leaderboard'),
   '/app/alerts': t('Peringatan', 'Alerts'),
   '/app/access': t('Mode Disabilitas', 'Accessibility Mode'),
   '/app/profile': t('Profil', 'Profile'),

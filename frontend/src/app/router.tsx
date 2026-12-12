@@ -18,6 +18,7 @@ const SettingsPage = lazy(() => import('@/pages/settings-page'));
 const AboutPage = lazy(() => import('@/pages/about-page'));
 const AuthPage = lazy(() => import('@/pages/auth-page'));
 const StoryPage = lazy(() => import('@/pages/story-page'));
+const LeaderboardPage = lazy(() => import('@/pages/leaderboard-page'));
 const InstallPage = lazy(() => import('@/pages/install-page'));
 const NotFoundPage = lazy(() => import('@/pages/not-found-page'));
 
@@ -52,6 +53,7 @@ export const router = createBrowserRouter([
           { path: 'action-plan', element: <ActionPlanPage /> },
           { path: 'family', element: <FamilyPage /> },
           { path: 'community', element: <CommunityPage /> },
+          { path: 'leaderboard', element: <LeaderboardPage /> },
           { path: 'alerts', element: <AlertsPage /> },
           { path: 'access', element: <AccessPage /> },
           { path: 'profile', element: <ProfilePage /> },

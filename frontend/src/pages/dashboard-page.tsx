@@ -59,6 +59,7 @@ import { t } from '@/lib/i18n';
 import { SpeakButton } from '@/features/access/components';
 import { AccessQuickPanel } from '@/features/access/quick-help';
 import { FamilyCircleWidget } from '@/features/family-circle/circle-panel';
+import { LeaderboardWidget } from '@/features/gamification/components';
 
 const analyzed = new Set<string>(JSON.parse(sessionStorage.getItem('siaga.analyzed') ?? '[]'));
 
@@ -648,6 +649,7 @@ export default function DashboardPage() {
               </Card>
 
               <FamilyCircleWidget />
+              <LeaderboardWidget />
 
               <Card className="overflow-hidden">
                 <CardHeader className="pb-1">

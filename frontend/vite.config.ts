@@ -88,6 +88,7 @@ export default defineConfig(({ mode }) => {
             { name: 'Siaga Map', url: '/app/map', icons: [{ src: '/icons/icon-192.png?v=2', sizes: '192x192' }] },
             { name: 'Rencana Aksi', url: '/app/action-plan', icons: [{ src: '/icons/icon-192.png?v=2', sizes: '192x192' }] },
             { name: 'Lacak Keluarga', url: '/app/family', icons: [{ src: '/icons/icon-192.png?v=2', sizes: '192x192' }] },
+            { name: 'Peringkat Relawan', url: '/app/leaderboard', icons: [{ src: '/icons/icon-192.png?v=2', sizes: '192x192' }] },
           ],
           // Screenshots unlock the richer install sheet on Android & desktop Chromium.
           screenshots: [
