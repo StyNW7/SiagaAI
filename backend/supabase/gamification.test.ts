@@ -128,6 +128,12 @@ it('gamification: verification, anti-cheat, points & leaderboards', async () => 
   const mod = await tryAs(U.eko, (tx) => tx.query(`select public.moderate_report($1, 'confirmed')`, [r2.id]));
   ok(/moderator_only/.test(mod.error ?? ''), 'non-moderators cannot moderate');
 
+  /* ── 4b. Users cannot grant themselves privileges ── */
+  const promo = await as(U.eko, (tx) =>
+    tx.query<{ role: string }>(`update public.profiles set role = 'moderator', is_sample = true where user_id = $1 returning role`, [U.eko]),
+  );
+  ok(promo.rows[0]?.role === 'citizen', 'users cannot promote themselves to moderator');
+
   /* ── 5. Moderator verification ── */
   await db.query(`update public.profiles set role = 'moderator' where user_id = $1`, [U.eko]);
   const r3 = await report(U.sari, { hazard: 'smoke', lat: -2.2, lon: 113.9 });
