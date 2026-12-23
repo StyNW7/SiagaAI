@@ -144,7 +144,7 @@ const openAiCompatible =
           authorization: `Bearer ${env[keyVar]}`,
           ...(name === "OpenRouter"
             ? {
-                "http-referer": "https://siaga-ai-rush.vercel.app",
+                "http-referer": "https://siagaai.stynw.com",
                 "x-title": "SiagaAI",
               }
             : {}),

@@ -25,6 +25,10 @@ const storage = createJSONStorage(() => localStorage);
 
 /* ── Settings ───────────────────────────────────────────────────────────── */
 
+/** First-visit language, resolved before first paint by the inline script in index.html. */
+const initialLang = (): Lang =>
+  typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en' : 'id';
+
 export type ThemePref = 'light' | 'dark' | 'system';
 
 interface SettingsState {
@@ -46,7 +50,7 @@ export const useSettings = create<SettingsState>()(
   persist(
     (set) => ({
       scenario: null,
-      lang: 'id',
+      lang: initialLang(),
       theme: 'system',
       setLang: (lang) => {
         setRuntimeLang(lang);

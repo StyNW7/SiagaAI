@@ -1,70 +1,70 @@
-# SiagaAI — Desain Integrasi AI
+# SiagaAI — AI Integration Design
 
-Folder ini berisi **kontrak AI bersama** yang dipakai oleh frontend, gateway serverless (Vercel Edge), dan Supabase Edge Function. Kontrak ini tanpa dependensi.
+This folder holds the **shared AI contracts** used by the frontend, the serverless gateway (Vercel Edge), and the Supabase Edge Function. The contracts have no dependencies.
 
-| File           | Isi                                                                                               |
-| -------------- | ------------------------------------------------------------------------------------------------- |
-| `contracts.ts` | Daftar tugas AI, bentuk konteks (`AiContext`), skema output per tugas, validator request & output |
-| `prompts.ts`   | System prompt (aturan anti-fabrikasi), instruksi per tugas + skema JSON, builder pesan            |
+| File           | Contents                                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------------------ |
+| `contracts.ts` | List of AI tasks, context shape (`AiContext`), output schema per task, request & output validators     |
+| `prompts.ts`   | System prompt (anti-fabrication rules), per-task instructions + JSON schemas, message builder          |
 
-## Prinsip: _Algorithm calculates. AI communicates._
+## Principle: _Algorithm calculates. AI communicates._
 
-LLM **tidak pernah** diminta menilai risiko. Siaga Risk Engine menghitung semua angka dari data nyata, kemudian AI menerima **konteks JSON terstruktur** dan hanya bertugas menjelaskan, mempersonalisasi bahasa, dan menyusun rekomendasi.
+The LLM is **never** asked to assess risk. The Siaga Risk Engine computes every number from real data; the AI then receives a **structured JSON context** and only explains, personalises the language, and drafts recommendations.
 
 ```text
 Data (BMKG, FIRMS, CAMS, GloFAS) → Siaga Risk Engine → AiContext (JSON)
-      → Gateway (/api/ai) → LLM (Gemini → Groq → OpenRouter) → validasi skema → UI
-      ↘ gagal / tanpa kunci / offline → SiagaAI Local Reasoner (deterministik)
+      → Gateway (/api/ai) → LLM (Gemini → Groq → OpenRouter) → schema validation → UI
+      ↘ failure / no key / offline → SiagaAI Local Reasoner (deterministic)
 ```
 
-## Tugas AI
+## AI tasks
 
-| Tugas         | Dipakai di                            | Output                                                             |
-| ------------- | ------------------------------------- | ------------------------------------------------------------------ |
-| `brief`       | Dashboard: SiagaAI Brief              | headline, summary, keyPoints[3], nextAction                        |
-| `impact`      | Risiko Saya: "Apa artinya bagi saya?" | headline, summary, impacts[] per bahaya, timing, watchFor[]        |
-| `action-plan` | Rencana Aksi                          | title, summary, rightNow[], nextHours[], ifWorsens[], officialNote |
-| `family-plan` | Keluarga                              | summary, members[] (saran per anggota), household[], ifWorsens[]   |
-| `region`      | Siaga Map: panel provinsi             | headline, summary, outlook                                         |
-| `assistant`   | Tanya SiagaAI                         | answer (markdown ringan), followUps[]                              |
+| Task          | Used in                                | Output                                                             |
+| ------------- | -------------------------------------- | ------------------------------------------------------------------ |
+| `brief`       | Dashboard: SiagaAI Brief               | headline, summary, keyPoints[3], nextAction                        |
+| `impact`      | My Risk: "What does it mean for me?"   | headline, summary, impacts[] per hazard, timing, watchFor[]        |
+| `action-plan` | Action Plan                            | title, summary, rightNow[], nextHours[], ifWorsens[], officialNote |
+| `family-plan` | Family                                 | summary, members[] (advice per member), household[], ifWorsens[]   |
+| `region`      | Siaga Map: province panel              | headline, summary, outlook                                         |
+| `assistant`   | Ask Ara                                | answer (light markdown), followUps[]                               |
 
 ## Guardrails
 
-1. **Anti-fabrikasi**: semua angka hanya boleh berasal dari konteks. Dilarang menyebut skor yang berbeda.
-2. **Terminologi**: "titik panas / deteksi termal", **bukan** "kebakaran terkonfirmasi".
-3. **Bukan otoritas**: arahkan ke BMKG/BNPB/BPBD dan nomor 112. Tanpa saran medis spesifik.
-4. **Transparansi mode data**: simulasi dan snapshot wajib disebutkan.
-5. **Grounding**: konteks menyertakan `guidance`, yaitu hingga 12 aksi kesiapsiagaan relevan dari pustaka kurasi (`frontend/src/data/preparedness.ts`), dipilih berdasarkan level bahaya & profil.
-6. **Output terstruktur**: format JSON (`responseMimeType` / `response_format`) divalidasi oleh `validateOutput()`. Jawaban yang tidak lolos validasi dibuang, lalu penyedia berikutnya dicoba.
-7. **Keamanan gateway**:
-   - validasi request (`validateRequest`);
+1. **Anti-fabrication**: every number must come from the context. Stating a different score is forbidden.
+2. **Terminology**: "hotspot / thermal detection", **not** "confirmed fire".
+3. **Not an authority**: point users to BMKG/BNPB/BPBD and the 112 emergency number. No specific medical advice.
+4. **Data-mode transparency**: simulations and snapshots must be mentioned.
+5. **Grounding**: the context includes `guidance`, up to 12 relevant preparedness actions from a curated library (`frontend/src/data/preparedness.ts`), selected by hazard level & profile.
+6. **Structured output**: JSON output (`responseMimeType` / `response_format`) is validated by `validateOutput()`. Answers that fail validation are discarded and the next provider is tried.
+7. **Gateway security**:
+   - request validation (`validateRequest`);
    - payload ≤ 32 KB;
-   - rate limit 24 req/menit/IP;
-   - sanitasi HTML & tautan `javascript:` pada output;
-   - kunci API hanya tersimpan di server.
-8. **Privasi**: koordinat dibulatkan ±1 km. Tidak ada nama, email, atau data medis.
+   - rate limit of 24 requests/minute/IP;
+   - HTML & `javascript:` link sanitising on output;
+   - API keys stored only on the server.
+8. **Privacy**: coordinates are rounded to ±1 km. No names, emails, or medical data.
 
-## Penyedia (gratis)
+## Providers (free tiers)
 
-| Penyedia         | Variabel             | Model default (lalu kandidat cadangan)                                  |
+| Provider         | Variable             | Default model (then fallback candidates)                                |
 | ---------------- | -------------------- | ----------------------------------------------------------------------- |
-| Google Gemini    | `GEMINI_API_KEY`     | `gemini-3.5-flash` → `gemini-flash-latest` → `gemini-3.5-flash-lite`     |
-| Groq             | `GROQ_API_KEY`       | `openai/gpt-oss-120b` → `qwen/qwen3.8-27b` → `openai/gpt-oss-20b`        |
-| OpenRouter       | `OPENROUTER_API_KEY` | `meta-llama/llama-3.3-70b-instruct:free` → `openrouter/free`             |
-| _Local Reasoner_ | —                    | `rules-v1`, berjalan di browser dan offline                             |
+| Google Gemini    | `GEMINI_API_KEY`     | `gemini-3.5-flash` → `gemini-flash-latest` → `gemini-3.5-flash-lite`    |
+| Groq             | `GROQ_API_KEY`       | `openai/gpt-oss-120b` → `qwen/qwen3.8-27b` → `openai/gpt-oss-20b`       |
+| OpenRouter       | `OPENROUTER_API_KEY` | `meta-llama/llama-3.3-70b-instruct:free` → `openrouter/free`            |
+| _Local Reasoner_ | —                    | `rules-v1`, runs in the browser and offline                             |
 
-Variabel `*_MODEL` (opsional) selalu dicoba lebih dulu. Model yang dipensiunkan penyedia (HTTP 404) atau sedang penuh (429/503) otomatis dilewati ke kandidat berikutnya. Semua percobaan berbagi satu tenggat 22 detik (batas Vercel Edge 25 detik), dan setiap penyedia cadangan selalu mendapat jatah waktu minimal 7 detik, sehingga Gemini yang lambat tidak menghabiskan waktu Groq.
+The optional `*_MODEL` variables are always tried first. Models that a provider has retired (HTTP 404) or that are overloaded (429/503) are skipped automatically in favour of the next candidate. All attempts share a single 22-second deadline (the Vercel Edge limit is 25 seconds), with at most 13 seconds per attempt. If a provider has not answered within 6 seconds, the next one starts in parallel; the first valid answer wins and the others are cancelled, so a slow Gemini does not hold up the user.
 
-Setiap respons menampilkan nama penyedianya. Bila memakai mode cadangan, alasannya ikut ditampilkan, misalnya "Kunci LLM belum dikonfigurasi".
+Every response shows the name of its provider. When a fallback mode is used, the reason is shown too, for example that the LLM key has not been configured.
 
-## Evaluasi
+## Evaluation
 
-Uji otomatis ada di `backend/core/core.test.ts` (validator request/skema, ekstraksi JSON, rate limit, isi system prompt).
+Automated tests live in `backend/core/core.test.ts` (request/schema validators, JSON extraction, rate limiting, system prompt contents).
 
-Rubrik uji manual untuk setiap prompt:
+Manual test rubric for every prompt:
 
-- angka sesuai konteks;
-- persona yang berbeda menghasilkan saran yang berbeda;
-- titik panas tidak disebut sebagai "kebakaran";
-- skenario simulasi disebutkan;
-- ada rujukan ke otoritas resmi.
+- numbers match the context;
+- different personas produce different advice;
+- hotspots are not called "fires";
+- simulated scenarios are mentioned;
+- official authorities are referenced.

@@ -1,17 +1,18 @@
 <div align="center">
 
-<img src="images/SiagaAI-Logo.png" alt="Logo SiagaAI" width="112" />
+<img src="images/SiagaAI-Logo.png" alt="SiagaAI logo" width="112" />
 
 # SiagaAI
 
-### Kecerdasan Kebencanaan Personal Berbasis AI untuk Indonesia
+### AI-Powered Personal Disaster Intelligence for Indonesia
 
-**Kenali Risiko. Pahami Dampaknya. Ambil Tindakan.**
+**Know the Risk. Understand the Impact. Take Action.**
 
-**🇮🇩 Bahasa Indonesia** · [🇬🇧 English](README.en.md)
+**🇬🇧 English** · [🇮🇩 Bahasa Indonesia](README.id.md)
 
-**Skill Our Future: AI4SDGs Lab Indonesia 2026** · Kelompok 33
-Topik inovasi **Climate Adaptation & Resilience** · **SDG 13** Penanganan Perubahan Iklim
+Submission for the **UNDP Youth AI4SDGs Impact Challenge 2027**<br>
+**Skill Our Future: AI4SDGs Lab Indonesia 2026** · Group 33
+Innovation topic **Climate Adaptation & Resilience** · **SDG 13** Climate Action
 
 ![SDG 13](https://img.shields.io/badge/SDG-13_Climate_Action-3F7E44)
 ![React 19](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
@@ -22,375 +23,380 @@ Topik inovasi **Climate Adaptation & Resilience** · **SDG 13** Penanganan Perub
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres_+_RLS-3FCF8E?logo=supabase&logoColor=white)
 ![Gemini](https://img.shields.io/badge/AI-Gemini_·_Groq-8E75B2?logo=googlegemini&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-offline--ready-5A0FC8?logo=pwa&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-42_passing-2EA44F)
+![Tests](https://img.shields.io/badge/tests-52_passing-2EA44F)
 
-**[🌐 Demo live](https://siaga-ai-rush.vercel.app)** · **[🇺🇳 AI4SDGs Lab 2026](#-ai4sdgs-lab-2026)** · **[🎬 Panduan demo](#-panduan-demo)** · **[📐 Metodologi](docs/METHODOLOGY.md)** · **[🏗️ Arsitektur](docs/ARCHITECTURE.md)**
+**[🌐 Live demo](https://siagaai.stynw.com)** · **[🇺🇳 AI4SDGs Lab 2026](#-ai4sdgs-lab-2026)** · **[🎬 Demo walkthrough](#-demo-walkthrough)** · **[📐 Methodology](docs/METHODOLOGY.md)** · **[🏗️ Architecture](docs/ARCHITECTURE.md)**
 
 </div>
 
+> The app is fully bilingual (ID/EN). To open it directly in English, use [siagaai.stynw.com/?lang=en](https://siagaai.stynw.com/?lang=en).
+
 ---
 
-## Ringkasan
+## Overview
 
-**SiagaAI** adalah *Progressive Web App* yang mengubah data kebencanaan resmi Indonesia (BMKG, NASA FIRMS, Copernicus CAMS & GloFAS) menjadi **risiko personal yang mudah dipahami dan langkah nyata yang bisa langsung dilakukan**, sesuai lokasi, pekerjaan, transportasi, dan keluarga setiap pengguna.
+**SiagaAI** is a Progressive Web App that turns Indonesia's official hazard data (BMKG, NASA FIRMS, Copernicus CAMS & GloFAS) into **personal risk that is easy to understand and concrete steps people can take right away**, based on each user's location, occupation, transport, and family.
 
-> Sistem informasi biasa menjawab *"Apa yang terjadi?"*. SiagaAI menjawab sampai *"Apa artinya bagi saya?"* dan *"Apa yang harus saya lakukan sekarang?"*.
+> Typical information systems answer *"What is happening?"*. SiagaAI goes on to answer *"What does it mean for me?"* and *"What should I do now?"*.
 
-**Coba langsung:** [siaga-ai-rush.vercel.app](https://siaga-ai-rush.vercel.app) (tanpa login, bisa diinstal sebagai aplikasi)
+**Try it live:** [siagaai.stynw.com](https://siagaai.stynw.com) (no login, installable as an app)
 
-Prinsip inti: **Algorithm calculates. AI communicates.** Skor risiko dihitung oleh algoritma deterministik yang transparan dan teruji; AI hanya menjelaskan dan menyusun rencana aksi, **tidak pernah mengarang angka**.
+Core principle: **Algorithm calculates. AI communicates.** Risk scores come from a transparent, deterministic, unit-tested algorithm; AI only explains them and drafts action plans, and **never makes up numbers**.
 
-## Daftar isi
+## Table of contents
 
-1. [AI4SDGs Lab 2026](#-ai4sdgs-lab-2026) · 2. [Masalah](#-masalah) · 3. [Solusi](#-solusi) · 4. [Keunggulan](#-keunggulan) · 5. [Fitur](#-fitur) · 6. [Tampilan](#-tampilan) · 7. [Panduan demo](#-panduan-demo)
-8. [Arsitektur](#-arsitektur) · 9. [Siaga Risk Engine](#-siaga-risk-engine) · 10. [Integrasi AI](#-integrasi-ai) · 11. [Teknologi](#-teknologi) · 12. [Sumber data](#-sumber-data)
-13. [Menjalankan lokal](#-menjalankan-lokal) · 14. [Deployment](#-deployment) · 15. [Struktur repository](#-struktur-repository) · 16. [Kualitas & pengujian](#-kualitas--pengujian)
-17. [Privasi & keamanan](#-privasi--keamanan) · 18. [Keterbatasan](#-keterbatasan) · 19. [Rencana pilot & keberlanjutan](#-rencana-pilot--keberlanjutan) · 20. [Dampak & SDGs](#-dampak--sdgs)
-21. [Atribusi](#-atribusi--pengungkapan-ai) · 22. [Tim](#-tim)
+1. [AI4SDGs Lab 2026](#-ai4sdgs-lab-2026) · 2. [Problem](#-problem) · 3. [Solution](#-solution) · 4. [What sets it apart](#-what-sets-it-apart) · 5. [Features](#-features) · 6. [Screens](#-screens) · 7. [Demo walkthrough](#-demo-walkthrough)
+8. [Architecture](#-architecture) · 9. [Siaga Risk Engine](#-siaga-risk-engine) · 10. [AI integration](#-ai-integration) · 11. [Tech stack](#-tech-stack) · 12. [Data sources](#-data-sources)
+13. [Run locally](#-run-locally) · 14. [Deployment](#-deployment) · 15. [Repository layout](#-repository-layout) · 16. [Quality & testing](#-quality--testing)
+17. [Privacy & security](#-privacy--security) · 18. [Limitations](#-limitations) · 19. [Pilot plan & sustainability](#-pilot-plan--sustainability) · 20. [Impact & SDGs](#-impact--sdgs)
+21. [Credits](#-credits--ai-disclosure) · 22. [Team](#-team)
 
 ---
 
 ## 🇺🇳 AI4SDGs Lab 2026
 
-SiagaAI adalah proposal inovasi **Kelompok 33** pada **Skill Our Future: AI4SDGs Lab Indonesia 2026**, program pengembangan keterampilan AI bagi anak muda untuk mendukung pencapaian SDGs yang diselenggarakan oleh **UNDP** dan **InfraDigital Foundation**, berkolaborasi dengan **Tencent**.
+SiagaAI is the innovation proposal of **Group 33** in **Skill Our Future: AI4SDGs Lab Indonesia 2026**, an AI skills programme for young people in support of the SDGs, run by **UNDP** and **InfraDigital Foundation** in collaboration with **Tencent**. The team is now submitting it to the **UNDP Youth AI4SDGs Impact Challenge 2027**.
 
 | | |
 |---|---|
-| **Topik inovasi** | Climate Adaptation & Resilience (Adaptasi Iklim) |
-| **SDGs** | Utama **SDG 13.1** (ketahanan terhadap bahaya iklim) & **13.3** (literasi, adaptasi, peringatan dini); pendukung 11.5, 3.9, dan 15 |
-| **Fokus bahaya** | Karhutla & asap, dengan banjir dan cuaca ekstrem sebagai bahaya pelengkap |
-| **Kota uji awal** | Palangka Raya, Pekanbaru, Palembang, Pontianak, Samarinda, Jakarta Utara |
-| **Prototype** | [siaga-ai-rush.vercel.app](https://siaga-ai-rush.vercel.app) · galeri gambar proposal: [s.id/SiagaAI](https://s.id/SiagaAI) |
+| **Innovation topic** | Climate Adaptation & Resilience |
+| **SDGs** | Primary **SDG 13.1** (resilience to climate hazards) & **13.3** (climate literacy, adaptation, early warning); supporting 11.5, 3.9, and 15 |
+| **Hazard focus** | Forest & land fires and smoke, with floods and extreme weather as complementary hazards |
+| **Initial test cities** | Palangka Raya, Pekanbaru, Palembang, Pontianak, Samarinda, North Jakarta |
+| **Prototype** | [siagaai.stynw.com](https://siagaai.stynw.com) · proposal figures: [s.id/SiagaAI](https://s.id/SiagaAI) |
 | **Mentor** | Fathan Nidar |
 
-**Linimasa program yang relevan**
+**Relevant programme timeline**
 
-| Kegiatan | Jadwal |
+| Activity | Dates |
 |---|---|
-| AI4SDGs Lab & Innovation Challenge | 28 November – 3 Desember 2026 |
-| Innovation Development & Mentorship | 28 November – 3 Desember 2026 |
-| Training of Trainers (berbagi literasi AI ke komunitas) | 30 November – 5 Desember 2026 |
-| **Innovation Pitch Day** | **12 – 13 Desember 2026** |
+| AI4SDGs Lab & Innovation Challenge | 28 November – 3 December 2026 |
+| Innovation Development & Mentorship | 28 November – 3 December 2026 |
+| Training of Trainers (sharing AI literacy with communities) | 30 November – 5 December 2026 |
+| **Innovation Pitch Day** | **12 – 13 December 2026** |
 
-## 🚨 Masalah
+## 🚨 Problem
 
-Sepanjang 2025, Indonesia mencatat **3.233 kejadian bencana**, rata-rata hampir **9 per hari**, dan **99%** di antaranya bencana hidrometeorologi (banjir, cuaca ekstrem, karhutla) yang sebenarnya **bisa diprakirakan lebih awal**.
+In 2025 Indonesia recorded **3,233 disaster events**, close to **9 per day**, and **99%** of them were hydrometeorological (floods, extreme weather, forest and land fires) — hazards that **can be forecast in advance**.
 
-<img src="images/readme/01-fakta-bencana.webp" alt="Fakta bencana Indonesia 2025" width="100%" />
+<img src="images/readme/01-disaster-facts.webp" alt="Indonesia disaster facts 2025" width="100%" />
 
-Masalahnya **bukan kekurangan data**, melainkan data yang tidak "bicara" pada warga. Informasi bencana:
+The problem is **not a lack of data** but data that does not speak to people. Hazard information is:
 
-- **terpencar** di banyak portal dan format berbeda;
-- **teknis**: angka mentah seperti *"PM2.5 182 µg/m³"* atau *"24 titik panas"* tanpa makna;
-- **generik**: satu peringatan untuk satu provinsi, sama untuk semua orang.
+- **scattered** across many portals and formats;
+- **technical**: raw numbers such as *"PM2.5 182 µg/m³"* or *"24 hotspots"* with no meaning attached;
+- **generic**: one warning per province, the same for everyone.
 
-Akibatnya, **peringatan dini ada, tetapi tindakan dini tidak terjadi**.
+The result: **early warnings exist, but early action does not happen**.
 
-<img src="images/readme/02-masalah.webp" alt="Celah antara informasi, pemahaman, dan tindakan" width="100%" />
+<img src="images/readme/02-problem.webp" alt="The gap between information, understanding and action" width="100%" />
 
-## 💡 Solusi
+## 💡 Solution
 
-SiagaAI adalah **penerjemah risiko pribadi**. Empat tahap menjawab satu per satu hambatan dari informasi menuju tindakan.
+SiagaAI is a **personal risk translator**. Four stages remove the barriers between information and action, one by one.
 
-<img src="images/readme/03-solusi.webp" alt="Solusi SiagaAI: Detect, Understand, Personalize, Act" width="100%" />
+<img src="images/readme/03-solution.webp" alt="SiagaAI solution: Detect, Understand, Personalize, Act" width="100%" />
 
-| Tahap | Pertanyaan | Implementasi |
+| Stage | Question | Implementation |
 |---|---|---|
-| **01 Detect** | Apa yang sedang terjadi? | Agregasi data live BMKG (prakiraan, peringatan dini, gempa), NASA FIRMS, CAMS, GloFAS |
-| **02 Understand** | Apa arti data ini? | **Siaga Risk Engine**: skor 0–100 per bahaya, deterministik dan teruji |
-| **03 Personalize** | Apa artinya bagi saya? | Pengubah paparan dari pekerjaan, transportasi, aktivitas, dan kelompok usia keluarga |
-| **04 Act** | Apa yang harus saya lakukan? | AI menyusun brief, dampak personal, rencana aksi tiga fase, rencana keluarga, dan menjawab pertanyaan |
+| **01 Detect** | What is happening? | Live data from BMKG (forecasts, early warnings, earthquakes), NASA FIRMS, CAMS, GloFAS |
+| **02 Understand** | What does the data mean? | **Siaga Risk Engine**: a 0–100 score per hazard, deterministic and tested |
+| **03 Personalize** | What does it mean for me? | Exposure modifiers from occupation, transport, activity, and family age groups |
+| **04 Act** | What should I do? | AI writes the brief, personal impact, three-phase action plan, family plan, and answers questions |
 
-## 🏆 Keunggulan
+## 🏆 What sets it apart
 
-<img src="images/readme/04-posisi-usp.webp" alt="Posisi SiagaAI dibanding layanan yang ada" width="100%" />
+<img src="images/readme/04-positioning.webp" alt="SiagaAI positioning compared with existing services" width="100%" />
 
-1. **Risiko personal**: skor berubah sesuai pekerjaan, transportasi, dan anggota keluarga.
-2. **Banyak bahaya, satu skor**: karhutla, asap, banjir, dan cuaca ekstrem dinilai sekaligus.
-3. **Langsung ada langkahnya**: rencana aksi *Sekarang / Beberapa jam ke depan / Jika memburuk* yang bisa dicentang.
-4. **AI yang jujur**: algoritma menghitung, AI menjelaskan, dan sumber setiap angka selalu ditampilkan.
-5. **Mudah diakses**: tanpa login, bisa diinstal (PWA), tetap berguna saat offline, dua bahasa (ID/EN), mode gelap/terang.
+1. **Personal risk**: the score adapts to occupation, transport, and family members.
+2. **Many hazards, one score**: wildfire, smoke, flood, and extreme weather assessed together.
+3. **Straight to action**: a *Now / Next few hours / If it gets worse* checklist.
+4. **Honest AI**: the algorithm calculates, AI explains, and the source of every number is shown.
+5. **Accessible**: no login required, installable (PWA), useful offline, bilingual (ID/EN), dark/light mode.
 
-## ✨ Fitur
+## ✨ Features
 
-| Fitur | Keterangan |
+| Feature | Description |
 |---|---|
-| 🏠 **Siaga Dashboard** | Menjawab *"Seberapa aman lokasi Anda hari ini?"* dalam 5 detik: Siaga Score personal/lokasi + tren, 4 kartu bahaya, peta sekitar, **SiagaAI Brief**, grafik cuaca 24 jam, jam aman beraktivitas, PM2.5, peringatan resmi, dan panel kesegaran data |
-| 📍 **Lokasi cerdas** | GPS (hanya dengan izin, tidak disimpan), pencarian kota/kabupaten, lokasi tersimpan, dan pintasan wilayah rawan |
-| 🗺️ **Siaga Map** | Peta WebGL dengan 8 lapisan: kluster titik panas, heatmap, aktivitas per provinsi, peringatan BMKG, cuaca kota, PM2.5, gempa, laporan warga |
-| 🧭 **Ringkasan regional** | Klik provinsi: titik panas 24 jam/7 hari, tren, grafik harian, cuaca ibu kota, skor risiko, peringatan BMKG, dan **Jelaskan dengan AI** |
-| ✨ **Risiko Saya** | *"Apa artinya bagi saya?"*: ubah profil dan lihat skor berubah, rincian kontribusi setiap indikator, indeks jam aman, perbandingan 4 persona, dan analisis dampak personal AI |
-| ♿ **Mode Disabilitas** | Peringatan yang bisa dipahami semua orang. Profil sukarela (tanpa diagnosis) untuk **Tuli** (layar merah BAHAYA + getar berulang + langkah bergambar), **netra/penglihatan rendah** (peringatan & langkah dibacakan suara, tombol *Ulangi*), **disabilitas fisik** (peringatan *Bersiap* lebih awal, daftar alat bantu, tombol *Butuh Bantuan Evakuasi*), dan **disabilitas intelektual** (kalimat pendek, satu langkah per layar, ketuk foto pendamping untuk menelepon, *Saya Sudah Aman*). Kontak pendamping + pesan WhatsApp berisi lokasi dengan satu ketukan, latihan peringatan, kontras tinggi & kurangi animasi. Disimpan hanya di perangkat |
-| 🔔 **Pusat Peringatan** | Peringatan dini BMKG, gempa BMKG, dan sinyal indikatif SiagaAI dalam 4 level. Level gempa disesuaikan dengan **jarak dan usia kejadian** dari lokasi pengguna |
-| 📋 **Rencana Aksi AI** | Rencana tiga fase yang bisa dicentang, dibagikan, dicetak, tersimpan, dan tersedia offline, plus **Tas Siaga Bencana** dan nomor darurat (112, 117, 113, 115, 119, 110, 123) yang bisa langsung ditelepon |
-| 👨‍👩‍👧 **Keluarga Siaga** | Risiko per anggota keluarga (balita, anak, lansia, paparan tinggi), status prioritas, dan rencana aksi keluarga |
-| 💬 **Tanya Ara** | Asisten AI kontekstual (paham lokasi, skor, cuaca, profil) dengan pertanyaan saran dan *follow-up* |
-| 📣 **Laporan Warga** | Laporan kejadian dengan foto terkompresi tanpa EXIF dan GPS opsional, **selalu berlabel "Belum terverifikasi"**, realtime lewat Supabase |
-| 📚 **Data & Metodologi** | Sumber data, bobot (dirender langsung dari kode engine), peran AI, privasi, dan batasan |
-| 📶 **PWA offline-first** | Bisa diinstal, app shell & basemap di-cache, data lama selalu berlabel, notifikasi lokal untuk peringatan penting |
+| 🏠 **Siaga Dashboard** | Answers *"How safe is your location today?"* in 5 seconds: personal/location Siaga Score with trend, 4 hazard cards, nearby map, **SiagaAI Brief**, 24-hour weather chart, safe outdoor hours, PM2.5, official warnings, and a data-freshness panel |
+| 📍 **Smart location** | GPS (only with permission, never stored), city/regency search, saved places, and high-risk region shortcuts |
+| 🗺️ **Siaga Map** | WebGL map with 8 layers: hotspot clusters, heatmap, activity by province, BMKG warnings, city weather, PM2.5, earthquakes, community reports |
+| 🧭 **Regional summary** | Click a province: 24 h / 7 day hotspots, trend, daily chart, capital-city weather, risk score, BMKG warnings, and **Explain with AI** |
+| ✨ **My Risk** | *"What does it mean for me?"*: change your profile and watch the score change, per-indicator contributions, safe-hours index, a 4-persona comparison, and an AI personal impact analysis |
+| ♿ **Accessibility Mode** | Alerts everyone can understand. Voluntary profiles (no diagnosis) for **Deaf** users (red DANGER screen + repeating vibration + picture steps), **blind / low-vision** users (alerts & steps read aloud, *Repeat* button), **physical disability** (earlier *Get ready* alerts, mobility-aid list, *I need evacuation help* button) and **intellectual disability** (short sentences, one step per screen, tap the companion's photo to call, *I am safe*). A companion contact + one-tap WhatsApp message with your location, alert drills, high contrast & reduced motion. Stored on the device only |
+| 🔔 **Alert Center** | BMKG early warnings, BMKG earthquakes, and SiagaAI indicative signals in 4 levels. Earthquake levels account for **distance and age** relative to the user |
+| 📋 **AI Action Plan** | A three-phase plan you can tick off, share, print, keep, and open offline, plus an **emergency go-bag** checklist and tap-to-call emergency numbers (112, 117, 113, 115, 119, 110, 123) |
+| 👨‍👩‍👧 **Family Siaga** | Risk per family member (toddlers, children, older adults, high exposure), priority status, and a family action plan |
+| 📡 **Family Circle** | Opt-in live tracking for one family: join with a private invite code, see everyone on one map, share a *Safe / Evacuating / Need help* status, send an **SOS**, or ask for a check-in. Exact or approximate (±1 km) location, shared only while the app is open |
+| 💬 **Ask Ara** | A contextual AI assistant (knows your location, score, weather, profile) with suggested questions and follow-ups |
+| 📣 **Community Reports** | Incident reports with compressed, EXIF-stripped photos and optional GPS, realtime via Supabase. Every report starts as **"Unverified"** and is verified only after ≥ 3 other residents or an officer confirm it |
+| 🏅 **Volunteer Leaderboard** | Points for verified reports, photo evidence, and accurate validation, with a penalty for rejected reports; five levels, badges, and monthly rankings. Points are computed in the database, not on the client |
+| 📚 **Data & Methodology** | Data sources, weights (rendered straight from the engine code), the role of AI, privacy, and limitations |
+| 📶 **Offline-first PWA** | Installable, app shell & basemap cached, stale data always labelled, local notifications for important alerts |
 
-Maskot **Ara**, relawan siaga, memandu pengguna di setiap halaman dan menjadi persona utama: mahasiswi bermotor di Palangka Raya yang tinggal bersama nenek dan adiknya.
+The mascot **Ara**, a preparedness volunteer, guides users on every page and is the primary persona: a motorcycle-riding student in Palangka Raya who lives with her grandmother and younger brother.
 
-## 📱 Tampilan
+## 📱 Screens
 
-<img src="images/readme/08-ui-desktop.webp" alt="Tampilan desktop SiagaAI" width="100%" />
+<img src="images/readme/08-ui-desktop.webp" alt="SiagaAI desktop screens" width="100%" />
 
-<img src="images/readme/09-ui-mobile.webp" alt="Tampilan mobile SiagaAI" width="100%" />
+<img src="images/readme/09-ui-mobile.webp" alt="SiagaAI mobile screens" width="100%" />
 
-## 🎬 Panduan demo
+## 🎬 Demo walkthrough
 
-> **Live:** [siaga-ai-rush.vercel.app](https://siaga-ai-rush.vercel.app) · **Login tidak wajib**; semua fitur inti berjalan dalam mode tamu.
-> Akun demo (opsional, untuk mencoba sinkronisasi & Laporan Warga): `demo@siagaai.id` / `SiagaAI2026!`
+> **Live:** [siagaai.stynw.com](https://siagaai.stynw.com) · **No login needed**; every core feature works as a guest.
+> Demo account (optional, to try sync & Community Reports): `demo@siagaai.id` / `SiagaAI2026!`. Switch language with the ID/EN control in the top bar.
 
-<img src="images/readme/07-user-flow.webp" alt="User flow SiagaAI" width="100%" />
+<img src="images/readme/07-user-flow.webp" alt="SiagaAI user flow" width="100%" />
 
-1. Di beranda, klik **Cek Lokasi Saya** (atau **Jelajahi Siaga Map**).
-2. Di **Dashboard**, lihat Siaga Score, kartu bahaya, peta sekitar, dan **SiagaAI Brief**.
-3. Pada kartu *Eksplorasi*, pilih wilayah rawan lain, misalnya **Palangka Raya** atau **Pekanbaru**.
-4. Buka **Risiko Saya** → **Analisis dampak personal**. Ganti transportasi menjadi *Mobil* dan lihat skornya berubah.
-5. Buka **Rencana Aksi** → **Buat Rencana Aksi Saya**, lalu centang beberapa langkah.
-6. Buka **Siaga Map**, klik provinsi, lalu **Jelaskan dengan AI**.
-7. Klik **Tanya Ara** dan coba *"Saya naik motor ke kampus jam 8 besok. Bagaimana?"*.
-8. Buka **Mode Disabilitas** (ikon tangan-hati di topbar atau menu *Kesiapsiagaan*), pilih misalnya *Tuli* + *Disabilitas Fisik*, isi kontak pendamping, lalu tekan **Mulai latihan peringatan** untuk melihat layar BAHAYA → langkah bergambar → hubungi pendamping.
+1. On the landing page, click **Check My Location** (or **Explore Siaga Map**).
+2. On the **Dashboard**, review the Siaga Score, hazard cards, nearby map, and **SiagaAI Brief**.
+3. In the *Explore* card, pick another high-risk region such as **Palangka Raya** or **Pekanbaru**.
+4. Open **My Risk** → **Analyse personal impact**. Switch transport to *Car* and watch the score change.
+5. Open **Action Plan** → **Create My Action Plan**, then tick a few steps.
+6. Open **Siaga Map**, click a province, then **Explain with AI**.
+7. Click **Ask Ara** and try *"I'm riding a motorcycle to campus at 8 tomorrow. How does it look?"*.
+8. Open **Accessibility Mode** (hand-heart icon in the top bar or the *Preparedness* menu), pick e.g. *Deaf* + *Physical disability*, add a companion, then press **Start alert drill** to see the DANGER screen → picture steps → contact your companion.
 
-Label kecil di bawah setiap jawaban AI menunjukkan penyedianya (**Google Gemini**, **Groq**, atau *Local Reasoner* saat offline).
+A small label under every AI answer shows which provider produced it (**Google Gemini**, **Groq**, or the *Local Reasoner* when offline).
 
-## 🏗️ Arsitektur
+## 🏗️ Architecture
 
-<img src="images/readme/06-arsitektur.webp" alt="Arsitektur sistem SiagaAI" width="100%" />
+<img src="images/readme/06-architecture.webp" alt="SiagaAI system architecture" width="100%" />
 
-- **Frontend (React PWA)** mengambil data publik yang mendukung CORS langsung dari sumbernya, lalu menghitung risiko **di perangkat pengguna**.
-- **Serverless API (Vercel Edge)** menangani sumber yang tidak mendukung CORS dan semua rahasia. Logikanya ditulis sekali di `backend/core/` dan dijalankan di Vercel Edge, Supabase Edge (Deno), maupun dev server Vite.
-- **Supabase (opsional)** untuk akun, sinkronisasi antarperangkat, foto laporan, dan realtime. Tanpa Supabase, data tersimpan aman di perangkat.
+- The **frontend (React PWA)** reads CORS-enabled public data straight from the source and computes risk **on the user's device**.
+- The **serverless API (Vercel Edge)** handles sources without CORS and every secret. Its logic lives once in `backend/core/` and runs on Vercel Edge, Supabase Edge (Deno), and the Vite dev server.
+- **Supabase (optional)** adds accounts, cross-device sync, report photos, and realtime. Without it, data stays safely on the device.
 
-| Endpoint | Fungsi |
+| Endpoint | Purpose |
 |---|---|
-| `POST /api/ai` | Gateway LLM: validasi, rate limit, prompt terstruktur, rantai penyedia & model cadangan, validasi skema JSON |
-| `GET /api/hotspots?range=7d\|24h` | Proxy NASA FIRMS (CSV → JSON ringkas, deduplikasi, cache CDN 30 menit) |
-| `GET /api/alerts` | Proxy BMKG Nowcast (RSS → JSON, cache 10 menit) |
-| `GET /api/health` | Status integrasi (tanpa membuka rahasia) |
+| `POST /api/ai` | LLM gateway: validation, rate limiting, structured prompts, provider & model fallback chain, JSON schema validation |
+| `GET /api/hotspots?range=7d\|24h` | NASA FIRMS proxy (CSV → compact JSON, de-duplicated, 30-minute CDN cache) |
+| `GET /api/alerts` | BMKG Nowcast proxy (RSS → JSON, 10-minute cache) |
+| `GET /api/health` | Integration status (no secrets exposed) |
 
-**Ketahanan (graceful degradation):** setiap sumber punya cadangan. BMKG gagal → Open-Meteo; FIRMS gagal → snapshot berlabel; LLM gagal → *Local Reasoner*; offline → data cache berlabel. Detail ada di [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+**Graceful degradation:** every source has a fallback. BMKG fails → Open-Meteo; FIRMS fails → labelled snapshot; LLM fails → *Local Reasoner*; offline → labelled cached data. Details in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## 📐 Siaga Risk Engine
 
-Kode: [`frontend/src/features/risk/engine/`](frontend/src/features/risk/engine) · Rincian lengkap: [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)
+Code: [`frontend/src/features/risk/engine/`](frontend/src/features/risk/engine) · Full write-up: [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)
 
-1. **Skor per bahaya (0–100)** = Σ (indikator ternormalisasi × bobot):
+1. **Hazard score (0–100)** = Σ (normalised indicator × weight):
 
-   | Bahaya | Indikator (bobot) |
+   | Hazard | Indicators (weight) |
    |---|---|
-   | 🔥 Karhutla | Kedekatan & kepadatan titik panas 30% · Kebaruan 20% · Kekeringan 15% · Angin 15% · PM2.5 20% |
-   | 💨 Asap | PM2.5 50% · Titik panas searah angin 30% · Jarak pandang 20% (tidak pernah di bawah skor PM2.5 terukur ≥ 35 µg/m³) |
-   | 🌊 Banjir | Hujan 24 jam 35% · Intensitas puncak 25% · Anomali debit GloFAS 20% · Peringatan BMKG 20% |
-   | ⛈️ Cuaca ekstrem | Badai petir 35% · Hembusan angin 25% · Peluang hujan 20% · Panas 20% |
+   | 🔥 Wildfire | Hotspot proximity & density 30% · Recency 20% · Dryness 15% · Wind 15% · PM2.5 20% |
+   | 💨 Smoke | PM2.5 50% · Upwind hotspots 30% · Visibility 20% (never below the measured PM2.5 score at ≥ 35 µg/m³) |
+   | 🌊 Flood | 24 h rainfall 35% · Peak intensity 25% · GloFAS discharge anomaly 20% · BMKG warning 20% |
+   | ⛈️ Extreme weather | Thunderstorms 35% · Wind gusts 25% · Rain probability 20% · Heat 20% |
 
-2. **Data tidak tersedia ≠ nol.** Bobotnya dialihkan proporsional dan tingkat keyakinan diturunkan; bila cakupan < 40%, bahaya tidak dinilai.
-3. **Skor lokasi** = 85% bahaya dominan + 15% bahaya kedua.
-4. **Skor personal** = skor bahaya × pengubah paparan (dibatasi **0,8–1,3**), dihitung per bahaya.
-5. **Kategori**: 0–20 Aman · 21–40 Rendah · 41–60 Sedang · 61–80 Tinggi · 81–100 Kritis, selalu ditampilkan sebagai **warna + ikon + teks**.
-6. Ditampilkan sebagai **Indicative Siaga Score**: alat bantu keputusan, **bukan peringatan resmi**.
+2. **Missing data ≠ zero.** Its weight is redistributed proportionally and confidence is lowered; below 40% coverage the hazard is not scored.
+3. **Location score** = 85% dominant hazard + 15% second hazard.
+4. **Personal score** = hazard score × exposure modifier (clamped to **0.8–1.3**), per hazard.
+5. **Categories**: 0–20 Safe · 21–40 Low · 41–60 Moderate · 61–80 High · 81–100 Critical, always shown as **colour + icon + text**.
+6. Presented as an **Indicative Siaga Score**: a decision aid, **not an official warning**.
 
-## 🤖 Integrasi AI
+## 🤖 AI integration
 
-Desain lengkap ada di [`ai/README.md`](ai/README.md).
+Full design in [`ai/README.md`](ai/README.md).
 
-- **Tugas**: SiagaAI Brief, dampak personal, rencana aksi, rencana keluarga, penjelasan regional, dan asisten Tanya Ara.
-- **Alur aman**: PWA → `/api/ai` → LLM. Kunci API hanya ada di server.
-- **Rantai penyedia**: **Google Gemini** (utama) → **Groq** → OpenRouter → **Local Reasoner** (deterministik, berjalan di browser & offline). Setiap penyedia punya beberapa kandidat model, sehingga model yang dipensiunkan atau sedang penuh otomatis dilewati. Semua percobaan berbagi tenggat 22 detik dengan jatah waktu khusus untuk penyedia cadangan.
-- **Guardrails**: validasi request, batas payload 32 KB, rate limit per IP, output JSON yang divalidasi skema, sanitasi output, dan *system prompt* yang melarang mengarang angka atau menyebut titik panas sebagai "kebakaran".
-- **Konteks minimal-privasi**: hanya data terstruktur yang dikirim; koordinat dibulatkan ±1 km, tanpa nama, email, atau data medis.
-- **Grounding**: rekomendasi berlandaskan pustaka aksi kesiapsiagaan yang mengacu pada panduan BNPB, BMKG, dan Kemenkes.
+- **Tasks**: SiagaAI Brief, personal impact, action plan, family plan, regional explanation, and the Ask Ara assistant.
+- **Secure path**: PWA → `/api/ai` → LLM. API keys live only on the server.
+- **Provider chain**: **Google Gemini** (primary) → **Groq** → OpenRouter → **Local Reasoner** (deterministic, runs in the browser and offline). Each provider has several candidate models, so retired or overloaded models are skipped automatically. If the primary has not answered within 6 seconds, the next provider starts in parallel and the first valid answer wins; all attempts share a 22-second deadline.
+- **Guardrails**: request validation, 32 KB payload limit, per-IP rate limiting, schema-validated JSON output, output sanitising, and a system prompt that forbids inventing numbers or calling hotspots "fires".
+- **Privacy-minimal context**: only structured data is sent; coordinates are rounded to ±1 km, with no names, emails, or medical data.
+- **Grounding**: recommendations are anchored in a preparedness action library based on BNPB, BMKG, and Ministry of Health guidance.
 
-## 🧰 Teknologi
+## 🧰 Tech stack
 
-<img src="images/readme/05-metode-teknologi.webp" alt="Metode pengembangan dan teknologi SiagaAI" width="100%" />
+<img src="images/readme/05-method-tech.webp" alt="SiagaAI development method and technologies" width="100%" />
 
-| Layer | Teknologi |
+| Layer | Technology |
 |---|---|
 | Frontend | React 19, Vite 7, TypeScript 5.9 (strict), React Router 7 |
-| UI | Tailwind CSS v4, pola komponen shadcn/ui di atas Radix UI, Lucide, Plus Jakarta Sans & IBM Plex Mono |
-| Peta & grafik | MapLibre GL JS (WebGL), Recharts |
-| State & form | TanStack Query (cache, retry, offline), Zustand (persist), React Hook Form + Zod |
-| Backend | Vercel Edge Functions (alternatif: Supabase Edge Functions) |
+| UI | Tailwind CSS v4, shadcn/ui component patterns on Radix UI, Lucide, Plus Jakarta Sans & IBM Plex Mono |
+| Maps & charts | MapLibre GL JS (WebGL), Recharts |
+| State & forms | TanStack Query (cache, retry, offline), Zustand (persist), React Hook Form + Zod |
+| Backend | Vercel Edge Functions (alternative: Supabase Edge Functions) |
 | Database & Auth | Supabase: PostgreSQL + Row Level Security, Auth, Storage, Realtime |
 | AI | Google Gemini, Groq, OpenRouter, SiagaAI Local Reasoner |
 | PWA | vite-plugin-pwa (Workbox) |
-| Kualitas | ESLint (typescript-eslint), Prettier, Vitest |
+| Quality | ESLint (typescript-eslint), Prettier, Vitest |
 
-## 🛰️ Sumber data
+## 🛰️ Data sources
 
-| Sumber | Data | Akses |
+| Source | Data | Access |
 |---|---|---|
-| **BMKG** Prakiraan Cuaca (adm4) | Suhu, kelembapan, angin, kondisi per 3 jam | Langsung |
-| **BMKG** Peringatan Dini Cuaca (Nowcast) | Peringatan per provinsi + masa berlaku | `/api/alerts` |
-| **BMKG** Informasi Gempabumi (TEWS) | Gempa terbaru & M5+ | Langsung |
-| **NASA FIRMS** VIIRS NRT (NOAA-20/21, S-NPP) | Titik panas 7 hari, keyakinan, FRP | `/api/hotspots` (+ snapshot berlabel) |
-| **Open-Meteo** Forecast | Hujan & peluang per jam, hembusan, jarak pandang | Langsung |
-| **Copernicus CAMS** via Open-Meteo | PM2.5, PM10, US AQI (model) | Langsung |
-| **Copernicus GloFAS** via Open-Meteo | Debit sungai 30 hari + prakiraan 7 hari | Langsung |
-| Batas provinsi (ans-4175, MIT) | 34 provinsi, disederhanakan | Statis |
+| **BMKG** Weather Forecast (adm4) | Temperature, humidity, wind, conditions every 3 h | Direct |
+| **BMKG** Early Weather Warnings (Nowcast) | Warnings per province + validity | `/api/alerts` |
+| **BMKG** Earthquake Information (TEWS) | Latest & M5+ earthquakes | Direct |
+| **NASA FIRMS** VIIRS NRT (NOAA-20/21, S-NPP) | 7-day hotspots, confidence, FRP | `/api/hotspots` (+ labelled snapshot) |
+| **Open-Meteo** Forecast | Hourly rain & probability, gusts, visibility | Direct |
+| **Copernicus CAMS** via Open-Meteo | PM2.5, PM10, US AQI (model) | Direct |
+| **Copernicus GloFAS** via Open-Meteo | 30-day river discharge + 7-day forecast | Direct |
+| Province boundaries (ans-4175, MIT) | 34 provinces, simplified | Static |
 
-Atribusi **"Sumber: BMKG"** ditampilkan di aplikasi sesuai ketentuan BMKG.
+The app shows the **"Source: BMKG"** attribution required by BMKG.
 
-## 💻 Menjalankan lokal
+## 💻 Run locally
 
-Prasyarat: **Node.js ≥ 20**.
+Requirement: **Node.js ≥ 20**.
 
 ```bash
 git clone https://github.com/StyNW7/SiagaAI.git
 cd SiagaAI/frontend
 npm install
-npm run dev        # http://localhost:5173 (frontend + /api lewat bridge Vite)
+npm run dev        # http://localhost:5173 (frontend + /api through the Vite bridge)
 ```
 
-**Tanpa kunci API apa pun, aplikasi tetap berfungsi penuh**: AI memakai Local Reasoner, titik panas memakai feed publik FIRMS, dan akun memakai mode perangkat. Untuk mengaktifkan LLM, salin `.env.example` menjadi `.env` di **root repository**:
+**The app is fully functional without any API key**: AI uses the Local Reasoner, hotspots use the public FIRMS feed, and accounts use device mode. To enable the LLMs, copy `.env.example` to `.env` at the **repository root**:
 
-| Variabel | Lokasi | Keterangan |
+| Variable | Where | Notes |
 |---|---|---|
-| `GEMINI_API_KEY`, `GEMINI_MODEL` | Server | LLM utama. Kunci gratis: [Google AI Studio](https://aistudio.google.com/apikey) |
-| `GROQ_API_KEY`, `GROQ_MODEL` | Server | Cadangan cepat. Kunci gratis: [console.groq.com](https://console.groq.com/keys) |
-| `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` | Server | Cadangan kedua (opsional) |
-| `FIRMS_MAP_KEY` | Server | Opsional: NASA FIRMS Area API (tanpa ini memakai feed publik) |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Client | Opsional: Auth, sinkronisasi, realtime (anon key memang publik, dilindungi RLS) |
-| `VITE_AI_ENDPOINT` | Client | Opsional: arahkan AI ke Supabase Edge Function |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Server | Primary LLM. Free key: [Google AI Studio](https://aistudio.google.com/apikey) |
+| `GROQ_API_KEY`, `GROQ_MODEL` | Server | Fast fallback. Free key: [console.groq.com](https://console.groq.com/keys) |
+| `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` | Server | Second fallback (optional) |
+| `FIRMS_MAP_KEY` | Server | Optional: NASA FIRMS Area API (public feed is used without it) |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Client | Optional: auth, sync, realtime (the anon key is public by design, protected by RLS) |
+| `VITE_AI_ENDPOINT` | Client | Optional: point AI at a Supabase Edge Function |
 
-`*_MODEL` boleh dikosongkan; gateway sudah punya daftar model default dan cadangan. **Jangan pernah commit `.env`.**
+`*_MODEL` may be left empty; the gateway ships with default and fallback models. **Never commit `.env`.**
 
 ## 🚀 Deployment
 
-Versi produksi berjalan di **Vercel**: [siaga-ai-rush.vercel.app](https://siaga-ai-rush.vercel.app) · status integrasi: [`/api/health`](https://siaga-ai-rush.vercel.app/api/health).
+Production runs on **Vercel**: [siagaai.stynw.com](https://siagaai.stynw.com) · integration status: [`/api/health`](https://siagaai.stynw.com/api/health).
 
-**Vercel** (gratis, direkomendasikan):
+**Vercel** (free, recommended):
 
-1. Import repository dengan **Root Directory = root repo**. `vercel.json` sudah mengatur install, build, output, rewrite SPA, header keamanan, dan Edge Functions di `api/`.
-2. Isi variabel lingkungan di *Settings → Environment Variables* (minimal `GEMINI_API_KEY` dan `GROQ_API_KEY`), lalu **Redeploy**.
-3. Buka `/api/health` dan pastikan `"ai"` berisi penyedia yang aktif.
+1. Import the repository with **Root Directory = repo root**. `vercel.json` already sets install, build, output, SPA rewrites, security headers, and the Edge Functions in `api/`.
+2. Add environment variables under *Settings → Environment Variables* (at least `GEMINI_API_KEY` and `GROQ_API_KEY`), then **Redeploy**.
+3. Open `/api/health` and check that `"ai"` lists the active providers.
 
-**Supabase** (opsional):
+**Supabase** (optional):
 
 ```bash
 cd backend
-supabase link --project-ref <PROJECT_REF>   # ID proyek dari dashboard Supabase
+supabase link --project-ref <PROJECT_REF>   # project ID from the Supabase dashboard
 supabase db push                              # schema + RLS + storage + realtime
-supabase functions deploy siaga-ai hotspots   # gateway alternatif (opsional)
+supabase functions deploy siaga-ai hotspots   # alternative gateway (optional)
 ```
 
-Jalankan `backend/supabase/seed.sql` sekali di SQL Editor untuk membuat akun demo, lalu isi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` di Vercel.
+Run `backend/supabase/seed.sql` once in the SQL Editor to create the demo account, then set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` on Vercel.
 
-## 🗂️ Struktur repository
+## 🗂️ Repository layout
 
 ```text
 .
 ├── frontend/              # React PWA
-│   ├── public/            # brand, ikon PWA, maskot Ara, batas provinsi, snapshot FIRMS
+│   ├── public/            # brand, PWA icons, Ara mascot, province boundaries, FIRMS snapshot
 │   └── src/
 │       ├── app/           # router, error boundary
-│       ├── components/    # ui/ (pola shadcn), common/ (brand, risk, data-state, Ara)
-│       ├── features/      # risk/engine (+ tes), map, ai, alerts, community, story, pwa, …
+│       ├── components/    # ui/ (shadcn patterns), common/ (brand, risk, data-state, Ara)
+│       ├── features/      # risk/engine (+ tests), map, ai, alerts, community, story, pwa, …
 │       ├── pages/         # landing, dashboard, map, risk, alerts, action plan, family, …
 │       ├── services/      # weather, hazards, geo, ai (client, context, local reasoner), supabase
 │       ├── hooks/ stores/ data/ lib/ types/
-├── api/                   # Vercel Edge Functions (pembungkus tipis backend/core)
+├── api/                   # Vercel Edge Functions (thin wrappers around backend/core)
 ├── backend/
-│   ├── core/              # handler runtime-agnostic: ai-gateway, hotspots, alerts (+ tes)
+│   ├── core/              # runtime-agnostic handlers: ai-gateway, hotspots, alerts (+ tests)
 │   └── supabase/          # migrations (schema + RLS), Edge Functions, seed
-├── ai/                    # kontrak AI (skema, validator), pustaka prompt, desain AI
+├── ai/                    # AI contracts (schemas, validators), prompt library, AI design
 ├── docs/                  # ARCHITECTURE.md, METHODOLOGY.md
-├── images/                # logo & gambar README
+├── images/                # logo, README figures (readme/) and their HTML source (source/)
 └── vercel.json
 ```
 
-## ✅ Kualitas & pengujian
+## ✅ Quality & testing
 
 ```bash
 cd frontend
-npm run test        # 42 tes Vitest
+npm run test        # 52 Vitest tests
 npm run lint        # ESLint
-npm run typecheck   # TypeScript strict
-npm run build       # typecheck + build produksi + service worker
+npm run typecheck   # strict TypeScript
+npm run build       # typecheck + production build + service worker
 ```
 
-Cakupan tes otomatis: kurva & kategori skor, redistribusi bobot, skenario karhutla/banjir, batas pengubah paparan, kedekatan & arah angin titik panas, pencocokan provinsi, jendela waktu aman, parser RSS BMKG & CSV FIRMS, jendela Area API FIRMS, level gempa berbasis jarak, validasi request/skema AI, ekstraksi JSON, rate limit, serta Mode Disabilitas (normalisasi nomor HP, tautan WhatsApp, konten langkah darurat, pesan latihan, dan penyaringan tindakan inklusif).
+Automated tests cover score curves and categories, weight redistribution, wildfire/flood scenarios, exposure-modifier bounds, hotspot proximity and wind direction, province matching, safe time windows, the BMKG RSS and FIRMS CSV parsers, FIRMS Area API windows, distance-aware earthquake levels, AI request/schema validation, JSON extraction, rate limiting, Family Circle (invite codes and payload validation), the gamification SQL (verification, anti-cheat, points, leaderboards), and Accessibility Mode (phone-number normalisation, WhatsApp links, emergency step content, drill messages, and inclusive action filtering).
 
-Pengujian manual: semua halaman pada lebar 360–1440 px tanpa *overflow* horizontal, mode gelap/terang, ID/EN, semua state data (loading, sukses, error, snapshot, offline), dan aksesibilitas (*skip link*, fokus terlihat, ARIA, risiko = warna + ikon + teks). Keempat Edge Function diverifikasi lewat builder `@vercel/node`.
+Manual testing: every page at 360–1440 px with no horizontal overflow, dark/light mode, ID/EN, every data state (loading, success, error, snapshot, offline), and accessibility (skip link, visible focus, ARIA, risk = colour + icon + text). All four Edge Functions were verified with the `@vercel/node` builder.
 
-## 🔒 Privasi & keamanan
+## 🔒 Privacy & security
 
-- GPS hanya diakses setelah izin dan **tidak disimpan** kecuali pengguna memilih *Simpan lokasi*.
-- Riwayat skor dan laporan menyimpan koordinat yang dibulatkan (±1 km). Tidak ada data medis; profil keluarga hanya berisi kelompok usia dan paparan.
-- Foto laporan dikompres dan metadata EXIF/GPS dihapus di perangkat; teks laporan disanitasi.
-- Supabase memakai **Row Level Security** di semua tabel milik pengguna, unggahan dibatasi ke folder pemilik, konfirmasi laporan lewat fungsi `SECURITY DEFINER`.
-- Preferensi **Mode Disabilitas** & kontak pendamping bersifat sukarela, disimpan hanya di perangkat, dan bisa dihapus. Gateway AI hanya menerima kategori kebutuhan (tanpa nama, nomor, atau diagnosis). Lokasi dikirim ke pendamping hanya saat pengguna menekan tombol.
-- Kunci API hanya di server; header keamanan (`X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`) diatur di `vercel.json`.
+- GPS is read only after permission and **never stored** unless the user chooses *Save location*.
+- Score history and reports keep rounded coordinates (±1 km). No medical data; family profiles hold only age group and exposure.
+- **Family Circle** is opt-in: live positions travel over Supabase Realtime and are never written to the database; each device keeps only the last state it saw, coarsened to ~100 m.
+- Report photos are compressed and stripped of EXIF/GPS on the device; report text is sanitised.
+- Supabase uses **Row Level Security** on every user-owned table, uploads are limited to the owner's folder, and report votes and points go through `SECURITY DEFINER` functions, with a limit of 10 reports per 24 hours.
+- **Accessibility Mode** preferences and companion contacts are voluntary, stored on the device only, and can be deleted. The AI gateway receives only need categories (no names, numbers, or diagnoses). Location is sent to a companion only when the user presses the button.
+- API keys stay on the server; security headers (`X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`) are set in `vercel.json`.
 
-## ⚠️ Keterbatasan
+## ⚠️ Limitations
 
-- Titik panas adalah **deteksi termal satelit**, bukan kebakaran terkonfirmasi.
-- PM2.5 berasal dari **model** CAMS (resolusi ±40 km), bukan sensor lokal; GloFAS beresolusi ±5 km dan tidak mencakup drainase kota maupun rob.
-- Peta memakai 34 batas provinsi (pra-pemekaran Papua 2022); provinsi baru dipetakan ke provinsi induknya.
-- Bobot dan ambang skor adalah **heuristik terdokumentasi** yang belum dikalibrasi dengan data kejadian historis.
-- Rate limit gateway bersifat per-instance; skala produksi memerlukan *store* bersama.
-- Suara, getar & notifikasi Mode Disabilitas bergantung pada perangkat, browser & izin (getar umumnya hanya Android); peringatan saat aplikasi tertutup masih dalam pengembangan.
+- Hotspots are **satellite thermal detections**, not confirmed fires.
+- PM2.5 comes from the CAMS **model** (±40 km resolution), not local sensors; GloFAS is ±5 km and does not model urban drainage or tidal flooding.
+- The map uses 34 province boundaries (before the 2022 Papua split); new provinces map to their parent province.
+- Weights and thresholds are **documented heuristics** not yet calibrated against historical events.
+- Gateway rate limiting is per instance; production scale needs a shared store.
+- Accessibility Mode sound, vibration & notifications depend on the device, browser & permissions (vibration is mostly Android-only); alerts while the app is closed are still in development.
 
-## 🧪 Rencana pilot & keberlanjutan
+## 🧪 Pilot plan & sustainability
 
-| Tahap | Kegiatan |
+| Stage | Activities |
 |---|---|
-| **1** · Bulan 1 | Menstabilkan prototype, memeriksa sumber & status data, menguji kondisi API gagal, merapikan alur inti dan dokumentasi |
-| **2** · Bulan 2 | Uji pengguna di enam kota, termasuk penyandang disabilitas dan lansia; menyempurnakan Mode Disabilitas |
-| **3** · Bulan 3–4 | Kalibrasi skor dengan data historis bersama calon mitra BPBD/akademisi; evaluasi peringatan keliru & terlewat |
-| **4** · Bulan 5–6 | Uji notifikasi, dukungan institusi, dan model pembiayaan; bahasa daerah & kanal WhatsApp/SMS setelah fungsi inti lolos uji |
+| **1** · Month 1 | Stabilise the prototype, check data sources & status, test API-failure paths, tidy the core flow and docs |
+| **2** · Month 2 | User testing in the six cities, including people with disabilities and older adults; refine Accessibility Mode |
+| **3** · Months 3–4 | Calibrate scores against historical events with prospective BPBD/academic partners; evaluate false and missed alerts |
+| **4** · Months 5–6 | Test notifications, institutional support, and funding model; regional languages & WhatsApp/SMS only after the core passes testing |
 
-**Target uji awal:** 60 peserta (±10 per kota), termasuk sedikitnya 12 penyandang disabilitas atau lansia. Indikator keberhasilan:
+**Initial test target:** 60 participants (~10 per city), including at least 12 people with disabilities or older adults. Success indicators:
 
-- ≥ 80% peserta dapat menjelaskan bahaya utama, keterbatasan data, dan satu tindakan yang sesuai;
-- ≥ 80% peserta menyelesaikan alur inti tanpa bantuan dalam 3 menit;
-- ≥ 70% peserta melaporkan satu tindakan kesiapsiagaan dalam 7 hari.
+- ≥ 80% can explain the main hazard, the data limitations, and one suitable action;
+- ≥ 80% complete the core flow unaided within 3 minutes;
+- ≥ 70% report one preparedness action within 7 days.
 
-Syarat sebelum uji lapangan: **nol angka rekaan dan nol saran berbahaya** pada kumpulan kasus uji AI. Angka di atas adalah target, bukan hasil yang sudah dicapai.
+Pre-field-test requirement: **zero invented numbers and zero harmful advice** across the prepared AI test cases. These figures are targets, not results already achieved.
 
-**Model bisnis (hipotesis, belum ada transaksi):** informasi keselamatan inti **selalu gratis**.
+**Business model (hypothesis, no transactions yet):** core safety information **stays free**.
 
-| Layanan | Biaya | Nilai |
+| Service | Price | Value |
 |---|---|---|
-| Siaga Publik (B2C) | Gratis | Seluruh fitur inti untuk warga |
-| Siaga Plus (B2C) | Rp15.000/bulan | Banyak lokasi, pengingat personal non-darurat, riwayat |
-| Siaga Institusi (B2B) | Mulai Rp500.000/bulan | Dashboard banyak lokasi untuk sekolah, kampus, perusahaan |
-| Siaga Daerah (B2G) | Kontrak tahunan | Dashboard regional & integrasi data untuk BPBD |
-| Kemitraan & API | Sesuai kerja sama | Dukungan CSR/NGO dan data agregat; **data pribadi tidak dijual** |
+| Siaga Publik (B2C) | Free | Every core feature for residents |
+| Siaga Plus (B2C) | Rp15,000/month | Multiple locations, non-emergency personal reminders, history |
+| Siaga Institusi (B2B) | From Rp500,000/month | Multi-location dashboard for schools, campuses, companies |
+| Siaga Daerah (B2G) | Annual contract | Regional dashboard & data integration for BPBD |
+| Partnerships & API | By agreement | CSR/NGO support and aggregate data; **personal data is never sold** |
 
-## 🌏 Dampak & SDGs
+## 🌏 Impact & SDGs
 
-| SDG | Kontribusi yang dituju |
+| SDG | Intended contribution |
 |---|---|
-| **13.1** Penanganan Perubahan Iklim | Ketahanan & kapasitas adaptasi rumah tangga terhadap karhutla, asap, banjir, dan cuaca ekstrem |
-| **13.3** Penanganan Perubahan Iklim | Literasi risiko iklim dan peringatan dini yang berujung pada tindakan dini |
-| **11.5** Kota Berkelanjutan | Kesiapsiagaan warga untuk mengurangi dampak bencana |
-| **3.9** Kehidupan Sehat | Pemahaman paparan asap dan polusi udara |
-| **15** Ekosistem Daratan | Pemantauan titik panas karhutla |
+| **13.1** Climate Action | Household resilience and adaptive capacity against wildfires, smoke, floods, and extreme weather |
+| **13.3** Climate Action | Climate-risk literacy and early warnings that lead to early action |
+| **11.5** Sustainable Cities | Community preparedness to reduce disaster impact |
+| **3.9** Good Health | Understanding exposure to smoke and air pollution |
+| **15** Life on Land | Wildfire hotspot monitoring |
 
-Kontribusi ini adalah **tujuan inovasi yang akan dievaluasi lewat pilot**, bukan dampak yang telah terbukti. Selaras dengan **Kerangka Sendai** (Prioritas 1 & 4) dan inisiatif PBB **Early Warnings for All**.
+These are **innovation goals to be evaluated through the pilot**, not proven impact. Aligned with the **Sendai Framework** (Priorities 1 & 4) and the UN **Early Warnings for All** initiative.
 
-## 📜 Atribusi & pengungkapan AI
+## 📜 Credits & AI disclosure
 
-**Open source:** React, React Router, Vite, TypeScript, Tailwind CSS, Radix UI, shadcn/ui (pola komponen), Lucide, MapLibre GL JS, Recharts, TanStack Query, Zustand, React Hook Form, Zod, Sonner, vite-plugin-pwa/Workbox, Supabase JS, Fontsource, class-variance-authority, clsx, tailwind-merge, sharp, Vitest, ESLint, Prettier.
+**Open source:** React, React Router, Vite, TypeScript, Tailwind CSS, Radix UI, shadcn/ui (component patterns), Lucide, MapLibre GL JS, Recharts, TanStack Query, Zustand, React Hook Form, Zod, Sonner, vite-plugin-pwa/Workbox, Supabase JS, Fontsource, class-variance-authority, clsx, tailwind-merge, sharp, Vitest, ESLint, Prettier.
 
-**Data:** BMKG, NASA FIRMS, Open-Meteo (CC BY 4.0) dengan Copernicus CAMS & GloFAS, © OpenStreetMap contributors, OpenFreeMap/CARTO, ans-4175/peta-indonesia-geojson (MIT), Nominatim, BigDataCloud. Statistik bencana 2025: BNPB.
+**Data:** BMKG, NASA FIRMS, Open-Meteo (CC BY 4.0) with Copernicus CAMS & GloFAS, © OpenStreetMap contributors, OpenFreeMap/CARTO, ans-4175/peta-indonesia-geojson (MIT), Nominatim, BigDataCloud. 2025 disaster statistics: BNPB.
 
-**Pengungkapan AI:** pengembangan repository ini dibantu AI coding assistant **Claude Code (Anthropic)** untuk penulisan kode, dokumentasi, dan pengujian, sebagaimana juga diungkapkan dalam proposal. Seluruh keputusan produk, review, dan pengujian menjadi tanggung jawab tim. Di dalam produk, AI (Gemini/Groq) hanya menjelaskan hasil algoritma.
+**AI disclosure:** development of this repository was assisted by the AI coding assistant **Claude Code (Anthropic)** for code, documentation, and testing, as also disclosed in the proposal. All product decisions, reviews, and testing are the team's responsibility. Inside the product, AI (Gemini/Groq) only explains the algorithm's results.
 
-## 👤 Tim
+## 👤 Team
 
-**Kelompok 33 · AI4SDGs Lab Indonesia 2026** · Mentor: Fathan Nidar
+**Group 33 · AI4SDGs Lab Indonesia 2026** · Mentor: Fathan Nidar
 
-| Peran | Nama | Institusi |
+| Role | Name | Institution |
 |---|---|---|
-| Ketua Tim | Stanley Nathanael Wijaya | BINUS University |
-| Anggota | Jovan Diego Benedictus Situngkir | Politeknik Siber dan Sandi Negara (Poltek SSN) |
+| Team Lead | Stanley Nathanael Wijaya | BINUS University |
+| Member | Jovan Diego Benedictus Situngkir | Politeknik Siber dan Sandi Negara (Poltek SSN) |
 
 ---
 
 <div align="center">
-<sub>SiagaAI adalah platform pendukung keputusan dan <b>tidak menggantikan peringatan atau instruksi resmi</b> dari BMKG, BNPB, BPBD, dan aparat berwenang. Dalam keadaan darurat, hubungi <b>112</b>.</sub>
+<sub>SiagaAI is a decision-support platform and <b>does not replace official warnings or instructions</b> from BMKG, BNPB, BPBD, and the authorities. In an emergency, call <b>112</b>.</sub>
 </div>

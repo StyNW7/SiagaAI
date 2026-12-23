@@ -1,46 +1,47 @@
 # SiagaAI — Backend
 
-Backend SiagaAI bersifat **serverless**. Logikanya ditulis sekali di `core/` sebagai modul TypeScript yang tidak bergantung pada runtime tertentu (hanya memakai Web `Request`/`Response` + `fetch`). Modul yang sama dijalankan di tiga tempat:
+The SiagaAI backend is **serverless**. Its logic is written once in `core/` as runtime-agnostic TypeScript modules (using only Web `Request`/`Response` + `fetch`). The same modules run in three places:
 
-| Runtime | Lokasi | Kegunaan |
+| Runtime | Location | Purpose |
 |---|---|---|
-| Vercel Edge Functions | `../api/*.ts` | Produksi (default) |
-| Supabase Edge Functions (Deno) | `supabase/functions/*` | Alternatif gateway |
-| Vite dev server | bridge di `frontend/vite.config.ts` | Pengembangan lokal (`npm run dev`) |
+| Vercel Edge Functions | `../api/*.ts` | Production (default) |
+| Supabase Edge Functions (Deno) | `supabase/functions/*` | Alternative gateway |
+| Vite dev server | bridge in `frontend/vite.config.ts` | Local development (`npm run dev`) |
 
-## Endpoint
+## Endpoints
 
-| Endpoint | Handler | Fungsi |
+| Endpoint | Handler | Purpose |
 |---|---|---|
-| `POST /api/ai` | `core/ai-gateway.ts` | Gateway LLM yang aman: validasi, rate limit, prompt terstruktur, fallback penyedia, validasi skema |
-| `GET /api/ai` | `core/ai-gateway.ts` | Status penyedia yang terkonfigurasi (tanpa membuka rahasia) |
-| `GET /api/hotspots?range=7d\|24h` | `core/hotspots.ts` | Proxy NASA FIRMS: CSV VIIRS → JSON ringkas, deduplikasi, cache CDN 30 menit |
-| `GET /api/alerts` | `core/alerts.ts` | Proxy BMKG Nowcast: RSS → JSON (provinsi, wilayah, jenis bahaya, masa berlaku), cache 10 menit |
-| `GET /api/health` | `../api/health.ts` | Status integrasi |
+| `POST /api/ai` | `core/ai-gateway.ts` | Secure LLM gateway: validation, rate limiting, structured prompts, provider fallback, schema validation |
+| `GET /api/ai` | `core/ai-gateway.ts` | Status of the configured providers (no secrets exposed) |
+| `GET /api/hotspots?range=7d\|24h` | `core/hotspots.ts` | NASA FIRMS proxy: VIIRS CSV → compact JSON, de-duplication, 30-minute CDN cache |
+| `GET /api/alerts` | `core/alerts.ts` | BMKG Nowcast proxy: RSS → JSON (province, area, hazard type, validity), 10-minute cache |
+| `GET /api/health` | `../api/health.ts` | Integration status |
 
 ## Database (Supabase)
 
-Skema ada di `supabase/migrations/` (`…_siagaai_schema.sql` + `…_auth_profile_trigger.sql`):
+The schema lives in `supabase/migrations/` (base schema, automatic profiles, gamification, and profile-privilege protection):
 
-- **Tabel**: `profiles`, `family_members`, `saved_locations`, `risk_snapshots`, `action_plans`, `community_reports`, `ai_conversations`.
-- **RLS** aktif di semua tabel. Tabel milik pengguna hanya bisa diakses pemiliknya (`auth.uid() = user_id`).
-- **Laporan komunitas**: bisa dibaca publik, insert hanya oleh pemilik dengan status `unverified`, dan konfirmasi lewat fungsi `confirm_report` (`SECURITY DEFINER`).
-- **Storage**: bucket `community` (≤ 5 MB, JPEG/PNG/WebP). Unggahan hanya diizinkan ke folder `auth.uid()`.
-- **Realtime**: `community_reports` dipublikasikan, sehingga feed komunitas tampil live.
-- **Privasi**: koordinat riwayat dibulatkan ±1 km (`numeric(6,2)`), dan tidak ada kolom data medis.
-- **Profil otomatis**: trigger `on_auth_user_created` membuat baris `profiles` untuk setiap pengguna baru di server (`SECURITY DEFINER`). Klien tidak pernah mengirim `user_id`.
-- **Akun demo**: `supabase/seed.sql` (idempoten) membuat `demo@siagaai.id` di Supabase Auth beserta data contoh.
+- **Tables**: `profiles`, `family_members`, `saved_locations`, `risk_snapshots`, `action_plans`, `community_reports`, `report_votes`, `ai_conversations`.
+- **RLS** is enabled on every table. User-owned tables are accessible only to their owner (`auth.uid() = user_id`).
+- **Community reports**: publicly readable, inserted only by the owner, always with `unverified` status, limited to 10 per 24 hours. Votes are written only through `vote_report` and moderation through `moderate_report` (`SECURITY DEFINER`).
+- **Gamification**: points, monthly rankings, and history are computed in SQL (`leaderboard`, `leaderboard_history`, `my_contribution`), so the client cannot set its own score.
+- **Storage**: `community` bucket (≤ 5 MB, JPEG/PNG/WebP). Uploads are allowed only into the `auth.uid()` folder.
+- **Realtime**: `community_reports` is published, so the community feed updates live.
+- **Privacy**: history coordinates are rounded to ±1 km (`numeric(6,2)`), and there are no medical data columns.
+- **Automatic profiles**: the `on_auth_user_created` trigger creates a `profiles` row for every new user on the server (`SECURITY DEFINER`). The client never sends a `user_id`.
+- **Demo account**: `supabase/seed.sql` (idempotent) creates `demo@siagaai.id` in Supabase Auth along with sample data.
 
 ```bash
-supabase link --project-ref <PROJECT_REF>   # ID proyek dari dashboard Supabase
+supabase link --project-ref <PROJECT_REF>   # project ID from the Supabase dashboard
 supabase db push
-# akun demo: jalankan supabase/seed.sql di SQL Editor (lokal: supabase db reset)
+# demo account: run supabase/seed.sql in the SQL Editor (local: supabase db reset)
 supabase functions deploy siaga-ai hotspots
 supabase secrets set GEMINI_API_KEY=... GROQ_API_KEY=...
 ```
 
-## Tes
+## Tests
 
 ```bash
-cd ../frontend && npm run test   # termasuk core/core.test.ts
+cd ../frontend && npm run test   # includes core/core.test.ts and supabase/gamification.test.ts
 ```
